@@ -1,5 +1,17 @@
 # Third-party notices
 
+## Games
+
+- **TuxRacer.js** by Jan Ebbe is hosted at `/games/tux-racer/`. The build uses
+  upstream commit [`8d2a6ae`](https://github.com/ebbejan/tux-racer-js/tree/8d2a6aea698db0a199ca39f3f4d754a134105bc8).
+  The [corresponding source archive](/games/tux-racer/source.tar.gz) includes the
+  game, its assets, credits, and the npm lockfile used for the build. See the
+  [GNU GPL v2.0 licence](/games/tux-racer/LICENSE.txt).
+- **OpenTTD** uses [Overgrown Studio's browser port](https://github.com/swords02/openttd-ios-web).
+- **Neverball** and **SuperTux** launch the browser releases maintained by the
+  [Neverball project](https://github.com/Neverball/neverball) and
+  [SuperTux project](https://github.com/SuperTux/supertux).
+
 ## React Bits
 
 The animated storefront background and cards are built from React Bits
