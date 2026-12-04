@@ -123,7 +123,6 @@ footer a { color: var(--dim); } footer a:hover { color: var(--accent-2); }
     color: var(--text); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.16); transition: 0.16s; white-space: nowrap; }
 .pbtn:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.25); }
-.pbtn[hidden] { display: none; }
 .pbtn.on { background: var(--accent); border-color: transparent; color: #fff;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 6px 16px -6px rgba(var(--accent-rgb),0.7); }
 .pad-menu { position: relative; z-index: 6; }
@@ -342,9 +341,8 @@ body.locked main.wrap, body.locked footer { opacity: 0; pointer-events: none; }
                 </div>
             </details>
             <button class="pbtn" id="kbBtn" onclick="toggleKb()" title="on-screen keyboard"><i class="fa-solid fa-keyboard"></i> <span class="lbl">keyboard</span></button>
-            <button class="pbtn" id="memoryBtn" onclick="reloadBoosted()" title="reload with extra memory if the game crashes or freezes"><i class="fa-solid fa-microchip"></i> <span class="lbl">memory</span></button>
+            <button class="pbtn" onclick="reloadBoosted()" title="reload with extra memory if the game crashes or freezes"><i class="fa-solid fa-microchip"></i> <span class="lbl">memory</span></button>
             <button class="pbtn" onclick="reloadDirect()" title="reload the game directly if it will not load"><i class="fa-solid fa-rotate"></i> <span class="lbl">fix</span></button>
-            <a class="pbtn" id="externalGame" target="_blank" rel="noopener noreferrer" title="Open game in a new tab" aria-label="Open game in a new tab" hidden><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></a>
             <button class="pbtn" onclick="goFull()" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i> <span class="lbl">full</span></button>
         </div>
     </div>
@@ -792,12 +790,6 @@ body.locked main.wrap, body.locked footer { opacity: 0; pointer-events: none; }
 'use strict';
 document.getElementById('yr').textContent = new Date().getFullYear();
 var GAMES = [];
-var FEATURED_GAMES = [
-    { title: 'Tux Racer', cat: 'Racing', url: '/games/tux-racer/', img: '/games/tux-racer/cover.webp', direct: true },
-    { title: 'Neverball', cat: 'Puzzle', url: 'https://play.neverball.org/', img: 'https://play.neverball.org/screenshot2.png', external: true },
-    { title: 'SuperTux', cat: 'Platformer', url: 'https://play.supertux.org/releases/0.7.0/', img: 'https://wasmga.me/assets/img/thumb-supertux.png', external: true, kb: true },
-    { title: 'OpenTTD', cat: 'Simulation', url: 'https://openttdonline.com/play/', img: 'https://openttdonline.com/thumbnail.jpg', direct: true }
-];
 var grid = document.getElementById('grid'), catsEl = document.getElementById('cats'),
     q = document.getElementById('q'), shownEl = document.getElementById('shown');
 var activeCat = 'All';
@@ -832,7 +824,7 @@ function render() {
     }
     var frag = document.createDocumentFragment();
     list.forEach(function (g) {
-        var b = document.createElement(g.external ? 'a' : 'button');
+        var b = document.createElement('button');
         b.className = 'tile';
         b.innerHTML = '<div class="tile-img">' + (g.kb ? '<span class="kb-tag">keys</span>' : '') + '</div>' +
             '<div class="tile-body"><div class="tile-name"></div><div class="tile-cat"></div></div>';
@@ -843,15 +835,7 @@ function render() {
         b.querySelector('.tile-img').appendChild(im);
         b.querySelector('.tile-name').textContent = g.title;
         b.querySelector('.tile-cat').textContent = g.cat.toLowerCase();
-        if (g.external) {
-            b.href = g.url;
-            b.target = '_blank';
-            b.rel = 'noopener noreferrer';
-            b.setAttribute('aria-label', g.title + ' (opens in a new tab)');
-            b.querySelector('.tile-cat').insertAdjacentHTML('beforeend', ' <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>');
-        } else {
-            b.onclick = function () { openGame(g); };
-        }
+        b.onclick = function () { openGame(g); };
         frag.appendChild(b);
     });
     grid.appendChild(frag);
@@ -886,13 +870,9 @@ function gateErr(t) {
 function loadGames() {
     return apiGet('games').then(function (r) {
         if (!r.ok) { lock(true); if (r.status === 503) gateErr('access is not set up yet'); return; }
-        var featuredTitles = new Set(FEATURED_GAMES.map(function (g) { return g.title.toLowerCase(); }));
-        var existing = (r.data.games || []).filter(function (g) {
-            return !featuredTitles.has(String(g.title || '').trim().toLowerCase());
-        }).map(function (g) {
+        GAMES = (r.data.games || []).map(function (g) {
             return { title: g.title, cat: g.cat || 'Game', kb: Boolean(g.kb), img: g.img || '', url: g.url };
         });
-        GAMES = FEATURED_GAMES.concat(existing);
         document.getElementById('total').textContent = GAMES.length;
         buildCats();
         render();
@@ -933,8 +913,7 @@ if (userToken) {
 var isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 var frame = document.getElementById('frame'), player = document.getElementById('player'),
     loading = document.getElementById('loading'), note = document.getElementById('note'),
-    padMenu = document.getElementById('padMenu'), padBtn = document.getElementById('padBtn'),
-    externalGame = document.getElementById('externalGame');
+    padMenu = document.getElementById('padMenu'), padBtn = document.getElementById('padBtn');
 var token = 0, padMode = 'off', pendingPadMode = 'off', padAvailable = false;
 var preferredPad = localStorage.getItem('kz_pad_mode') === 'joystick' ? 'joystick' : 'dpad';
 var SANDBOX_BASE = 'allow-scripts allow-popups allow-forms allow-pointer-lock allow-modals';
@@ -987,16 +966,11 @@ function openGame(g, forceDirect, opts) {
     setPad('off');
     pendingPadMode = opts.padMode || (g.kb && isTouch ? preferredPad : 'off');
     padMenu.open = false;
-    padMenu.hidden = Boolean(g.direct);
-    externalGame.hidden = !g.direct;
-    if (g.direct) externalGame.href = g.url;
-    document.getElementById('memoryBtn').hidden = Boolean(g.direct);
     kbOn = false; kbAvailable = false;
     kbBtn.classList.remove('on');
-    kbBtn.hidden = Boolean(g.direct);
     kbBtn.style.display = '';
     frame.title = g.title;
-    if (forceDirect || g.direct || (!isTouch && !opts.wantKb && !opts.padMode)) { loadDirect(g, my); return; }
+    if (forceDirect || (!isTouch && !opts.wantKb && !opts.padMode)) { loadDirect(g, my); return; }
     frame.onload = null;
     setFrameSandbox(false);
     frame.src = 'about:blank';
@@ -1071,7 +1045,7 @@ function resolveDoc(url) {
 
 window.reloadDirect = function () {
     if (!currentGame) return;
-    if (!currentGame.direct) showNote('reloading without controls');
+    showNote('reloading without controls');
     openGame(currentGame, true);
 };
 
