@@ -114,7 +114,7 @@ footer a { color: var(--dim); } footer a:hover { color: var(--accent-2); }
             
 .player { position: fixed; inset: 0; z-index: 100; background: #000; display: none; flex-direction: column; }
 .player.on { display: flex; }
-.pbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+.pbar { position: relative; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
     padding-top: max(10px, env(safe-area-inset-top)); background: rgba(18,12,11,0.82);
     backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
     border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; }
@@ -123,8 +123,17 @@ footer a { color: var(--dim); } footer a:hover { color: var(--accent-2); }
     color: var(--text); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.16); transition: 0.16s; white-space: nowrap; }
 .pbtn:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.25); }
+.pbtn[hidden] { display: none; }
 .pbtn.on { background: var(--accent); border-color: transparent; color: #fff;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 6px 16px -6px rgba(var(--accent-rgb),0.7); }
+.pad-menu { position: relative; z-index: 6; }
+.pad-menu summary { height: 100%; cursor: pointer; list-style: none; }
+.pad-menu summary::-webkit-details-marker { display: none; }
+.pad-options { position: absolute; top: calc(100% + 10px); right: 0; min-width: 144px; padding: 5px;
+    background: #1c1313; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px #0009; }
+.pad-options button { display: block; width: 100%; padding: 10px; text-align: left; border-radius: 7px; font-size: .86rem; }
+.pad-options button:hover, .pad-options button:focus-visible { background: var(--surface-2); }
+.pad-options button[aria-pressed="true"] { color: var(--accent-2); background: rgba(var(--accent-rgb), .14); }
 .pwrap { flex: 1; position: relative; background: #000; min-height: 0; }
 .pwrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .ploading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -177,6 +186,7 @@ body.locked main.wrap, body.locked footer { opacity: 0; pointer-events: none; }
     .pbar-title { font-size: 0.85rem; }
     .pbtn { padding: 8px 11px; font-size: 0.78rem; }
     .pbtn .lbl { display: none; }
+    .pad-options { left: 0; right: auto; }
 }
 
                          
@@ -320,24 +330,207 @@ body.locked main.wrap, body.locked footer { opacity: 0; pointer-events: none; }
 
 <div class="player" id="player">
     <div class="pbar">
-        <button class="pbtn" onclick="closeGame()"><i class="fa-solid fa-arrow-left"></i> <span class="lbl">back</span></button>
+        <button class="pbtn" onclick="closeGame()" aria-label="Back to games"><i class="fa-solid fa-arrow-left"></i> <span class="lbl">back</span></button>
         <div class="pbar-title" id="pTitle">game</div>
         <div style="display:flex;gap:8px;">
-            <button class="pbtn" id="padBtn" onclick="togglePad()"><i class="fa-solid fa-gamepad"></i> <span class="lbl">controls</span></button>
+            <details class="pad-menu" id="padMenu">
+                <summary class="pbtn" id="padBtn" aria-label="Touch controls"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> <span class="lbl">controls</span></summary>
+                <div class="pad-options" role="group" aria-label="Touch control layout">
+                    <button type="button" data-mode="off" aria-pressed="true">Off</button>
+                    <button type="button" data-mode="dpad" aria-pressed="false">D-pad</button>
+                    <button type="button" data-mode="joystick" aria-pressed="false">Joystick</button>
+                </div>
+            </details>
             <button class="pbtn" id="kbBtn" onclick="toggleKb()" title="on-screen keyboard"><i class="fa-solid fa-keyboard"></i> <span class="lbl">keyboard</span></button>
-            <button class="pbtn" onclick="reloadBoosted()" title="reload with extra memory if the game crashes or freezes"><i class="fa-solid fa-microchip"></i> <span class="lbl">memory</span></button>
+            <button class="pbtn" id="memoryBtn" onclick="reloadBoosted()" title="reload with extra memory if the game crashes or freezes"><i class="fa-solid fa-microchip"></i> <span class="lbl">memory</span></button>
             <button class="pbtn" onclick="reloadDirect()" title="reload the game directly if it will not load"><i class="fa-solid fa-rotate"></i> <span class="lbl">fix</span></button>
-            <button class="pbtn" onclick="goFull()"><i class="fa-solid fa-expand"></i> <span class="lbl">full</span></button>
+            <a class="pbtn" id="externalGame" target="_blank" rel="noopener noreferrer" title="Open game in a new tab" aria-label="Open game in a new tab" hidden><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i></a>
+            <button class="pbtn" onclick="goFull()" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i> <span class="lbl">full</span></button>
         </div>
     </div>
     <div class="pwrap" id="pwrap">
-        <iframe id="frame" allowfullscreen
+        <iframe id="frame" title="Game player" allowfullscreen
                 allow="accelerometer *; autoplay *; clipboard-write *; fullscreen *; gamepad *; gyroscope *; keyboard-map *; magnetometer *; pointer-lock *; screen-wake-lock *; web-share *; xr-spatial-tracking *"
                 sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-pointer-lock allow-modals"></iframe>
         <div class="ploading" id="loading"><div class="spin"></div><span>loading...</span></div>
         <div class="note" id="note"></div>
     </div>
 </div>
+
+<script type="text/plain" id="padSrc">
+(function () {
+  if (window.__kayazPad) return;
+  window.__kayazPad = true;
+
+  var keys = {
+    up:    [['ArrowUp', 'ArrowUp', 38], ['w', 'KeyW', 87]],
+    down:  [['ArrowDown', 'ArrowDown', 40], ['s', 'KeyS', 83]],
+    left:  [['ArrowLeft', 'ArrowLeft', 37], ['a', 'KeyA', 65]],
+    right: [['ArrowRight', 'ArrowRight', 39], ['d', 'KeyD', 68]],
+    space: [[' ', 'Space', 32]],
+    enter: [['Enter', 'Enter', 13]],
+    r:     [['r', 'KeyR', 82]]
+  };
+  var held = new Map();
+  function fire(name, type, repeat) {
+    var target = document.querySelector('canvas') || document.body || document;
+    keys[name].forEach(function (key) {
+      var event = new KeyboardEvent(type, {
+        key: key[0], code: key[1], bubbles: true, cancelable: true, repeat: repeat, view: window
+      });
+      Object.defineProperties(event, { keyCode: { value: key[2] }, which: { value: key[2] } });
+      target.dispatchEvent(event);
+    });
+  }
+  function down(name) {
+    if (held.has(name)) return;
+    held.set(name, setInterval(function () { fire(name, 'keydown', true); }, 90));
+    fire(name, 'keydown', false);
+  }
+  function up(name) {
+    if (!held.has(name)) return;
+    clearInterval(held.get(name));
+    held.delete(name);
+    fire(name, 'keyup', false);
+  }
+
+  var style = document.createElement('style');
+  style.textContent = `
+    #kayaz-pad { --key-size: clamp(42px, 13vmin, 60px); position:fixed; inset:0;
+      z-index:2147483647; display:none; pointer-events:none; font-family:system-ui,sans-serif; }
+    #kayaz-pad.on { display:block; }
+    #kayaz-pad .z { position:absolute; bottom:calc(12px + env(safe-area-inset-bottom)); }
+    #kayaz-pad .dp { left:calc(12px + env(safe-area-inset-left)); display:grid; gap:4px;
+      grid-template-columns:repeat(3,var(--key-size)); grid-template-rows:repeat(3,var(--key-size)); }
+    #kayaz-pad .dp[hidden], #kayaz-pad .stick[hidden] { display:none; }
+    #kayaz-pad .u { grid-area:1/2; } #kayaz-pad .l { grid-area:2/1; }
+    #kayaz-pad .r { grid-area:2/3; } #kayaz-pad .d { grid-area:3/2; }
+    #kayaz-pad .ac { right:calc(12px + env(safe-area-inset-right)); display:grid;
+      grid-template-columns:repeat(2,var(--key-size)); gap:6px; }
+    #kayaz-pad .b, #kayaz-pad .stick { pointer-events:auto; touch-action:none; user-select:none;
+      -webkit-user-select:none; -webkit-touch-callout:none; box-sizing:border-box; margin:0; padding:0;
+      border:1px solid #fff5; background:rgba(16,8,10,.65); color:#fff; font:800 18px system-ui,sans-serif;
+      border-radius:14px; display:grid; place-items:center; box-shadow:inset 0 1px 0 #fff3,0 6px 16px #0007; }
+    #kayaz-pad .b { width:var(--key-size); height:var(--key-size); }
+    #kayaz-pad .b.hit { background:#c8394fe6; }
+    #kayaz-pad .sp { grid-column:span 2; width:auto; letter-spacing:1px; font-size:12px; }
+    #kayaz-pad .stick { left:calc(12px + env(safe-area-inset-left)); width:clamp(96px,30vmin,148px);
+      aspect-ratio:1; border-radius:50%; cursor:grab; }
+    #kayaz-pad .stick::before { content:''; position:absolute; inset:15%; border:1px solid #fff3; border-radius:50%; }
+    #kayaz-pad .stick.hit { cursor:grabbing; }
+    #kayaz-pad .thumb { width:42%; aspect-ratio:1; border-radius:50%; background:#4d373c;
+      border:1px solid #fff8; box-shadow:0 3px 8px #0008; pointer-events:none; }
+    #kayaz-pad .stick.hit .thumb { background:#c8394f; }
+  `;
+  document.head.appendChild(style);
+
+  var pad = document.createElement('div');
+  pad.id = 'kayaz-pad';
+  pad.innerHTML = `
+    <div class="z dp" role="group" aria-label="D-pad">
+      <button type="button" class="b u" data-key="up" aria-label="Up">▲</button>
+      <button type="button" class="b l" data-key="left" aria-label="Left">◀</button>
+      <button type="button" class="b r" data-key="right" aria-label="Right">▶</button>
+      <button type="button" class="b d" data-key="down" aria-label="Down">▼</button>
+    </div>
+    <div class="z stick" role="group" aria-label="Joystick" hidden><span class="thumb"></span></div>
+    <div class="z ac" role="group" aria-label="Action buttons">
+      <button type="button" class="b" data-key="r">R</button>
+      <button type="button" class="b" data-key="enter" aria-label="Enter">↵</button>
+      <button type="button" class="b sp" data-key="space">Space</button>
+    </div>`;
+  var dpad = pad.querySelector('.dp');
+  var stick = pad.querySelector('.stick');
+  var thumb = stick.querySelector('.thumb');
+  var directionKeys = ['up', 'down', 'left', 'right'];
+  var stickPointer = null;
+
+  function updateStick(event) {
+    var rect = stick.getBoundingClientRect();
+    var x = event.clientX - (rect.left + rect.width / 2);
+    var y = event.clientY - (rect.top + rect.height / 2);
+    var distance = Math.hypot(x, y);
+    var travel = Math.min(1, rect.width * 0.26 / (distance || 1));
+    thumb.style.transform = 'translate(' + (x * travel) + 'px,' + (y * travel) + 'px)';
+
+    var next = [];
+    if (distance > rect.width * 0.12) {
+      // Each axis engages at 22.5 degrees, leaving room for diagonals.
+      if (Math.abs(y) / distance >= 0.383) next.push(y < 0 ? 'up' : 'down');
+      if (Math.abs(x) / distance >= 0.383) next.push(x < 0 ? 'left' : 'right');
+    }
+    directionKeys.forEach(function (name) { if (!next.includes(name)) up(name); });
+    next.forEach(down);
+  }
+  function resetStick() {
+    stickPointer = null;
+    stick.classList.remove('hit');
+    thumb.style.transform = '';
+    directionKeys.forEach(up);
+  }
+  stick.addEventListener('pointerdown', function (event) {
+    if (stickPointer !== null || event.button !== 0) return;
+    event.preventDefault();
+    stickPointer = event.pointerId;
+    stick.setPointerCapture(stickPointer);
+    stick.classList.add('hit');
+    updateStick(event);
+  });
+  stick.addEventListener('pointermove', function (event) {
+    if (event.pointerId === stickPointer) updateStick(event);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (type) {
+    stick.addEventListener(type, function (event) {
+      if (event.pointerId === stickPointer) resetStick();
+    });
+  });
+
+  var releaseButtons = [];
+  pad.querySelectorAll('[data-key]').forEach(function (button) {
+    var name = button.dataset.key;
+    var pointer = null;
+    function release() {
+      if (pointer === null) return;
+      pointer = null;
+      button.classList.remove('hit');
+      up(name);
+    }
+    releaseButtons.push(release);
+    button.addEventListener('pointerdown', function (event) {
+      if (pointer !== null || event.button !== 0) return;
+      event.preventDefault();
+      pointer = event.pointerId;
+      button.setPointerCapture(pointer);
+      button.classList.add('hit');
+      down(name);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (type) {
+      button.addEventListener(type, function (event) { if (event.pointerId === pointer) release(); });
+    });
+  });
+
+  function releaseAll() {
+    resetStick();
+    releaseButtons.forEach(function (release) { release(); });
+  }
+  window.addEventListener('blur', releaseAll);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) releaseAll(); });
+  ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click', 'touchstart', 'touchmove', 'touchend'].forEach(function (type) {
+    pad.addEventListener(type, function (event) { event.stopPropagation(); });
+  });
+  pad.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+  window.addEventListener('message', function (event) {
+    var data = event.data;
+    if (event.source !== parent || !data || data.kayaz !== 'pad') return;
+    releaseAll();
+    dpad.hidden = data.mode !== 'dpad';
+    stick.hidden = data.mode !== 'joystick';
+    pad.classList.toggle('on', !dpad.hidden || !stick.hidden);
+  });
+  if (document.body) document.body.appendChild(pad);
+  else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(pad); }, { once: true });
+})();
+</script>
 
 <script type="text/plain" id="kbSrc">
 (function () {
@@ -599,6 +792,12 @@ body.locked main.wrap, body.locked footer { opacity: 0; pointer-events: none; }
 'use strict';
 document.getElementById('yr').textContent = new Date().getFullYear();
 var GAMES = [];
+var FEATURED_GAMES = [
+    { title: 'Tux Racer', cat: 'Racing', url: '/games/tux-racer/', img: '/games/tux-racer/cover.webp', direct: true },
+    { title: 'Neverball', cat: 'Puzzle', url: 'https://play.neverball.org/', img: 'https://play.neverball.org/screenshot2.png', external: true },
+    { title: 'SuperTux', cat: 'Platformer', url: 'https://play.supertux.org/releases/0.7.0/', img: 'https://wasmga.me/assets/img/thumb-supertux.png', external: true, kb: true },
+    { title: 'OpenTTD', cat: 'Simulation', url: 'https://openttdonline.com/play/', img: 'https://openttdonline.com/thumbnail.jpg', direct: true }
+];
 var grid = document.getElementById('grid'), catsEl = document.getElementById('cats'),
     q = document.getElementById('q'), shownEl = document.getElementById('shown');
 var activeCat = 'All';
@@ -633,7 +832,7 @@ function render() {
     }
     var frag = document.createDocumentFragment();
     list.forEach(function (g) {
-        var b = document.createElement('button');
+        var b = document.createElement(g.external ? 'a' : 'button');
         b.className = 'tile';
         b.innerHTML = '<div class="tile-img">' + (g.kb ? '<span class="kb-tag">keys</span>' : '') + '</div>' +
             '<div class="tile-body"><div class="tile-name"></div><div class="tile-cat"></div></div>';
@@ -644,7 +843,15 @@ function render() {
         b.querySelector('.tile-img').appendChild(im);
         b.querySelector('.tile-name').textContent = g.title;
         b.querySelector('.tile-cat').textContent = g.cat.toLowerCase();
-        b.onclick = function () { openGame(g); };
+        if (g.external) {
+            b.href = g.url;
+            b.target = '_blank';
+            b.rel = 'noopener noreferrer';
+            b.setAttribute('aria-label', g.title + ' (opens in a new tab)');
+            b.querySelector('.tile-cat').insertAdjacentHTML('beforeend', ' <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>');
+        } else {
+            b.onclick = function () { openGame(g); };
+        }
         frag.appendChild(b);
     });
     grid.appendChild(frag);
@@ -679,9 +886,13 @@ function gateErr(t) {
 function loadGames() {
     return apiGet('games').then(function (r) {
         if (!r.ok) { lock(true); if (r.status === 503) gateErr('access is not set up yet'); return; }
-        GAMES = (r.data.games || []).map(function (g) {
+        var featuredTitles = new Set(FEATURED_GAMES.map(function (g) { return g.title.toLowerCase(); }));
+        var existing = (r.data.games || []).filter(function (g) {
+            return !featuredTitles.has(String(g.title || '').trim().toLowerCase());
+        }).map(function (g) {
             return { title: g.title, cat: g.cat || 'Game', kb: Boolean(g.kb), img: g.img || '', url: g.url };
         });
+        GAMES = FEATURED_GAMES.concat(existing);
         document.getElementById('total').textContent = GAMES.length;
         buildCats();
         render();
@@ -722,8 +933,10 @@ if (userToken) {
 var isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 var frame = document.getElementById('frame'), player = document.getElementById('player'),
     loading = document.getElementById('loading'), note = document.getElementById('note'),
-    padBtn = document.getElementById('padBtn');
-var token = 0, padOn = false, padAvailable = false;
+    padMenu = document.getElementById('padMenu'), padBtn = document.getElementById('padBtn'),
+    externalGame = document.getElementById('externalGame');
+var token = 0, padMode = 'off', pendingPadMode = 'off', padAvailable = false;
+var preferredPad = localStorage.getItem('kz_pad_mode') === 'joystick' ? 'joystick' : 'dpad';
 var SANDBOX_BASE = 'allow-scripts allow-popups allow-forms allow-pointer-lock allow-modals';
 var SANDBOX_TRUSTED = SANDBOX_BASE + ' allow-same-origin';
 function setFrameSandbox(trusted) {
@@ -750,15 +963,15 @@ function bgResume() { try { var r = bgv.play(); if (r && r.catch) r.catch(functi
 function loadDirect(g, my) {
     setFrameSandbox(true);
     padAvailable = false;
-    padBtn.classList.remove('on');
+    setPad('off');
     kbAvailable = false; kbOn = false;
     kbBtn.classList.remove('on');
-    frame.removeAttribute('srcdoc');
-    frame.src = g.url;
     frame.onload = function () {
         if (my !== token) return;
         loading.style.display = 'none';
     };
+    frame.src = g.url;
+    frame.removeAttribute('srcdoc');
 }
 
 function openGame(g, forceDirect, opts) {
@@ -770,19 +983,24 @@ function openGame(g, forceDirect, opts) {
     player.classList.add('on');
     document.body.style.overflow = 'hidden';
     loading.style.display = 'flex';
-    padOn = false; padAvailable = false;
-    padBtn.classList.remove('on');
-    padBtn.style.display = isTouch ? '' : 'none';
+    padAvailable = false;
+    setPad('off');
+    pendingPadMode = opts.padMode || (g.kb && isTouch ? preferredPad : 'off');
+    padMenu.open = false;
+    padMenu.hidden = Boolean(g.direct);
+    externalGame.hidden = !g.direct;
+    if (g.direct) externalGame.href = g.url;
+    document.getElementById('memoryBtn').hidden = Boolean(g.direct);
     kbOn = false; kbAvailable = false;
     kbBtn.classList.remove('on');
-    kbBtn.style.display = isTouch ? '' : 'none';
-    frame.removeAttribute('srcdoc');
+    kbBtn.hidden = Boolean(g.direct);
+    kbBtn.style.display = '';
+    frame.title = g.title;
+    if (forceDirect || g.direct || (!isTouch && !opts.wantKb && !opts.padMode)) { loadDirect(g, my); return; }
+    frame.onload = null;
     setFrameSandbox(false);
     frame.src = 'about:blank';
-
-                                                                                
-                                                                                
-    if (forceDirect || (!isTouch && !opts.wantKb)) { loadDirect(g, my); return; }
+    frame.removeAttribute('srcdoc');
 
     resolveDoc(g.url).then(function (res) {
         if (my !== token) return;
@@ -793,25 +1011,26 @@ function openGame(g, forceDirect, opts) {
                                  : 'this game runs on its own, on-screen controls are off for it');
             return;
         }
-        var base = res.url.replace(/[^/]*$/, '');
+        var base = new URL('.', res.url).href;
         var doc = html;
         if (!/<base\s/i.test(doc)) doc = doc.replace(/<head([^>]*)>/i, '<head$1><base href="' + escAttr(base) + '">');
         if (!/<head/i.test(doc)) doc = '<head><base href="' + escAttr(base) + '"></head>' + doc;
         doc += '\n<' + 'script>' + PAD_SRC + '<\/' + 'script>';
         doc += '\n<' + 'script>' + KB_SRC + '<\/' + 'script>';
-        padAvailable = true; kbAvailable = true;
-        frame.srcdoc = doc;
         frame.onload = function () {
             if (my !== token) return;
+            padAvailable = true; kbAvailable = true;
             loading.style.display = 'none';
             if (opts.wantKb) { setKb(true); showNote('keyboard on, tap keyboard again to hide it'); }
-            else if (g.kb) { setPad(true); showNote('touch controls on, tap the controls button to hide'); }
+            else setPad(pendingPadMode);
             injectWatch(g, my);
         };
+        frame.srcdoc = doc;
     }).catch(function () {
         if (my !== token) return;
         loadDirect(g, my);
         if (opts.wantKb) showNote('the keyboard cannot be added to this game');
+        else if (opts.padMode) showNote('This game uses its own controls.');
     });
 }
 
@@ -851,7 +1070,9 @@ function resolveDoc(url) {
 }
 
 window.reloadDirect = function () {
-    if (currentGame) { showNote('reloading without controls'); openGame(currentGame, true); }
+    if (!currentGame) return;
+    if (!currentGame.direct) showNote('reloading without controls');
+    openGame(currentGame, true);
 };
 
 var UNITY_MEM = 536870912;
@@ -877,7 +1098,7 @@ function watchBoot(g, my) {
         catch (e) { up = true; }
         if (up) {
             loading.style.display = 'none';
-            if (padAvailable) setPad(true);
+            if (padAvailable) setPad(preferredPad);
             showNote('extra memory on (512mb)');
             return;
         }
@@ -894,9 +1115,9 @@ function boostGame(g) {
     player.classList.add('on');
     document.body.style.overflow = 'hidden';
     loading.style.display = 'flex';
-    padOn = false; padAvailable = false;
-    padBtn.classList.remove('on');
-    padBtn.style.display = isTouch ? '' : 'none';
+    padAvailable = false;
+    setPad('off');
+    padMenu.open = false;
     kbOn = false; kbAvailable = false;
     kbBtn.classList.remove('on');
     frame.removeAttribute('srcdoc');
@@ -932,6 +1153,9 @@ window.reloadBoosted = function () { if (currentGame) boostGame(currentGame); };
 
 function closeGame() {
     token++;
+    currentGame = null;
+    setPad('off');
+    padMenu.open = false;
     bgResume();
     player.classList.remove('on');
     document.body.style.overflow = '';
@@ -947,7 +1171,7 @@ var KB_SRC = document.getElementById('kbSrc').textContent;
 function setKb(on) {
     kbOn = on;
     kbBtn.classList.toggle('on', on);
-    if (on && padOn) setPad(false);
+    if (on && padMode !== 'off') setPad('off');
     if (frame.contentWindow) frame.contentWindow.postMessage({ kayaz: 'kb', on: on }, '*');
 }
 function toggleKb() {
@@ -964,16 +1188,29 @@ window.addEventListener('message', function (e) {
     kbBtn.classList.toggle('on', kbOn);
 });
 
-function setPad(on) {
-    if (on && kbOn) setKb(false);
-    padOn = on;
-    padBtn.classList.toggle('on', on);
-    if (frame.contentWindow) frame.contentWindow.postMessage({ kayaz: 'pad', on: on }, '*');
+function setPad(mode) {
+    if (mode !== 'off' && kbOn) setKb(false);
+    padMode = mode;
+    padBtn.classList.toggle('on', mode !== 'off');
+    padMenu.querySelectorAll('[data-mode]').forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    });
+    if (frame.contentWindow) frame.contentWindow.postMessage({ kayaz: 'pad', mode: mode }, '*');
 }
-function togglePad() {
-    if (!padAvailable) { showNote('this game runs on its own, on-screen controls are not available for it'); return; }
-    setPad(!padOn);
-}
+padMenu.querySelectorAll('[data-mode]').forEach(function (button) {
+    button.addEventListener('click', function () {
+        var mode = button.dataset.mode;
+        padMenu.open = false;
+        if (!currentGame) return;
+        if (mode !== 'off') {
+            preferredPad = mode;
+            localStorage.setItem('kz_pad_mode', mode);
+        }
+        pendingPadMode = mode;
+        if (padAvailable || mode === 'off') setPad(mode);
+        else openGame(currentGame, false, { padMode: mode });
+    });
+});
 function goFull() {
     var el = document.getElementById('pwrap');
     if (document.fullscreenElement) { document.exitFullscreen(); return; }
@@ -984,7 +1221,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pl
 
 var MEM_SRC = "(function(){var T=" + UNITY_MEM + ";function w(v){if(!v||v.__kzmem||typeof v.instantiate!=='function')return v;var o=v.instantiate;v.instantiate=function(c,u,p){p=p||{};p.Module=p.Module||{};if(typeof p.Module.TOTAL_MEMORY==='undefined')p.Module.TOTAL_MEMORY=T;return o.call(this,c,u,p);};v.__kzmem=1;return v;}if(window.UnityLoader){w(window.UnityLoader);return;}var h;try{Object.defineProperty(window,'UnityLoader',{configurable:true,get:function(){return h;},set:function(v){h=w(v);}});}catch(e){}})();";
 
-var PAD_SRC = "(function () {\n  if (window.__kayazPad) return;\n  window.__kayazPad = true;\n  var K = {\n    up:    [{k:'ArrowUp',c:'ArrowUp',n:38},{k:'w',c:'KeyW',n:87}],\n    down:  [{k:'ArrowDown',c:'ArrowDown',n:40},{k:'s',c:'KeyS',n:83}],\n    left:  [{k:'ArrowLeft',c:'ArrowLeft',n:37},{k:'a',c:'KeyA',n:65}],\n    right: [{k:'ArrowRight',c:'ArrowRight',n:39},{k:'d',c:'KeyD',n:68}],\n    space: [{k:' ',c:'Space',n:32}],\n    enter: [{k:'Enter',c:'Enter',n:13}],\n    r:     [{k:'r',c:'KeyR',n:82}]\n  };\n  function targets() {\n    var t = [];\n    var c = document.querySelector('canvas');\n    if (c) t.push(c);\n    if (document.body) t.push(document.body);\n    t.push(document);\n    return t;\n  }\n  function fire(type, d, repeat) {\n    var opts = { key: d.k, code: d.c, bubbles: true, cancelable: true, repeat: !!repeat, view: window };\n    var t = targets()[0];\n    var e;\n    try { e = new KeyboardEvent(type, opts); }\n    catch (err) { e = document.createEvent('Events'); e.initEvent(type, true, true); e.key = d.k; e.code = d.c; }\n    try {\n      Object.defineProperty(e, 'keyCode', { get: function () { return d.n; } });\n      Object.defineProperty(e, 'which', { get: function () { return d.n; } });\n    } catch (err) {}\n    try { t.dispatchEvent(e); } catch (err) {}\n  }\n  var held = {};\n  function down(name) {\n    if (held[name]) return;\n    try { window.focus(); } catch (e) {}\n    K[name].forEach(function (d) { fire('keydown', d, false); });\n    held[name] = setInterval(function () {\n      K[name].forEach(function (d) { fire('keydown', d, true); });\n    }, 90);\n  }\n  function up(name) {\n    if (!held[name]) return;\n    clearInterval(held[name]);\n    held[name] = null;\n    K[name].forEach(function (d) { fire('keyup', d); });\n  }\n  var st = document.createElement('style');\n  st.textContent =\n    '#kayaz-pad{position:fixed;left:0;right:0;bottom:0;top:0;z-index:2147483647;pointer-events:none;font-family:system-ui,-apple-system,sans-serif;display:none}' +\n    '#kayaz-pad.on{display:block}' +\n    '#kayaz-pad .z{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom))}' +\n    '#kayaz-pad .dp{left:16px;display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,60px);gap:6px}' +\n    '#kayaz-pad .u{grid-area:1/2}#kayaz-pad .l{grid-area:2/1}#kayaz-pad .r{grid-area:2/3}#kayaz-pad .d{grid-area:3/2}' +\n    '#kayaz-pad .dp button{opacity:1}' +\n    '#kayaz-pad .ac{right:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}' +\n    '#kayaz-pad .sp{width:132px;height:60px;font-size:13px;letter-spacing:2px}' +\n    '#kayaz-pad .sq{width:60px;height:60px}' +\n    '#kayaz-pad .b{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;' +\n    'border:1px solid rgba(255,255,255,.28);background:rgba(16,8,10,.55);color:#fff;font-size:20px;font-weight:800;' +\n    'border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;' +\n    'justify-content:center;box-shadow:inset 1px 1px 0 rgba(255,255,255,.2),0 6px 16px rgba(0,0,0,.45);transition:transform .08s,background .08s}' +\n    '#kayaz-pad .b.hit{background:rgba(255,45,70,.75);border-color:rgba(255,45,70,.95);transform:scale(.94)}';\n  (document.head || document.documentElement).appendChild(st);\n  var pad = document.createElement('div');\n  pad.id = 'kayaz-pad';\n  pad.innerHTML =\n    '<div class=\"z dp\">' +\n      '<button class=\"b sq u\" data-k=\"up\">\u25b2</button>' +\n      '<button class=\"b sq l\" data-k=\"left\">\u25c0</button>' +\n      '<button class=\"b sq d\" data-k=\"down\">\u25bc</button>' +\n      '<button class=\"b sq r\" data-k=\"right\">\u25ba</button>' +\n    '</div>' +\n    '<div class=\"z ac\">' +\n      '<button class=\"b sq\" data-k=\"r\">R</button>' +\n      '<button class=\"b sq\" data-k=\"enter\">\u21b5</button>' +\n      '<button class=\"b sp\" data-k=\"space\">SPACE</button>' +\n    '</div>';\n  function attach() {\n    if (!document.body) { setTimeout(attach, 60); return; }\n    document.body.appendChild(pad);\n    [].forEach.call(pad.querySelectorAll('.b'), function (b) {\n      var name = b.getAttribute('data-k');\n      function on(e) { e.preventDefault(); e.stopPropagation(); b.classList.add('hit'); down(name); }\n      function off(e) { if (e) { e.preventDefault(); e.stopPropagation(); } b.classList.remove('hit'); up(name); }\n      b.addEventListener('pointerdown', on, { passive: false });\n      b.addEventListener('pointerup', off, { passive: false });\n      b.addEventListener('pointercancel', off, { passive: false });\n      b.addEventListener('pointerleave', off, { passive: false });\n      b.addEventListener('touchstart', on, { passive: false });\n      b.addEventListener('touchend', off, { passive: false });\n      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });\n    });\n  }\n  attach();\n  var dpad = pad.querySelector('.dp');\n  window.addEventListener('message', function (e) {\n    var d = e.data;\n    if (!d || d.kayaz !== 'pad') return;\n    pad.classList.toggle('on', !!d.on);\n    if (!d.on) { Object.keys(held).forEach(up); }\n  });\n  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });\n})();\n";
+var PAD_SRC = document.getElementById('padSrc').textContent;
 
 
                                            
