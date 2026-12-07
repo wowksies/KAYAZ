@@ -1,0 +1,494 @@
+=== kayaz.xyz internal =================================================
+  when          2026-12-07 22:08:21   (external, driver)
+  log           C:\Users\yusuf\AppData\Local\Kayaz\logs\kayaz_20261207_220820_pid3904.log
+  process       C:\Users\yusuf\AppData\Local\Kayaz\bin\rohkslnafa.exe   pid 3904
+  OUR exe       0x00007FF7E8280000  size 0x00E0F000  stamp 0x6B170E17   <- NOT the game
+  our code at   0x00007FF7E83CFB50
+  machine       Windows 10.0.19045  16 core(s)  32 GB RAM  1920x1080
+========================================================================
+  THE GAME'S BUILD STAMP IS NOT ABOVE -- externally the line above is
+  our own exe. R6's stamp is on the `[state] build 0x...` line, and on
+  `[entlist] ... this is build stamp 0x...`. Read one of those.
+  A different stamp is a DIFFERENT BINARY -- another account, another
+  store, or a game update -- so every class and offset is re-derived
+  from scratch and none of them are comparable across stamps.
+========================================================================
+22:08:22  panel     console buffer 64x14, window 64x14
+22:08:52  auth      gate 1/3 ok
+22:08:52  sidecar   self-test: OK  (TSC=0x000003D78C1FF825)
+22:08:52  backend   Kayaz driver up -- memory R/W + MSR + kernel + IPI wired.
+22:08:52  msr       sweep 'gameoff' begins, 16 core(s). Columns: index, value on core 0, ALL-CORES or per-core, stable or MOVES on a re-read.
+22:08:52  msr       gameoff 00000010 000003D797CEFD96 per-core MOVES
+22:08:52  msr       sweep 'gameoff' done: 1 readable non-zero, 8446 refused
+22:08:52  attach    RainbowSix.exe pid 1680 is holding 195 MB -- that is a startup stub, not the loaded game. Waiting for the real one instead of deriving every class against a process that is about to exit.
+22:10:23  attach    pid 1680 never grew past 195 MB in 90 s -- attaching to it anyway. If the classes do not resolve, this is the first thing to suspect.
+22:10:23  backend   Process PID: 1680
+22:10:23  backend   CR3 (DTB): 0x33a7e9000
+22:10:23  backend   Base: 0x7ff7ac490000
+22:10:23  auth      gate 3/3 ok  (+1 like this in the last minute)
+22:10:25            === kayaz.xyz external ================================================
+22:10:25              when          2026-12-07 22:10:25   (external, driver)
+22:10:25              log           C:\Users\yusuf\AppData\Local\Kayaz\logs\kayaz_20261207_220820_pid3904.log
+22:10:25              game pid      1680
+22:10:25              game module   0x00007FF7AC490000  BUILD STAMP 0xFF6BBC1E
+22:10:25              machine       16 core(s)  31 GB RAM
+22:10:25            ========================================================================
+22:10:25              READ THE BUILD STAMP ABOVE before calling anything here a regression.
+22:10:25  bones     0 custom model(s) total
+22:10:26  config    loaded from C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini
+22:10:26  view-scan scanner started for pid=1680
+22:10:26  overlay   overlay thread started  (tid 15844)
+22:10:26  overlay   waiting for R6's window
+22:10:26  dumpcfg   C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat is for build 0x81F5E896, this is 0xFF6BBC1E -- but it carries 6 cross-build anchor(s), keeping it as a candidate
+22:10:26  dumpcfg   no cfg for build 0xFF6BBC1E, using the CROSS-BUILD anchors from C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat (dumped on build 0x81F5E896) -- the classes are re-found on this build, no dump needed here
+22:10:26  view-scan layout pid=1680 module=0x7FF7AC490000 anchor-fnv=DF80FE5E length=40 block-from-hit=-676 cam+0x190 vp+0x250
+22:10:26  view-scan camera poll thread ready
+22:10:26  entlist   entitylist.cfg: rva 0x13BA5378 pos +0x160
+22:10:26  entlist   node class NOT pinned: this is build stamp 0xFF6BBC1E image 0x15EDB000, and node_rva 0x146F4428 was measured on a different build
+22:10:26  nskel     fitted rigs PARKED (kFittedRigsParked) -- the named pose is the skeleton
+22:10:26  entlist   waiting for the game to finish loading before resolving anything (image readable, window not yet)
+22:10:26  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window
+22:10:26  entv2     sig: 0 raw hit(s) in .text
+22:10:26  entv2     sig: no lea found behind any hit
+22:10:26  entv2     derive: signature found nothing in 203 ms -- falling back to the heap route.
+22:10:26  entv2     heap A: 111 distinct module pointer(s) in 63 ms
+22:10:26  entv2     heap B: 0 real vtable(s)
+22:10:26  entv2     derive: heap route did not resolve either. Retrying shortly.
+22:10:26  entv2     classic path has 0/0 with positions and EntityV2 returned nothing
+22:10:26  havok     walk saw 21 region(s), 167 MB, 43 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:10:31  view-scan pattern budget reached; next slice starts at 0x7FF7B0C90508 (other)
+22:10:31  view-scan pattern slice: 48/551 region(s), requested 242 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused
+22:10:31  view-scan pattern not found (5054ms) [rpm_ok=283 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 1000ms
+22:10:36  overlay   still no window for pid 1680 after 10 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:10:56  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0
+22:11:11  entv2     the entity list has not produced a character in 45032 ms -- starting the warm-up after all
+22:11:11  entv2     warm-up: resolving class + first sweep
+22:11:11  entv2     warm-up: class not resolved after 343 ms
+22:11:26  entv2     sig: 0 raw hit(s) in .text  (+19 like this in the last minute)
+22:11:26  entv2     sig: no lea found behind any hit  (+19 like this in the last minute)
+22:11:26  entv2     derive: signature found nothing in 313 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:11:26  entv2     heap A: 111 distinct module pointer(s) in 94 ms  (+19 like this in the last minute)
+22:11:26  entv2     heap B: 0 real vtable(s)  (+19 like this in the last minute)
+22:11:26  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:11:26  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+22:11:30  havok     walk saw 21 region(s), 167 MB, 43 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+13 like this in the last minute)
+22:11:36  overlay   still no window for pid 1680 after 70 s -- is the game running, and borderless/windowed?  (tid 15844)  (+5 like this in the last minute)
+22:11:43  view-scan pattern budget reached; next slice starts at 0x7FF7B4C8FB48 (other)  (+5 like this in the last minute)
+22:11:43  view-scan pattern slice: 1/551 region(s), requested 13 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused  (+5 like this in the last minute)
+22:11:43  view-scan pattern not found (5905ms) [rpm_ok=13 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms  (+5 like this in the last minute)
+22:11:56  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+22:12:26  entv2     sig: 0 raw hit(s) in .text  (+19 like this in the last minute)
+22:12:26  entv2     sig: no lea found behind any hit  (+19 like this in the last minute)
+22:12:26  entv2     derive: signature found nothing in 422 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:12:27  entv2     heap A: 111 distinct module pointer(s) in 110 ms  (+19 like this in the last minute)
+22:12:27  entv2     heap B: 0 real vtable(s)  (+19 like this in the last minute)
+22:12:27  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:12:27  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+22:12:32  havok     walk saw 21 region(s), 167 MB, 43 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+13 like this in the last minute)
+22:12:36  overlay   still no window for pid 1680 after 130 s -- is the game running, and borderless/windowed?  (tid 15844)  (+5 like this in the last minute)
+22:12:52  view-scan pattern budget reached; next slice starts at 0x7FF7B7D8F3D1 (other)  (+4 like this in the last minute)
+22:12:52  view-scan pattern slice: 1/553 region(s), requested 11 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused  (+4 like this in the last minute)
+22:12:52  view-scan pattern not found (5538ms) [rpm_ok=11 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms  (+4 like this in the last minute)
+22:12:56  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+22:13:26  entlist   still no game window after 180 s -- resolving anyway
+22:13:27  entv2     sig: 0 raw hit(s) in .text  (+19 like this in the last minute)
+22:13:27  entv2     sig: no lea found behind any hit  (+19 like this in the last minute)
+22:13:27  entv2     derive: signature found nothing in 547 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:13:27  entv2     heap A: 111 distinct module pointer(s) in 110 ms  (+19 like this in the last minute)
+22:13:27  entv2     heap B: 0 real vtable(s)  (+19 like this in the last minute)
+22:13:27  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:13:27  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+22:13:35  havok     walk saw 23 region(s), 167 MB, 43 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+13 like this in the last minute)
+22:13:37  overlay   still no window for pid 1680 after 190 s -- is the game running, and borderless/windowed?  (tid 15844)  (+5 like this in the last minute)
+22:13:56  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:14:01  view-scan pattern budget reached; next slice starts at 0x7FF7BC58E8D9 (other)  (+4 like this in the last minute)
+22:14:01  view-scan pattern slice: 1/553 region(s), requested 18 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused  (+4 like this in the last minute)
+22:14:01  view-scan pattern not found (5229ms) [rpm_ok=18 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms  (+4 like this in the last minute)
+22:14:27  entv2     sig: 0 raw hit(s) in .text  (+19 like this in the last minute)
+22:14:27  entv2     sig: no lea found behind any hit  (+19 like this in the last minute)
+22:14:27  entv2     derive: signature found nothing in 672 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:14:27  entv2     heap A: 111 distinct module pointer(s) in 94 ms  (+19 like this in the last minute)
+22:14:27  entv2     heap B: 0 real vtable(s)  (+19 like this in the last minute)
+22:14:27  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:14:27  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+22:14:36  havok     walk saw 21 region(s), 167 MB, 43 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+13 like this in the last minute)
+22:14:37  overlay   still no window for pid 1680 after 250 s -- is the game running, and borderless/windowed?  (tid 15844)  (+5 like this in the last minute)
+22:14:39  entlist   sig: 1 hit(s), all agree -> vtable rva 0x1397AB80 (sibling 0x13951E50)
+22:14:39  entlist   sig overrode entitylist.cfg: rva 0x13BA5378 -> 0x1397AB80.
+22:14:39  xbuild    4 anchor(s) from C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat
+22:14:40  xbuild    read the game's .text: 309 MB in 119 ms (100.0% complete)
+22:14:40  xbuild    145108 vtable-store site(s), 46590 distinct vtable(s) in 420 ms
+22:14:40  xbuild    CHARACTER 0 candidate(s) -- not used (61 ms)
+22:14:40  xbuild    ENTITY    0 candidate(s) -- not used (46 ms)
+22:14:40  xbuild    DAMAGE    0 candidate(s) -- the sweep will pick the one every character owns (295 ms)
+22:14:40  xbuild    SKELETON  0 candidate(s) -- not used (54 ms)
+22:14:40  xbuild    no identity-quaternion store found here -- falling back to the cfg's facing candidate(s) from build 0x81F5E896
+22:14:40  xbuild    facing candidate(s): +0x20 +0x60 -- the one whose yaw tracks the camera wins
+22:14:40  xbuild    CHARACTER did not resolve -- cross-build OFF, nothing guessed
+22:14:40  entlist   ENTITY sig 0: 0 hit(s), none resolve to a sane vtable
+22:14:40  entlist   ENTITY: no signature resolved -- disabled, not guessed
+22:14:40  entlist   CHARACTER sig 0: 0 hit(s), none resolve to a sane vtable
+22:14:40  entlist   CHARACTER: no signature resolved -- disabled, not guessed
+22:14:40  entlist   DAMAGE sig 0: 0 hit(s), none resolve to a sane vtable
+22:14:40  entlist   DAMAGE: no signature resolved -- disabled, not guessed
+22:14:40  entlist   character mode UNAVAILABLE -- staying on the vtable-A +0x160 path with the geometric root filter
+22:14:40  entlist   class = 0x7FF7BFE0AB80 (base 0x7FF7AC490000 + rva 0x1397AB80 from SIG), pos +0x160, rot +0x0 (will search)
+22:14:56  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:15:08  view-scan pattern budget reached; next slice starts at 0x7FF7C1F67F8B (other)  (+4 like this in the last minute)
+22:15:08  view-scan pattern slice: 187/757 region(s), requested 24 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused  (+4 like this in the last minute)
+22:15:08  view-scan pattern not found (5410ms) [rpm_ok=202 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms  (+4 like this in the last minute)
+22:15:14  watchdog  ===============================================
+22:15:14  watchdog  RainbowSix.exe (pid 1680) has EXITED. Everything below
+22:15:14  watchdog  this line about unreadable PE headers or a missing
+22:15:14  watchdog  window is that, not a bad build. Waiting for the game.
+22:15:14  watchdog  RainbowSix.exe (pid 1680) exit code 0x0000002A -- unexpected -- a code above 0xC0000000 is an unhandled exception
+22:15:14  watchdog  it ran for 4 min 50 s
+22:15:14  watchdog  memory AT THE MOMENT IT WENT: 24230 of 32721 MB free (25% in use). A game that dies with little free memory may simply have run out.
+22:15:14  watchdog  Windows logs the faulting MODULE and OFFSET for a crash: Event Viewer > Windows Logs > Application, source "Application Error", newest entry for RainbowSix.exe. That names what actually broke.
+22:15:14            =======================================================
+22:15:14               Rainbow Six is not running.
+22:15:14               Please launch the game and get to the MAIN MENU.
+22:15:14               Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:15:14  entv2     heap route: cannot read PE headers
+22:15:16               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:15:17               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:15:17  entv2     sig: no .text section
+22:15:17               Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 290 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:15:20               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:15:22               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:15:23               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:15:24               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:15:26               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:15:27               Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:15:28               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:15:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+20 like this in the last minute)
+22:15:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+20 like this in the last minute)
+22:15:32               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:15:32  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+9 like this in the last minute)
+22:15:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:15:38               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:15:42               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:15:44               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:15:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:15:50               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:15:56               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0
+22:15:59               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:16:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:16:05               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:16:07               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:16:11               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:16:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:16:17               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:16:17               Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:16:17  overlay   still no window for pid 1680 after 350 s -- is the game running, and borderless/windowed?  (tid 15844)  (+3 like this in the last minute)
+22:16:20               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:16:20  entv2     sig: no .text section  (+5 like this in the last minute)
+22:16:23               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+3 like this in the last minute)
+22:16:24               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:16:27               Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:16:27               Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 360 s -- is the game running, and borderless/windowed?  (tid 15844)  (+5 like this in the last minute)
+22:16:28               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+4 like this in the last minute)
+22:16:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:16:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:16:32               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:16:32  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+2 like this in the last minute)
+22:16:32               Waiting for RainbowSix.exe   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:16:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:16:38               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:16:40               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:16:42               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:16:42               Waiting for RainbowSix.exe   [view-scan] pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+22:16:42  view-scan pattern not found (86370ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+22:16:47               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:16:50               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:16:56  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:16:59               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:17:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:17:07               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:17:08               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 400 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:17:08  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+8 like this in the last minute)
+22:17:14               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:17:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:17:16               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:17:17               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:17:20  entv2     sig: no .text section  (+2 like this in the last minute)
+22:17:23               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+4 like this in the last minute)
+22:17:24               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:17:26               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:17:27               Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:17:28  overlay   still no window for pid 1680 after 420 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:17:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:17:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:17:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:17:32               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:17:32  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+2 like this in the last minute)
+22:17:35               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:17:36               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:17:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:17:38               Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 430 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:17:42               Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:17:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:17:56               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:18:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:18:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:18:07               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:18:08               Waiting for RainbowSix.exe   [entv2] sig: no .text section  (+4 like this in the last minute)
+22:18:11               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:18:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:18:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:18:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:18:16               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+4 like this in the last minute)
+22:18:17               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [view-scan] pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+22:18:17  view-scan pattern not found (86359ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+22:18:18               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 470 s -- is the game running, and borderless/windowed?  (tid 15844)  (+2 like this in the last minute)
+22:18:20  entv2     sig: no .text section  (+5 like this in the last minute)
+22:18:22               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:18:23               Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:18:24               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+5 like this in the last minute)
+22:18:26               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:18:26               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:18:27               Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:18:28  overlay   still no window for pid 1680 after 480 s -- is the game running, and borderless/windowed?  (tid 15844)  (+2 like this in the last minute)
+22:18:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+3 like this in the last minute)
+22:18:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:18:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:18:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:18:36               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:18:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:18:38               Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:18:41               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:18:42               Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:18:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:18:47               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:18:48               Waiting for RainbowSix.exe   [overlay] still no window for pid 1680 after 500 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:18:50               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:18:56               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:18:56  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0
+22:18:58               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [overlay] still no window for pid 1680 after 510 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:19:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:19:07               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:19:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+3 like this in the last minute)
+22:19:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:19:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:19:16               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:19:18               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [overlay] still no window for pid 1680 after 530 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:19:20               Waiting for RainbowSix.exe   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:19:22               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:19:23               Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:19:24               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:19:26               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:19:27               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:19:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:19:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:19:32  entv2     sig: no .text section  (+3 like this in the last minute)
+22:19:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:19:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:19:38               Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:19:41               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:19:42               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:19:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:19:47               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:19:48               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:19:48               Waiting for RainbowSix.exe   [overlay] still no window for pid 1680 after 560 s -- is the game running, and borderless/windowed?  (tid 15844)  (+3 like this in the last minute)
+22:19:51               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [view-scan] pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+22:19:51  view-scan pattern not found (86364ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+22:19:53               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:19:56               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:19:56               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0
+22:20:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:20:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:20:07               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:20:08  overlay   still no window for pid 1680 after 580 s -- is the game running, and borderless/windowed?  (tid 15844)  (+1 like this in the last minute)
+22:20:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+3 like this in the last minute)
+22:20:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:20:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:20:19               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [overlay] still no window for pid 1680 after 590 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:20:20               Waiting for RainbowSix.exe   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:20:22               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:20:23               Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:20:24               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:20:27               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:20:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [overlay] still no window for pid 1680 after 600 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:20:29               Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:20:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:20:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:20:32  entv2     sig: no .text section  (+2 like this in the last minute)
+22:20:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:20:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:20:38               Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:20:41               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:20:42               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:20:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:20:47               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:20:48               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+5 like this in the last minute)
+22:20:50               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:20:56               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:20:56               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:21:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:21:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:21:07               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:21:11               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:21:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+3 like this in the last minute)
+22:21:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:21:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:21:16               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:21:17               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:21:19               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [overlay] still no window for pid 1680 after 650 s -- is the game running, and borderless/windowed?  (tid 15844)  (+1 like this in the last minute)
+22:21:20               Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:21:22               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:21:23               Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:21:24               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:21:26               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [view-scan] pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+22:21:26  view-scan pattern not found (86607ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+22:21:26  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:21:27               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:21:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [overlay] still no window for pid 1680 after 660 s -- is the game running, and borderless/windowed?  (tid 15844)  (+3 like this in the last minute)
+22:21:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:21:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:21:32  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+4 like this in the last minute)
+22:21:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:21:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:21:38               Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:21:41               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:21:42               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:21:44  entv2     sig: no .text section  (+5 like this in the last minute)
+22:21:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:21:48               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:21:50               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:21:56               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:21:56               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0
+22:21:59               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:21:59               Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 690 s -- is the game running, and borderless/windowed?  (tid 15844)  (+3 like this in the last minute)
+22:22:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:22:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:22:07               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:22:09               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 700 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:22:11               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:22:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:22:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:22:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:22:16               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:22:19               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 710 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:22:22               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:22:23               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:22:26               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:22:27               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:22:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:22:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:22:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:22:32               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:22:32               Waiting for RainbowSix.exe   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:22:32  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+3 like this in the last minute)
+22:22:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:22:36               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+2 like this in the last minute)
+22:22:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:22:38               Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:22:41               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:22:42               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:22:44  entv2     sig: no .text section  (+3 like this in the last minute)
+22:22:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:22:47               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:22:48               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+7 like this in the last minute)
+22:22:50               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:22:53               Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:22:56               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:22:56               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:22:59               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:22:59               Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 750 s -- is the game running, and borderless/windowed?  (tid 15844)  (+1 like this in the last minute)
+22:23:00               Waiting for RainbowSix.exe   [view-scan] pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+22:23:00  view-scan pattern not found (86511ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+22:23:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+2 like this in the last minute)
+22:23:07               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:23:09               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 760 s -- is the game running, and borderless/windowed?  (tid 15844)  (+2 like this in the last minute)
+22:23:11               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:23:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+2 like this in the last minute)
+22:23:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:23:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:23:16               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:23:19               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [overlay] still no window for pid 1680 after 770 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:23:22               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:23:26               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:23:26  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0
+22:23:27               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:23:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:23:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:23:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:23:32               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:23:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:23:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:23:38               Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:23:42               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:23:44               Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:23:47               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:23:47               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:23:48               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+7 like this in the last minute)
+22:23:50               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 800 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:23:50  entv2     sig: no .text section  (+4 like this in the last minute)
+22:23:53               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:23:59               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:24:00               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 810 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:24:00  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:24:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:24:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:24:05               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:24:07               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:24:12               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:24:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+3 like this in the last minute)
+22:24:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:24:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:24:17  entv2     classic path has 0/0 with positions and EntityV2 returned nothing
+22:24:20               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 830 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:24:22               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:24:23               Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:24:26               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:24:26  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:24:27               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:24:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:24:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:24:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:24:32               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:24:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [view-scan] pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+22:24:35  view-scan pattern not found (86561ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+22:24:35               Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:24:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:24:38               Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:24:40  overlay   still no window for pid 1680 after 850 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:24:42               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:24:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:24:47               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:24:48               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:24:50               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 860 s -- is the game running, and borderless/windowed?  (tid 15844)  (+1 like this in the last minute)
+22:24:50               Waiting for RainbowSix.exe   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:24:56               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:24:56  entv2     sig: no .text section  (+4 like this in the last minute)
+22:24:56               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0
+22:24:59               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:25:02               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [entv2] sig: no .text section
+22:25:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+22:25:07               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:25:10               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [overlay] still no window for pid 1680 after 880 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:25:12               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:25:12               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+3 like this in the last minute)
+22:25:14               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:25:14  entv2     heap route: cannot read PE headers  (+19 like this in the last minute)
+22:25:20               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+22:25:20               Waiting for RainbowSix.exe   [overlay] still no window for pid 1680 after 890 s -- is the game running, and borderless/windowed?  (tid 15844)
+22:25:22               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:25:23               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:25:27               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:25:29               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section  (+2 like this in the last minute)
+22:25:29  entv2     derive: signature found nothing in 0 ms -- falling back to the heap route.  (+19 like this in the last minute)
+22:25:29  entv2     derive: heap route did not resolve either. Retrying shortly.  (+19 like this in the last minute)
+22:25:30               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [overlay] still no window for pid 1680 after 900 s -- is the game running, and borderless/windowed?  (tid 15844)  (+1 like this in the last minute)
+22:25:35               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:25:37               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:25:38               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] sig: no .text section
+22:25:41               Waiting for RainbowSix.exe.   [entv2] sig: no .text section  (+1 like this in the last minute)
+22:25:42               Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+22:25:47               Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..   [entv2] sig: no .text section
+22:25:47  entv2     classic path has 0/0 with positions and EntityV2 returned nothing
+22:25:48               Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+4 like this in the last minute)
+22:25:56  entv2     sig: no .text section  (+3 like this in the last minute)
+22:25:56               Waiting for RainbowSix.exe   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1199, current block 0x0  (+1 like this in the last minute)
+22:25:59               Waiting for RainbowSix.exe...      Waiting for RainbowSix.exe      Waiting for RainbowSix.exe.   [entv2] sig: no .text section
+22:26:04               Waiting for RainbowSix.exe.      Waiting for RainbowSix.exe..      Waiting for RainbowSix.exe...   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+5 like this in the last minute)
