@@ -1,0 +1,712 @@
+=== kayaz.xyz internal =================================================
+  when          2026-11-24 20:44:42   (external, driver)
+  log           C:\Users\yusuf\AppData\Local\Kayaz\logs\kayaz_20261124_204442_pid18464.log
+  process       C:\Users\yusuf\AppData\Local\Kayaz\bin\rohkslnafa.exe   pid 18464
+  OUR exe       0x00007FF7220D0000  size 0x00D9E000  stamp 0x6B05F693   <- NOT the game
+  our code at   0x00007FF722208790
+  machine       Windows 10.0.19045  16 core(s)  32 GB RAM  1920x1080
+========================================================================
+  THE GAME'S BUILD STAMP IS NOT ABOVE -- externally the line above is
+  our own exe. R6's stamp is on the `[state] build 0x...` line, and on
+  `[entlist] ... this is build stamp 0x...`. Read one of those.
+  A different stamp is a DIFFERENT BINARY -- another account, another
+  store, or a game update -- so every class and offset is re-derived
+  from scratch and none of them are comparable across stamps.
+========================================================================
+20:44:42  panel     console buffer 64x14, window 64x14
+20:44:43  auth      gate 1/3 ok
+20:44:43  backend   Connected to WinNotify.
+20:44:46  attach    pid 11748: 7012 MB and steady for 3000 ms -- this is the game.
+20:44:46  backend   Process PID: 11748
+20:44:46  backend   CR3 (DTB): 0x5488c7000
+20:44:46  backend   Base: 0x7ff77d250000
+20:44:46            === kayaz.xyz external ================================================
+20:44:46              when          2026-11-24 20:44:46   (external, driver)
+20:44:46              log           C:\Users\yusuf\AppData\Local\Kayaz\logs\kayaz_20261124_204442_pid18464.log
+20:44:46              game pid      11748
+20:44:46              game module   0x00007FF77D250000  BUILD STAMP 0xFCF66644
+20:44:46              machine       16 core(s)  31 GB RAM
+20:44:46            ========================================================================
+20:44:46              READ THE BUILD STAMP ABOVE before calling anything here a regression.
+20:44:46  config    loaded from C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini
+20:44:46  view-scan scanner started for pid=11748
+20:44:46  overlay   overlay thread started  (tid 17432)
+20:44:46  overlay   waiting for R6's window
+20:44:46  view-scan camera poll thread ready
+20:44:46  entlist   entitylist.cfg: rva 0x13BA5378 pos +0x160
+20:44:46  entlist   node class NOT pinned: this is build stamp 0xFCF66644 image 0x1B0C0000, and node_rva 0x146F4428 was measured on a different build
+20:44:46  dumpcfg   C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat is for build 0x81F5E896, this is 0xFCF66644 -- but it carries 6 cross-build anchor(s), keeping it as a candidate
+20:44:46  nskel     fitted rigs PARKED (kFittedRigsParked) -- the named pose is the skeleton
+20:44:46  dumpcfg   no cfg for build 0xFCF66644, using the CROSS-BUILD anchors from C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat (dumped on build 0x81F5E896) -- the classes are re-found on this build, no dump needed here
+20:44:46  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window
+20:44:46  entlist   waiting for the game to finish loading before resolving anything (image readable, window not yet)
+20:44:46  view-scan layout pid=11748 module=0x7FF77D250000 anchor-fnv=DF80FE5E length=40 block-from-hit=-676 cam+0x190 vp+0x250
+20:44:46  overlay   GPU: AMD Radeon RX 5700 XT, 8152 MB dedicated, 16361 MB shared
+20:44:46  overlay   displays: 2 [1920x1080@144Hz PRIMARY, 1920x1080@144Hz]  -- MULTI-MONITOR: DWM composes every display, and a desktop recorder duplicates one of them; the user measured that dropping to a single 1080p screen is much smoother
+20:44:46  overlay   VRAM at startup: using 2 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)
+20:44:46  overlay   frame-latency waitable object ACTIVE (requested 2, reported 2): wait before drawing, with compositor pacing retained
+20:44:46  overlay   window + D3D11 created  (tid 17432)
+20:44:46  chams     galaxy texture 512x512 with 10 mip levels ready
+20:44:46  intro     off in the config -- not loading any of it
+20:44:46  badges    78 operator badges ready (500x400 atlas)
+20:44:46  overlay   ImGui + fonts ready  (tid 17432)
+20:44:46  overlay   R6's window thread is tid 16560  (tid 17432)
+20:44:46  overlay   R6 window 0x0000000000F00876 1920x1080 -- our overlay window 0x0000000000030C92 on top of it (no hooks), transparency via DirectComposition, click-through layered (the pointer is R6's)
+20:44:46  overlay   INSERT opens the menu. Run R6 in BORDERLESS or windowed.
+20:44:47  overlay   paced by DwmFlush (Present(0,0)); a waitable timer is held in reserve if DwmFlush stops pacing
+20:44:47  overlay   display refresh 6.94 ms (144 Hz); overlay thread at HIGHEST priority
+20:44:47  overlay   configured frame cap 0 FPS (0 = uncapped); menu always follows display cadence.
+20:44:47  overlay   stream proof OFF -- the overlay is in captures again
+20:44:47  team      char+0x690 (u64) remembered from an earlier session on this build
+20:44:47  esp-filt  total=0 player=0 teamok=0 alive=0 havepos=0 groups=0  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen:   <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+20:44:47  state     build 0xFCF66644 image 0x1B0C0000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat
+20:44:47  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8
+20:44:47  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0
+20:44:47  state     counts total=0 havepos=0 groups=0 | skeletons posed=0
+20:44:47  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (0.0 0.0 0.0)
+20:44:47  state     memory R6 private 7032 MB, working set 3499 MB | our scan buffers ~214 MB | machine 19122 of 32721 MB free
+20:44:47  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 0 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 0 occluder(s)
+20:44:47  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=learned)
+20:44:47  entlist   game is up (image readable, window found) after 0 s -- resolving now
+20:44:47  entlist   sig: 4 hits but they DISAGREE on the vtable -- refusing to use it, keeping rva 0x13BA5378. The pattern has half-broken; re-cut it.
+20:44:47  entlist   build stamp 0xFCF66644 image 0x1B0C0000 is not the build the fallback rva 0x13BA5378 came from -- not using it
+20:44:47  xbuild    4 anchor(s) from C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat
+20:44:48  xbuild    read the game's .text: 275 MB in 228 ms (100.0% complete)
+20:44:48  overlay   frame-latency waiting verified after 120 accepted frames
+20:44:48  xbuild    140533 vtable-store site(s), 45609 distinct vtable(s) in 368 ms
+20:44:48  xbuild    CHARACTER rva 0x11647F60  (anchor, 85 ms)
+20:44:48  xbuild    ENTITY    rva 0x1154E208  (anchor, 79 ms)
+20:44:48  xbuild    component array +0xE0, count +0xE8  (first of 1 candidate pair(s) from the ENTITY constructor on THIS build -- the sweep re-measures it if it pairs nothing)
+20:44:49  xbuild    DAMAGE    3 candidate(s) -- the sweep will pick the one every character owns (359 ms)
+20:44:49  xbuild    SKELETON  0 candidate(s) -- not used (92 ms)
+20:44:49  xbuild    facing candidate(s): +0x50 +0x60 -- the one whose yaw tracks the camera wins
+20:44:49  entlist   CROSS-BUILD CHARACTER MODE: CHARACTER 0x11647F60, ENTITY 0x1154E208 array +0xE0/+0xE8, DAMAGE unresolved, hit list +0x350/+0x358 -- the position offset is measured from the characters themselves
+20:44:49  entlist   class = 0x7FF78E897F60 (base 0x7FF77D250000 + rva 0x11647F60 CHARACTER sig), pos +0x0, rot +0x0 (will search)
+20:44:49  entv2     warm-up NOT STARTED: the entity list is driving (2500 ms in), so this pipeline's result would go straight to standby. It starts by itself if the list stops.
+20:44:49  nskel     sections: .text@1000+113035F6 .rdata@11305000+CE2BB8 .data@11FE8000+14502B4 .pdata@13439000+3F9054 .00cfg@13833000+38 .gxfg@13834000+41F0 .retplne@13839000+7C .tls@1383A000+4651 .voltbl@1383F000+2E3 _RDATA@13840000+E8D4 .UBX0@1384F000+1A20CD .UBX1@139F2000+757E68C .reloc@1AF71000+F8 .rsrc@1AF72000+14D714
+20:44:50  entv2     cache: fingerprint matched but the class is not in this process -- deriving fresh
+20:44:51  entv2     sig: 0 raw hit(s) in .text
+20:44:51  entv2     sig: no lea found behind any hit
+20:44:51  entv2     derive: entity list is driving -- heap route skipped
+20:44:51  entv2     classic path has 0/0 with positions and EntityV2 returned nothing
+20:44:51  pos       no orthonormal transform in actor 0x17F8AFBA710 +0x10..+0x400 (sel@0x5E=16256)
+20:44:51  view-scan pattern budget reached; next slice starts at 0x180151F0000 (heap)
+20:44:51  view-scan pattern slice: 823/6518 region(s), requested 899 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused
+20:44:51  view-scan pattern not found (5182ms) [rpm_ok=0 rpm_blocked=242 drv_saved=1352 drv_fail=242] — retry in 1000ms
+20:44:52  overlay   432 frames in 5.0 s | presenting every 1 refresh(es) (144 Hz target)
+20:44:52  overlay   432 frames in 5.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 86.5%, two 13.5%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 39 | 0 skipped with nothing on them | 248 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them
+20:44:52  overlay   pacing wait p50 6.61 ms p95 11.01 max 14.36 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)
+20:44:52  overlay   loop period p50 7.23 ms p95 11.69 max 49.85 | frame work p50 0.49 p95 1.46 max 41.63 (CPU p50 0.16 p95 0.47 | our draw p50 0.05 p95 0.08 | Present MEASURED p50 0.26 p95 1.11 max 3.14) | before the wait p50 0.00 p95 0.06 max 2.72
+20:44:52  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.75 ms | delivered every 11.6 ms on AVERAGE (median 7.23 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 2.1 ms for how late our layer reaches the screen
+20:44:52  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 5015 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.
+20:44:52  overlay   DRIVER reads: 24709/s total | view-scan(19224) 17709/s avg 22617B, ent-cache(12836) 3181/s avg 247788B, entlist-heap(19428) 1700/s avg 216582B, havok-world(19976) 1614/s avg 203648B, ent-sweep(12724) 369/s avg 155186B, entlist-tick(16324) 81/s avg 1424099B, nskel-pose(20124) 55/s avg 1037340B
+20:44:52                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.
+20:44:52  overlay   VRAM now: using 29 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)
+20:44:52  framepace game unfocused: 312 attempts, 312 submitted, 0 GPU-busy; average wait 6.81 ms, CPU 0.20 ms, Present 0.34 ms (max 2.32); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.61 ms/wait, buffer 0.15 ms/wait (max 2.43, including retries); frame limit 2
+20:44:52  framepace game focused: 120 attempts, 120 submitted, 0 GPU-busy; average wait 7.02 ms, CPU 0.52 ms, Present 0.42 ms (max 3.14); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.76 ms/wait, buffer 0.17 ms/wait (max 3.15, including retries); frame limit 2
+20:44:52  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)
+20:44:52  esp-filt  total=5 player=5 teamok=5 alive=5 havepos=3 groups=1  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x5  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+20:44:53  view-scan pattern slice: 75/6471 region(s), requested 40 MB, anchor hits 1, rejected first 0 after-60ms 0, result=accepted
+20:44:53  view-scan view_block @ 0x1801B9C78A0  in 515ms  cam=(0.0,0.0,0.0)  [rpm_ok=0 rpm_blocked=44 drv_saved=58 drv_fail=44]
+20:44:55  pos       learned inline transform at actor+0x1C0 (translation +0x1F0) -- confirmed on 2 actors
+20:44:56  nskel     GetTransforms: 2 call site(s) matched the shape -- trying them in turn, the one that poses somebody wins
+20:44:56  nskel     GetTransforms at rva 0x4A7CB0, returns to 0x4BD0B6A (7151 ms)
+20:44:56  native    emulating on R6's window thread (tid 16560, TEB 0x68F0BB9000)
+20:44:56  nskel     reading the pose decode keys through game thread block 0x68F0BB9000
+20:44:57  overlay   DRIVER reads: 32300/s total | ent-cache(12836) 28146/s avg 34B, ent-sweep(12724) 1715/s avg 308649B, entlist-heap(19428) 1119/s avg 289646B, havok-world(19976) 605/s avg 254399B, view-scan(19224) 544/s avg 27142B, cam-poll(13824) 171/s avg 256B
+20:44:57  framepace game unfocused: 576 attempts, 576 submitted, 0 GPU-busy; average wait 6.39 ms, CPU 0.81 ms, Present 0.32 ms (max 2.67); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.28 ms/wait, buffer 0.13 ms/wait (max 2.77, including retries); frame limit 2
+20:44:57  esp-filt  total=1496 player=1495 teamok=1495 alive=1495 havepos=922 groups=661  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x1471 0x20 x20 0x0C x1 0x68 x1 0xB2 x1 0xD2 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+20:44:57  esp-draw    first box: world=(-10.0 14.0 7.2) feet=(574 243) head=(574 182) w=39 h=67 screen=1920x1080
+20:45:00  overlay   SPIKE: one frame took 355.2 ms (wait 349.1 | pre-wait 0.00 | CPU 5.42 | draw 0.42 | Present 0.3)
+20:45:00  overlay     DRIVER during it: 30599 read(s) in 355.2 ms = 86/ms, against 66/ms on normal frames. -> driver traffic was NOT elevated: the stall is not our own reads.
+20:45:01  mapgeo    2594 character(s), steady for 2.5 s -- everyone has spawned, re-reading the walls
+20:45:02  overlay   DRIVER reads: 54277/s total | entlist-heap(19428) 37570/s avg 797B, ent-cache(12836) 15089/s avg 15B, ent-sweep(12724) 1037/s avg 382638B, havok-world(19976) 347/s avg 363915B, cam-poll(13824) 195/s avg 256B, unnamed(19964) 35/s avg 948436B
+20:45:02  framepace game unfocused: 541 attempts, 541 submitted, 0 GPU-busy; average wait 5.71 ms, CPU 2.91 ms, Present 0.32 ms (max 3.72); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.03 ms/wait, buffer 0.68 ms/wait (max 320.94, including retries); frame limit 2
+20:45:03  overlay     DRIVER during it: 11412 read(s) in 288.0 ms = 40/ms, against 26/ms on normal frames. -> driver traffic was HIGHER than normal: a worker is hammering it while we stall.
+20:45:04  view-scan the cached block has not changed in 10145 ms -- the game is not writing it any more, dropping it
+20:45:04  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile
+20:45:06  havok     walk saw 4051 region(s), 2825 MB, 398 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+20:45:06  havok     598 body range(s), 9076 validated bodies in 25181 slots (569 sparse ranges); individual layout validation unchanged
+20:45:06  havok     8937 bodies: 8634 slab occluder(s) kept, 303 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 19779 ms
+20:45:06  havok     world spans x -94..58  y -94..600  z -486..18  |  camera (0.0 0.0 0.0)
+20:45:06  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.
+20:45:07  overlay   DRIVER reads: 71291/s total | ent-cache(12836) 37351/s avg 15B, entlist-heap(19428) 28103/s avg 6B, ent-sweep(12724) 4201/s avg 98554B, unnamed(19964) 983/s avg 239564B, havok-world(19976) 443/s avg 256445B, cam-poll(13824) 208/s avg 256B
+20:45:07  framepace game unfocused: 129 attempts, 129 submitted, 0 GPU-busy; average wait 3.72 ms, CPU 3.73 ms, Present 2.40 ms (max 281.55); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 3.72 ms/wait, buffer 0.02 ms/wait (max 0.38, including retries); frame limit 2
+20:45:07  framepace game focused: 442 attempts, 442 submitted, 0 GPU-busy; average wait 3.09 ms, CPU 4.60 ms, Present 0.24 ms (max 5.80); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 3.06 ms/wait, buffer 0.03 ms/wait (max 0.34, including retries); frame limit 2
+20:45:12  overlay   DRIVER reads: 267360/s total | entlist-heap(19428) 165817/s avg 6B, ent-cache(12836) 84363/s avg 16B, ent-sweep(12724) 15228/s avg 9B, unnamed(19964) 1371/s avg 268154B, cam-poll(13824) 464/s avg 256B, havok-world(19976) 115/s avg 8085B
+20:45:12  framepace game focused: 77 attempts, 77 submitted, 0 GPU-busy; average wait 5.28 ms, CPU 62.25 ms, Present 0.21 ms (max 0.37); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.25 ms/wait, buffer 0.03 ms/wait (max 0.19, including retries); frame limit 2
+20:45:15  entlist   no component-array offset in +0x20..+0x300 joins an entity to a character on this build -- the ESP cannot pair anything
+20:45:15  entlist   none of the 3 DAMAGE candidate(s) is owned by enough characters (best 0 of 2) -- health stays unknown
+20:45:15  entlist   char sweep: 24213 entities, 2 character comps, 0 damage comps -> 2 character(s), 0 with health, 0 with 2+ damage comps (26789 ms, next sweep rests 8000 ms)
+20:45:15  learned   2 value(s) remembered from an earlier run on this build (C:\Users\yusuf\AppData\Local\Kayaz\cfg\learned_FCF66644_1B0C0000.txt)
+20:45:15  entlist   the remembered position +0x1F0 reads as a world point on 0 of 2 character(s), all at the same point -- keeping it and measuring alongside
+20:45:15  xbuild    2 character(s) in memory -- the position offset needs 3 or more, so it is measured once a round is up
+20:45:16  view-scan camera poll: 233 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 266, current block 0x1801B9C78A0
+20:45:17  overlay   DRIVER reads: 216172/s total | ent-cache(12836) 130508/s avg 16B, entlist-heap(19428) 79497/s avg 2148B, ent-sweep(12724) 5021/s avg 52741B, unnamed(19964) 635/s avg 347644B, cam-poll(13824) 387/s avg 256B, havok-world(19976) 118/s avg 8085B
+20:45:17  framepace game focused: 29 attempts, 29 submitted, 0 GPU-busy; average wait 4.21 ms, CPU 167.25 ms, Present 0.21 ms (max 0.33); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 4.19 ms/wait, buffer 0.01 ms/wait (max 0.02, including retries); frame limit 2
+20:45:22  overlay   DRIVER reads: 190578/s total | ent-cache(12836) 187361/s avg 16B, entlist-heap(19428) 1741/s avg 282850B, ent-sweep(12724) 970/s avg 308864B, cam-poll(13824) 380/s avg 256B, havok-world(19976) 118/s avg 8085B
+20:45:22  framepace game focused: 30 attempts, 30 submitted, 0 GPU-busy; average wait 4.39 ms, CPU 161.24 ms, Present 0.23 ms (max 0.34); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 4.38 ms/wait, buffer 0.01 ms/wait (max 0.02, including retries); frame limit 2
+20:45:23  entlist   DAMAGE chosen from 3 candidate(s): vtable rva 0x11932F60, owned by 10 of 10 character(s)
+20:45:23  entlist     runner-up: rva 0x114E8C40 owned by 0
+20:45:24  xbuild    best position candidate +0x3C0: 0 change(s), 4 distinct of 10 character(s) -- not the live field, waiting for movement
+20:45:27  overlay   DRIVER reads: 197819/s total | ent-cache(12836) 185349/s avg 16B, entlist-heap(19428) 11208/s avg 43059B, ent-sweep(12724) 700/s avg 327925B, cam-poll(13824) 375/s avg 256B, havok-world(19976) 118/s avg 8085B, entlist-tick(16324) 67/s avg 485B
+20:45:27  framepace game unfocused: 6 attempts, 6 submitted, 0 GPU-busy; average wait 7.23 ms, CPU 128.82 ms, Present 0.22 ms (max 0.27); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 7.22 ms/wait, buffer 0.01 ms/wait (max 0.02, including retries); frame limit 2
+20:45:27  framepace game focused: 28 attempts, 28 submitted, 0 GPU-busy; average wait 5.63 ms, CPU 143.52 ms, Present 0.25 ms (max 0.48); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.61 ms/wait, buffer 0.02 ms/wait (max 0.07, including retries); frame limit 2
+20:45:32  framepace game unfocused: 39 attempts, 39 submitted, 0 GPU-busy; average wait 5.35 ms, CPU 123.64 ms, Present 0.22 ms (max 0.39); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.34 ms/wait, buffer 0.02 ms/wait (max 0.13, including retries); frame limit 2
+20:45:33  entlist   CROSS-BUILD ready: position +0x1F0 -- remembered from an earlier run on this build (a world point on 10 of 11 character(s) now)
+20:45:33  xbuild    facing +0x60 -- remembered from an earlier run on this build (a yaw on all 11 entit(ies) now)
+20:45:33  entlist   OK -- 11 object(s) of the configured class
+20:45:33  entlist   rotation: NO offset holds on a majority of 11 entit(ies) -- none at all
+20:45:33  entlist   10 live entit(ies) from 11 slot(s)
+20:45:33  entlist     [0] 0000018075F08720  (39.6 -2.4 -2.7)  hp -1/-1
+20:45:33  native    347229 functions in .pdata, code rva 0x1000 size 0x11303600
+20:45:36  native    health: 3 function(s) fit the shape -- keeping all of them and letting a live run decide, the first that returns a sane value wins
+20:45:36  native      candidate 0: rva 0x855B270, current ecx, maximum ebp
+20:45:36  native      candidate 1: rva 0xF7D4220, current esi, maximum r14d
+20:45:36  native      candidate 2: rva 0xF96BFB0, current ebx, maximum r13d
+20:45:36  native    game module TLS slot index 0 -- threads without it are skipped
+20:45:36  native    82 of 85 thread(s) have the game's TLS slot -- only those can run its code
+20:45:36  esp-src   ENTITY LIST driving -- 10 entit(ies)
+20:45:37  overlay   DRIVER reads: 81759/s total | ent-cache(12836) 62790/s avg 15B, nskel-pose(20124) 8397/s avg 10896B, entlist-heap(19428) 6029/s avg 65047B, entlist-tick(16324) 1755/s avg 227B, mapgeo(18816) 1092/s avg 188718B, native-info(20252) 848/s avg 69467B, ent-sweep(12724) 407/s avg 526525B, cam-poll(13824) 287/s avg 256B, havok-world(19976) 150/s avg 8385B
+20:45:37  framepace game unfocused: 14 attempts, 14 submitted, 0 GPU-busy; average wait 4.91 ms, CPU 143.76 ms, Present 0.28 ms (max 0.66); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 4.89 ms/wait, buffer 0.01 ms/wait (max 0.04, including retries); frame limit 2
+20:45:37  framepace game focused: 71 attempts, 71 submitted, 0 GPU-busy; average wait 6.25 ms, CPU 19.35 ms, Present 0.31 ms (max 0.71); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.30 ms/wait, buffer 0.01 ms/wait (max 0.25, including retries); frame limit 2
+20:45:42  xref      1 code-shape candidates
+20:45:42  native    health: no receiver/thread pair lets the run finish (51 receiver(s) x 82 thread(s) tried) -- retrying
+20:45:42  native    health run stopped at rva 0x855B2A7 (read failed) after 15 step(s), address 0x5C4973B650833D42
+20:45:42  native    health: diagnostic written to C:\Users\yusuf\AppData\Local\Temp\native_health_FCF66644.txt
+20:45:42  overlay   DRIVER reads: 47869/s total | ent-cache(12836) 27224/s avg 16B, unnamed(8996) 9388/s avg 6134B, native-info(20252) 4010/s avg 114B, entlist-tick(16324) 2950/s avg 228B, nskel-pose(20124) 1348/s avg 260071B, mapgeo(18816) 1220/s avg 258646B, entlist-heap(19428) 1099/s avg 294959B, cam-poll(13824) 323/s avg 256B, ent-sweep(12724) 183/s avg 632418B, havok-world(19976) 119/s avg 8085B
+20:45:42  framepace game focused: 115 attempts, 115 submitted, 0 GPU-busy; average wait 6.48 ms, CPU 0.34 ms, Present 0.27 ms (max 0.97); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.50 ms/wait, buffer 0.00 ms/wait (max 0.27, including retries); frame limit 2
+20:45:43  entlist   facing changes/s per character: 0.1 0.1 29.2 37.2 0.1 29.9 2.6 52.2 0.1 0.1
+20:45:43  xref      REJECTED: best candidate resolved only 617/38368 actors (arr=+0xE0 idx=+0x1F9)
+20:45:44  native    module layout FROM DATA on component vtable rva 0x117390B0: checksum +0x1F4, primary +0x178, list +0x98/+0xA0, signature +0x74 (holds on 3 bodies, names a known operator on 3) (1673 ms)
+20:45:44  native    health 0 of 10 read | operator 0 of 10 () | 1 CRC layout(s) of 44 vtables tried
+20:45:45  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 3.7 ms old (p50), 18.7 p95, 41.0 max | R6 published a new one every 7.6 ms (p50), over 64 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.
+20:45:45  native    0x1807BE50A60 is Sledge
+20:45:45  native    0x18075F08720 is Thermite
+20:45:45  native    0x18080CBEA90 is Thunderbird
+20:45:45  native    0x180C46665C0 is Alibi
+20:45:45  native    0x18121CCA460 is Nomad
+20:45:45  native    0x180AB16AF50 is Kapkan
+20:45:45  native    0x180A7D44590 is Rook
+20:45:45  native    0x18129469F80 is Melusi
+20:45:45  native    0x1812B0591D0 is Thatcher
+20:45:45  native    0x1812CEAA950 is Ash
+20:45:45  mapgeo    radar dots: 9575, from 116079 world matri(ces) around you (83993 on characters left out) -- every placed object, no class chosen (11635 ms, around -18 -31 5)
+20:45:45  mapgeo    the dots are saved to C:\Users\yusuf\AppData\Local\Kayaz\logs\radar_dots_FCF66644_5196343.bin -- send it if the radar looks wrong
+20:45:46  native    health 0 of 10 read | operator 10 of 10 (Sledge Thermite Thunderbird Alibi Nomad Kapkan Rook Melusi Thatcher Ash) | 1 CRC layout(s) of 44 vtables tried
+20:45:47  nskel     rdfsbase executed at rva 0x4A7CDC -> 0x0 (hde64 flags it, see HdeTooOld)
+20:45:47  nskel     call out of the module ANSWERED: KERNEL32.dll!SwitchToThread+0x0 -> 0. Harmless for us, so it does not count against the 32-call limit (a build spins 256 of these as an anti-emulation decoy).
+20:45:47  nskel     interpreter stop=protector-trap-int3-after-noreturn absolute 0x7FF78DC91F6F image [0x7FF77D250000,0x7FF798310000) .text 0x7FF77D251000 step-limit 40000
+20:45:47  nskel     candidate entity 0x18124B6DE50 component 0x17FFDBB2030 object 0x18075F1BE30 abstraction+0xB8 descriptor joints 222
+20:45:47  nskel     boundary source absolute 0x7FF78DC91F6F rva 0x10A41F6F (.text+0x10A40F6F) [CC 48 8B C8 4C 8D 44 24] -> 0x7FF78DC91F6F (.text+0x10A40F6F)
+20:45:47  nskel     FIRST protector excursion: .text+0x10A40F6A -> .UBX0+0x589C8, stepped over 1 of them (a shim we called and returned from; the body is still in .text)
+20:45:47  nskel     FIRST call out of the module: 0x7FFE6767B740 (0 skipped, 256 answered)
+20:45:47  nskel     boundary rsp 0x7FF7228A1F20 -> 0x7FF7228A1F20, tracked calls 2 -> 2, skipped API calls 0 (last target 0x7FFE6767B740)
+20:45:47  nskel     execution context entry 0x7FF77D6F7CB0 input-rcx 0x18075F1BEE8 gs/TEB 0x68F0BB9000 return-to 0x7FF781E20B6A steps 1902 reads 273 shadow-bytes 4 completed=0 bad-read 0x0
+20:45:47  nskel     failure registers rax=0 rcx=7FFDDD684008 rdx=1 r8=7FFDDD340000 r9=80 r10=334010 r11=344008 flags Z1 C0 S0 O0 P1
+20:45:47  nskel     tracked frame 1 stack 0x7FF7228A1F48 return 0x7FF77D6F7CEB
+20:45:47  nskel     local virtual stack +0x0 at 0x7FF7228A1F20 = 0x0
+20:45:47  nskel     recent rva 0x10A41F46 : 81 FB 00 01 00 00 72 E2 8B DE 48 89 7C 24 20 66
+20:45:47  nskel     recent rva 0x10A41F4C : 72 E2 8B DE 48 89 7C 24 20 66 66 66 0F 1F 84 00
+20:45:47  nskel     recent rva 0x10A41F30 : FF 15 8A 66 28 01 F3 48 0F AE C0 48 85 C0 0F 85
+20:45:47  nskel     recent rva 0x10A41F36 : F3 48 0F AE C0 48 85 C0 0F 85 F7 00 00 00 FF C3
+20:45:47  nskel     recent rva 0x10A41F3B : 48 85 C0 0F 85 F7 00 00 00 FF C3 81 FB 00 01 00
+20:45:47  nskel     recent rva 0x10A41F3E : 0F 85 F7 00 00 00 FF C3 81 FB 00 01 00 00 72 E2
+20:45:47  nskel     recent rva 0x10A41F44 : FF C3 81 FB 00 01 00 00 72 E2 8B DE 48 89 7C 24
+20:45:47  nskel     recent rva 0x10A41F4E : 8B DE 48 89 7C 24 20 66 66 66 0F 1F 84 00 00 00
+20:45:47  nskel     recent rva 0x10A41F50 : 48 89 7C 24 20 66 66 66 0F 1F 84 00 00 00 00 00
+20:45:47  nskel     recent rva 0x10A41F60 : 48 89 74 24 30 48 89 74 24 38 E8 59 5A E6 02 CC
+20:45:47  nskel     recent rva 0x10A41F65 : 48 89 74 24 38 E8 59 5A E6 02 CC 48 8B C8 4C 8D
+20:45:47  nskel     recent rva 0x10A41F6A : E8 59 5A E6 02 CC 48 8B C8 4C 8D 44 24 38 48 8D
+20:45:47  nskel     recent rva 0x10A41F6F : CC 48 8B C8 4C 8D 44 24 38 48 8D 54 24 30 57 E8
+20:45:47  nskel     mapping the FIRST skipped API target 0x7FFE6767B740
+20:45:47  nskel     foreign target module not mapped by snapshot (Windows error 5)
+20:45:47  nskel     foreign target region base 0x7FFE6767B000 allocation 0x7FFE67660000 size 0x67000 state 0x1000 protect 0x20 type 0x1000000
+20:45:47  nskel     foreign target IS KERNEL32.dll!SwitchToThread+0x0  <- this is the call we fake with rax=0; emulate it by name and the run can finish
+20:45:47  nskel     GetTransforms bytes (0x4000) saved to C:\Users\yusuf\AppData\Local\Kayaz\logs\gettransforms_FCF66644_rva4A7CB0.bin -- send it with the log
+20:45:47  team      char+0x690 disagreed with a named operator (1 of 3) -- waiting to see it again before dropping it; a side swap or a reused character address looks the same from here
+20:45:47  state     build 0xFCF66644 image 0x1B0C0000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+20:45:47  state     CHARACTER rva 0x11647F60  ENTITY rva 0x1154E208  DAMAGE rva 0x11932F60  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+20:45:47  state     mode char=1 xbuild=1 pos_ok=1 ready=1 anchors=1  (+3 like this in the last minute)
+20:45:47  state     counts total=10 havepos=10 groups=10 | skeletons posed=0  (+3 like this in the last minute)
+20:45:47  state     health native_fn=1 receiver=the entity thread_teb=0x0 | camera (-18.5 -31.0 5.3)  (+3 like this in the last minute)
+20:45:47  state     memory R6 private 7060 MB, working set 3555 MB | our scan buffers ~155 MB | machine 19643 of 32721 MB free  (+3 like this in the last minute)
+20:45:47  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 10 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 6156 occluder(s)  (+11 like this in the last minute)
+20:45:47  esp-draw  groups=10 drawn=5 | dropped: dist=0 strict=0 local=1 team=4 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=learned)  (+11 like this in the last minute)
+20:45:47  nskel     GetTransforms rva 0x4A7CB0 (returns to 0x4BD0B6A): 382 candidate class(es) point at a skeleton component, none produced a pose on two characters (470 hit(s)). Of them 96 had two bodies to test, 1 held GetTransforms in a vtable (deepest slot seen: see below), 1 run(s) attempted
+20:45:47  nskel     of those runs: 0 had no descriptor, 1 produced no usable pose result (first stop protector-trap-int3-after-noreturn at 0x7FF78DC91F6F (.text+0x10A40F6F) after 1902 step(s), opcode 0xCC, bytes CC 48 8B C8 4C 8D 44 24), 0 ran and their joints were refused; completed-invalid-output attempts 0
+20:45:47  nskel     deepest vtable slot GetTransforms was found at: 6
+20:45:51  team      char+0x690 disagreed with a named operator 3 times running -- it is not the team field. Dropped for this session; named players use their operator, unnamed ones are drawn
+20:45:51  team      10 character(s): 5 labelled attacker(s), 5 labelled defender(s)
+20:45:51  team        0000018075F08720  Thermite     ATTACK
+20:45:51  team        000001807BE50A60  Sledge       ATTACK
+20:45:51  team        0000018080CBEA90  Thunderbird  DEFEND
+20:45:51  team        00000180A7D44590  Rook         DEFEND
+20:45:51  team        00000180AB16AF50  Kapkan       DEFEND
+20:45:51  team        00000180C46665C0  Alibi        DEFEND
+20:45:51  team        0000018121CCA460  Nomad        ATTACK
+20:45:51  team        0000018129469F80  Melusi       DEFEND
+20:45:51  team        000001812B0591D0  Thatcher     ATTACK
+20:45:51  team        000001812CEAA950  Ash          ATTACK
+20:45:52  esp-filt  total=10 player=10 teamok=10 alive=10 havepos=10 groups=10  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x10  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+3 like this in the last minute)
+20:45:52  esp-draw  groups=10 drawn=5 | dropped: dist=0 strict=0 local=1 team=4 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)
+20:45:53  team      0 field(s) agree with every labelled operator, across 3 pass(es), 2011 ms
+20:45:53                     nothing agrees with the labels -- the side may live on another component, or past the window
+20:45:53  team      written to C:\Users\yusuf\AppData\Local\Kayaz\team_probe.txt
+20:45:57  esp-draw    first box: world=(32.2 -67.0 0.3) feet=(522 344) head=(514 323) w=14 h=24 screen=1920x1080  (+11 like this in the last minute)
+20:46:08                     small ids    char  +0x02F3 u8   attack=0x0 defend=0x3D | unnamed 0/0/0
+20:46:08                     null vs set  char  +0x0300 u64  attack=0x0 defend=0xFFFF00000000 | unnamed 0/0/0
+20:46:08                     null vs set  char  +0x0304 u32  attack=0x0 defend=0xFFFF | unnamed 0/0/0
+20:46:08                     null vs set  char  +0x0273 u8   attack=0x0 defend=0x8F | unnamed 0/0/0
+20:46:08  team      candidate char+0x2F3 (u8) from 10 named operator(s) -- on probation until it has agreed with them for a while. For the cfg: team_base=0 team_off=0x2F3 team_width=1
+20:46:08  team      remembered for build 0xFCF66644 -- later injections use it from the first frame
+20:46:12  overlay   3407 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+10 like this in the last minute)
+20:46:12  overlay   3407 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 1 | 0 skipped with nothing on them | 913 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 17 frame(s) at half rate after them  (+10 like this in the last minute)
+20:46:12  overlay   pacing wait p50 6.21 ms p95 6.66 max 8.05 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+10 like this in the last minute)
+20:46:12  overlay   loop period p50 6.94 ms p95 7.46 max 8.91 | frame work p50 0.74 p95 1.00 max 1.49 (CPU p50 0.40 p95 0.59 | our draw p50 0.09 p95 0.11 | Present MEASURED p50 0.23 p95 0.35 max 0.65) | before the wait p50 0.00 p95 0.02 max 0.12  (+10 like this in the last minute)
+20:46:12  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.32 ms | delivered every 8.8 ms on AVERAGE (median 6.94 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen  (+10 like this in the last minute)
+20:46:12  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+10 like this in the last minute)
+20:46:12  overlay   DRIVER reads: 71218/s total | ent-cache(12836) 39380/s avg 16B, unnamed(8996) 10522/s avg 23821B, nskel-pose(20124) 7269/s avg 32488B, entlist-heap(19428) 6562/s avg 52114B, entlist-tick(16324) 3497/s avg 228B, native-info(20252) 3272/s avg 13B, cam-poll(13824) 317/s avg 256B, havok-world(19976) 286/s avg 127306B, mapgeo(18816) 104/s avg 338766B, team-probe(19348) 6/s avg 8194B, view-scan(19224) 4/s avg 134B
+20:46:12                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+10 like this in the last minute)
+20:46:12  overlay   VRAM now: using 90 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+10 like this in the last minute)
+20:46:12  framepace game focused: 3407 attempts, 3407 submitted, 0 GPU-busy; average wait 6.19 ms, CPU 0.42 ms, Present 0.25 ms (max 1.02); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.22 ms/wait, buffer 0.02 ms/wait (max 6.14, including retries); frame limit 2
+20:46:12  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+10 like this in the last minute)
+20:46:14  native    health: the game's function will not run on this build after 12 rounds -- stopped for this session to free the CPU. Health comes from the damage records.
+20:46:16  view-scan camera poll: 317 read(s)/s, 93 of them a new view | failed reads 0, no-block ticks 0, current block 0x1801B9C78A0  (+1 like this in the last minute)
+20:46:19  nskel     seed helper at .text+0x10A40EF0; gate byte .data+0x2A4D14 = 1 -- 0 means a zero seed is accepted (builds where the pose works), set means it waits for a kernel-installed FS base
+20:46:19  nskel     AES seed's second source DERIVED: 0x7FF78F55C450 (.data+0x324450) = 0x0. The protected branch reads the FS base instead.
+20:46:19  nskel     3 attempt(s) stopped on protector-trap-int3-after-noreturn -- answering rdfsbase with the AES seed from its own unprotected branch, and trying again.
+20:46:25  entlist   char sweep: 27811 entities, 11 character comps, 113 damage comps -> 11 character(s), 11 with health, 0 with 2+ damage comps (10532 ms, next sweep rests 8000 ms)  (+6 like this in the last minute)
+20:46:26  havok     walk saw 4164 region(s), 2883 MB, 396 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+20:46:26  havok     594 body range(s), 8972 validated bodies in 27665 slots (450 sparse ranges); individual layout validation unchanged
+20:46:27  havok     8937 bodies: 8617 slab occluder(s) kept, 320 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 18605 ms  (+1 like this in the last minute)
+20:46:27  havok     world spans x -94..58  y -94..8  z -97..19  |  camera (-0.5 -46.9 2.5)  (+1 like this in the last minute)
+20:46:27  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:46:33  entlist   position loop: 3759 pass(es) in the last minute, 9.09 ms each on average, worst 228 ms
+20:46:34  entlist   10 live entit(ies) from 11 slot(s)  (+19 like this in the last minute)
+20:46:34  entlist     [0] 0000018075F08720  (2.3 -31.0 1.7)  hp -1/-1  (+199 like this in the last minute)
+20:46:38  esp-src   ENTITY LIST driving -- 10 entit(ies)  (+6 like this in the last minute)
+20:46:42  overlay   DRIVER reads: 72308/s total | ent-cache(12836) 42681/s avg 16B, unnamed(8996) 11596/s avg 21723B, nskel-pose(20124) 6940/s avg 33579B, entlist-heap(19428) 6563/s avg 53070B, entlist-tick(16324) 3457/s avg 229B, havok-world(19976) 385/s avg 229025B, native-info(20252) 363/s avg 8B, cam-poll(13824) 313/s avg 256B, team-probe(19348) 6/s avg 7229B, view-scan(19224) 4/s avg 134B
+20:46:42  framepace game focused: 3952 attempts, 3952 submitted, 0 GPU-busy; average wait 6.21 ms, CPU 0.40 ms, Present 0.25 ms (max 1.19); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.20 ms/wait, buffer 0.03 ms/wait (max 4.36, including retries); frame limit 2
+20:46:43  entlist   facing changes/s per character: 16.9 73.1 51.7 22.6 55.0 35.0 54.5 40.1 46.5 28.1  (+5 like this in the last minute)
+20:46:45  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 4.2 ms old (p50), 16.7 p95, 37.6 max | R6 published a new one every 7.5 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+20:46:46  native    health 0 of 10 read | operator 10 of 10 (Sledge Thermite Thunderbird Alibi Nomad Kapkan Rook Melusi Thatcher Ash) | 1 CRC layout(s) of 44 vtables tried  (+5 like this in the last minute)
+20:46:47  state     build 0xFCF66644 image 0x1B0C0000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+20:46:47  state     CHARACTER rva 0x11647F60  ENTITY rva 0x1154E208  DAMAGE rva 0x11932F60  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+20:46:47  state     mode char=1 xbuild=1 pos_ok=1 ready=1 anchors=1  (+3 like this in the last minute)
+20:46:47  state     counts total=10 havepos=10 groups=10 | skeletons posed=0  (+3 like this in the last minute)
+20:46:47  state     health native_fn=1 receiver=the entity thread_teb=0x0 | camera (10.5 -42.8 1.8)  (+3 like this in the last minute)
+20:46:47  state     memory R6 private 7105 MB, working set 3558 MB | our scan buffers ~155 MB | machine 19650 of 32721 MB free  (+3 like this in the last minute)
+20:46:47  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 10 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 8615 occluder(s)  (+11 like this in the last minute)
+20:46:51  nskel     call out of the module ANSWERED: KERNEL32.dll!SwitchToThread+0x0 -> 0. Harmless for us, so it does not count against the 32-call limit (a build spins 256 of these as an anti-emulation decoy).  (+15 like this in the last minute)
+20:46:51  nskel     interpreter stop=protector-trap-int3-after-noreturn absolute 0x7FF78DC91F6F image [0x7FF77D250000,0x7FF798310000) .text 0x7FF77D251000 step-limit 40000  (+3 like this in the last minute)
+20:46:51  nskel     candidate entity 0x18124B6DE50 component 0x17FFDBB2030 object 0x18075F1BE30 abstraction+0xB8 descriptor joints 222  (+3 like this in the last minute)
+20:46:51  nskel     boundary source absolute 0x7FF78DC91F6F rva 0x10A41F6F (.text+0x10A40F6F) [CC 48 8B C8 4C 8D 44 24] -> 0x7FF78DC91F6F (.text+0x10A40F6F)  (+1 like this in the last minute)
+20:46:51  nskel     FIRST protector excursion: .text+0x10A40F6A -> .UBX0+0x589C8, stepped over 1 of them (a shim we called and returned from; the body is still in .text)  (+1 like this in the last minute)
+20:46:51  nskel     FIRST call out of the module: 0x7FFE6767B740 (0 skipped, 256 answered)  (+1 like this in the last minute)
+20:46:51  nskel     boundary rsp 0x7FF7228A1F20 -> 0x7FF7228A1F20, tracked calls 2 -> 2, skipped API calls 0 (last target 0x7FFE6767B740)  (+1 like this in the last minute)
+20:46:51  nskel     execution context entry 0x7FF77D6F7CB0 input-rcx 0x18075F1BEE8 gs/TEB 0x68F0BB9000 return-to 0x7FF781E20B6A steps 1902 reads 273 shadow-bytes 4 completed=0 bad-read 0x0  (+1 like this in the last minute)
+20:46:51  nskel     failure registers rax=0 rcx=7FFDDD684008 rdx=1 r8=7FFDDD340000 r9=80 r10=334010 r11=344008 flags Z1 C0 S0 O0 P1  (+1 like this in the last minute)
+20:46:51  nskel     tracked frame 1 stack 0x7FF7228A1F48 return 0x7FF77D6F7CEB  (+3 like this in the last minute)
+20:46:51  nskel     local virtual stack +0x0 at 0x7FF7228A1F20 = 0x0  (+7 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F46 : 81 FB 00 01 00 00 72 E2 8B DE 48 89 7C 24 20 66  (+3 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F4C : 72 E2 8B DE 48 89 7C 24 20 66 66 66 0F 1F 84 00  (+3 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F30 : FF 15 8A 66 28 01 F3 48 0F AE C0 48 85 C0 0F 85  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F36 : F3 48 0F AE C0 48 85 C0 0F 85 F7 00 00 00 FF C3  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F3B : 48 85 C0 0F 85 F7 00 00 00 FF C3 81 FB 00 01 00  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F3E : 0F 85 F7 00 00 00 FF C3 81 FB 00 01 00 00 72 E2  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F44 : FF C3 81 FB 00 01 00 00 72 E2 8B DE 48 89 7C 24  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F4E : 8B DE 48 89 7C 24 20 66 66 66 0F 1F 84 00 00 00  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F50 : 48 89 7C 24 20 66 66 66 0F 1F 84 00 00 00 00 00  (+3 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F60 : 48 89 74 24 30 48 89 74 24 38 E8 59 5A E6 02 CC  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F65 : 48 89 74 24 38 E8 59 5A E6 02 CC 48 8B C8 4C 8D  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F6A : E8 59 5A E6 02 CC 48 8B C8 4C 8D 44 24 38 48 8D  (+1 like this in the last minute)
+20:46:51  nskel     recent rva 0x10A41F6F : CC 48 8B C8 4C 8D 44 24 38 48 8D 54 24 30 57 E8  (+1 like this in the last minute)
+20:46:51  nskel     mapping the FIRST skipped API target 0x7FFE6767B740  (+1 like this in the last minute)
+20:46:51  nskel     foreign target module not mapped by snapshot (Windows error 5)  (+1 like this in the last minute)
+20:46:51  nskel     foreign target region base 0x7FFE6767B000 allocation 0x7FFE67660000 size 0x67000 state 0x1000 protect 0x20 type 0x1000000  (+1 like this in the last minute)
+20:46:51  nskel     foreign target IS KERNEL32.dll!SwitchToThread+0x0  <- this is the call we fake with rax=0; emulate it by name and the run can finish  (+1 like this in the last minute)
+20:46:52  esp-filt  total=9 player=9 teamok=9 alive=9 havepos=9 groups=9  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x9  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+11 like this in the last minute)
+20:46:52  esp-draw  groups=9 drawn=8 | dropped: dist=0 strict=0 local=1 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+8 like this in the last minute)
+20:46:52  nskel     GetTransforms rva 0x4A7CB0 (returns to 0x4BD0B6A): 337 candidate class(es) point at a skeleton component, none produced a pose on two characters (445 hit(s)). Of them 86 had two bodies to test, 1 held GetTransforms in a vtable (deepest slot seen: see below), 1 run(s) attempted  (+3 like this in the last minute)
+20:46:52  nskel     of those runs: 0 had no descriptor, 1 produced no usable pose result (first stop protector-trap-int3-after-noreturn at 0x7FF78DC91F6F (.text+0x10A40F6F) after 1902 step(s), opcode 0xCC, bytes CC 48 8B C8 4C 8D 44 24), 0 ran and their joints were refused; completed-invalid-output attempts 0  (+3 like this in the last minute)
+20:46:52  nskel     deepest vtable slot GetTransforms was found at: 6  (+3 like this in the last minute)
+20:46:53  entlist   facing changes/s per character: 34.6 58.4 40.5 40.8 52.7 53.7 48.5 37.6 36.2
+20:46:56  team      9 character(s): 5 labelled attacker(s), 4 labelled defender(s)  (+3 like this in the last minute)
+20:46:56  team        0000018075F08720  Thermite     ATTACK  (+3 like this in the last minute)
+20:46:56  team        000001807BE50A60  Sledge       ATTACK  (+3 like this in the last minute)
+20:46:56  team        0000018080CBEA90  Thunderbird  DEFEND  (+3 like this in the last minute)
+20:46:56  team        00000180AB16AF50  Kapkan       DEFEND  (+3 like this in the last minute)
+20:46:56  team        00000180C46665C0  Alibi        DEFEND  (+3 like this in the last minute)
+20:46:56  team        0000018121CCA460  Nomad        ATTACK  (+3 like this in the last minute)
+20:46:56  team        0000018129469F80  Melusi       DEFEND  (+3 like this in the last minute)
+20:46:56  team        000001812B0591D0  Thatcher     ATTACK  (+3 like this in the last minute)
+20:46:56  team        000001812CEAA950  Ash          ATTACK  (+3 like this in the last minute)
+20:46:56  native    health 0 of 9 read | operator 9 of 9 (Sledge Thermite Thunderbird Alibi Nomad Kapkan Melusi Thatcher Ash) | 1 CRC layout(s) of 44 vtables tried
+20:46:57  esp-draw    first box: world=(0.6 -33.9 3.8) feet=(902 404) head=(902 380) w=15 h=26 screen=1920x1080  (+11 like this in the last minute)
+20:46:58  team      12 field(s) agree with every labelled operator, across 3 pass(es), 2034 ms  (+3 like this in the last minute)
+20:46:58                     TWO POINTERS char  +0x0690 u64  attack=0x4C0000004 defend=0x4C0000003 | unnamed 0/0/0
+20:46:58                     small ids    entity+0x00BC u8   attack=0x4 defend=0x2 | unnamed 0/0/0
+20:46:58                     other        entity+0x00BC u32  attack=0x44808004 defend=0x44808002 | unnamed 0/0/0
+20:46:58                     other        char  +0x0690 u32  attack=0xC0000004 defend=0xC0000003 | unnamed 0/0/0
+20:46:58  team      written to C:\Users\yusuf\AppData\Local\Kayaz\team_probe.txt  (+3 like this in the last minute)
+20:46:58  team      candidate entity+0xBC (u8) from 9 named operator(s) -- on probation until it has agreed with them for a while. For the cfg: team_base=1 team_off=0xBC team_width=1
+20:46:59  entlist   dead at (-13.2 -44.6 6.8): health 0
+20:47:00  team      entity+0xBC disagreed with a named operator (1 of 3) -- waiting to see it again before dropping it; a side swap or a reused character address looks the same from here
+20:47:01  entlist     [5] 0000018121CCA460  (-13.2 -44.6 6.8)  hp 0/130  DEAD
+20:47:02  esp-draw  groups=9 drawn=4 | dropped: dist=0 strict=0 local=1 team=3 decoy=0 proj=1  (Enabled=1 Box=1 TeamCheck=1 side=learned)  (+3 like this in the last minute)
+20:47:04  team      entity+0xBC disagreed with a named operator 3 times running -- it is not the team field. Dropped for this session; named players use their operator, unnamed ones are drawn
+20:47:05  xref      1 code-shape candidates  (+2 like this in the last minute)
+20:47:06  xref      REJECTED: best candidate resolved only 636/38368 actors (arr=+0xE0 idx=+0x1F9)  (+2 like this in the last minute)
+20:47:07  overlay   menu opened  (tid 17432)
+20:47:07  config    saved to C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini
+20:47:08  nskel     3 attempt(s) stopped on protector-trap-int3-after-noreturn -- answering rdfsbase with a ZERO gate byte, so the seed helper returns 0 as it does on a build where the pose works, and trying again.
+20:47:12  overlay   menu closed  (tid 17432)
+20:47:12  overlay   3735 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+20:47:12  overlay   3735 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 99.8%, two 0.2%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 6 | 0 skipped with nothing on them | 583 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 17 frame(s) at half rate after them  (+1 like this in the last minute)
+20:47:12  overlay   pacing wait p50 6.37 ms p95 7.21 max 14.53 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+20:47:12  overlay   loop period p50 6.93 ms p95 8.00 max 15.78 | frame work p50 0.57 p95 0.91 max 1.52 (CPU p50 0.31 p95 0.52 | our draw p50 0.08 p95 0.12 | Present MEASURED p50 0.16 p95 0.31 max 0.47) | before the wait p50 0.00 p95 0.10 max 2.82  (+1 like this in the last minute)
+20:47:12  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.27 ms | delivered every 8.0 ms on AVERAGE (median 6.93 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+20:47:12  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+20:47:12  overlay   DRIVER reads: 90500/s total | ent-cache(12836) 64279/s avg 16B, unnamed(8996) 9311/s avg 28375B, nskel-pose(20124) 6532/s avg 36184B, entlist-heap(19428) 6476/s avg 49362B, entlist-tick(16324) 3375/s avg 237B, cam-poll(13824) 311/s avg 256B, havok-world(19976) 119/s avg 8942B, native-info(20252) 88/s avg 8B, team-probe(19348) 5/s avg 9258B, view-scan(19224) 4/s avg 134B
+20:47:12                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+20:47:12  overlay   VRAM now: using 91 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+20:47:12  framepace game unfocused: 431 attempts, 431 submitted, 0 GPU-busy; average wait 6.32 ms, CPU 0.32 ms, Present 0.17 ms (max 0.43); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.25 ms/wait, buffer 0.08 ms/wait (max 0.74, including retries); frame limit 2
+20:47:12  framepace game focused: 3304 attempts, 3304 submitted, 0 GPU-busy; average wait 6.17 ms, CPU 0.44 ms, Present 0.26 ms (max 2.77); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.15 ms/wait, buffer 0.03 ms/wait (max 8.13, including retries); frame limit 2
+20:47:12  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+20:47:13                     small ids    char  +0x0690 u8   attack=0x4 defend=0x3 | unnamed 0/0/0  (+10 like this in the last minute)
+20:47:13                     null vs set  char  +0x0D18 u64  attack=0x0 defend=0x3F333334 | unnamed 0/0/0  (+5 like this in the last minute)
+20:47:13                     null vs set  char  +0x1887 u8   attack=0x0 defend=0xC2 | unnamed 0/0/0  (+9 like this in the last minute)
+20:47:13  team      candidate char+0x690 (u8) from 9 named operator(s) -- on probation until it has agreed with them for a while. For the cfg: team_base=0 team_off=0x690 team_width=1
+20:47:13  team      remembered for build 0xFCF66644 -- later injections use it from the first frame  (+1 like this in the last minute)
+20:47:16  view-scan camera poll: 309 read(s)/s, 75 of them a new view | failed reads 0, no-block ticks 0, current block 0x1801B9C78A0  (+1 like this in the last minute)
+20:47:23  nskel     interpreter stop=memory-read absolute 0x7FF77D6F7E39 image [0x7FF77D250000,0x7FF798310000) .text 0x7FF77D251000 step-limit 40000
+20:47:23  nskel     boundary source absolute 0x7FF77D6F7E39 rva 0x4A7E39 (.text+0x4A6E39) [4C 33 AB C0 01 00 00 42] -> 0x7FF77D6F7E39 (.text+0x4A6E39)
+20:47:23  nskel     recent rva 0x4A7DF1 : 66 0F 38 DC C4 66 0F 38 DC C1 66 0F 38 DC C3 66
+20:47:23  nskel     recent rva 0x4A7DF6 : 66 0F 38 DC C1 66 0F 38 DC C3 66 0F EF 15 28 98
+20:47:23  nskel     recent rva 0x4A7DFB : 66 0F 38 DC C3 66 0F EF 15 28 98 4A 11 66 0F 38
+20:47:23  nskel     recent rva 0x4A7E00 : 66 0F EF 15 28 98 4A 11 66 0F 38 DC C2 4D 29 CC
+20:47:23  nskel     recent rva 0x4A7E08 : 66 0F 38 DC C2 4D 29 CC 66 0F 38 DC C5 41 BF 01
+20:47:23  nskel     recent rva 0x4A7E0D : 4D 29 CC 66 0F 38 DC C5 41 BF 01 00 00 00 44 89
+20:47:23  nskel     recent rva 0x4A7E10 : 66 0F 38 DC C5 41 BF 01 00 00 00 44 89 E1 49 D3
+20:47:23  nskel     recent rva 0x4A7E15 : 41 BF 01 00 00 00 44 89 E1 49 D3 E7 48 63 05 14
+20:47:23  nskel     recent rva 0x4A7E1B : 44 89 E1 49 D3 E7 48 63 05 14 82 B5 FF 4D 89 E6
+20:47:23  nskel     recent rva 0x4A7E1E : 49 D3 E7 48 63 05 14 82 B5 FF 4D 89 E6 49 C1 EE
+20:47:23  nskel     recent rva 0x4A7E21 : 48 63 05 14 82 B5 FF 4D 89 E6 49 C1 EE 06 66 0F
+20:47:23  nskel     recent rva 0x4A7E28 : 4D 89 E6 49 C1 EE 06 66 0F 70 D0 EE 66 49 0F 7E
+20:47:23  nskel     recent rva 0x4A7E2B : 49 C1 EE 06 66 0F 70 D0 EE 66 49 0F 7E D5 4C 33
+20:47:23  nskel     recent rva 0x4A7E2F : 66 0F 70 D0 EE 66 49 0F 7E D5 4C 33 AB C0 01 00
+20:47:23  nskel     recent rva 0x4A7E34 : 66 49 0F 7E D5 4C 33 AB C0 01 00 00 42 8B 44 08
+20:47:23  nskel     recent rva 0x4A7E39 : 4C 33 AB C0 01 00 00 42 8B 44 08 50 49 89 F9 4D
+20:47:24  nskel     of those runs: 0 had no descriptor, 1 produced no usable pose result (first stop memory-read at 0x7FF77D6F7E39 (.text+0x4A6E39) after 97 step(s), opcode 0x0, bytes 4C 33 AB C0 01 00 00 42), 0 ran and their joints were refused; completed-invalid-output attempts 0
+20:47:33  entlist   position loop: 3933 pass(es) in the last minute, 8.55 ms each on average, worst 193 ms
+20:47:34  entlist   char sweep: 27791 entities, 11 character comps, 112 damage comps -> 11 character(s), 11 with health, 0 with 2+ damage comps (12622 ms, next sweep rests 8000 ms)  (+5 like this in the last minute)
+20:47:34  entlist   9 live entit(ies) from 11 slot(s)  (+19 like this in the last minute)
+20:47:34  entlist     [1] 000001807BE50A60  (-16.4 -42.5 3.8)  hp -1/-1  (+150 like this in the last minute)
+20:47:41  esp-src   ENTITY LIST driving -- 4 entit(ies)  (+7 like this in the last minute)
+20:47:42  overlay   DRIVER reads: 75937/s total | ent-cache(12836) 50497/s avg 16B, unnamed(8996) 8430/s avg 31495B, entlist-heap(19428) 6512/s avg 53606B, nskel-pose(20124) 6294/s avg 37833B, entlist-tick(16324) 3306/s avg 219B, havok-world(19976) 488/s avg 197570B, cam-poll(13824) 312/s avg 256B, native-info(20252) 87/s avg 8B, team-probe(19348) 5/s avg 1447B, view-scan(19224) 4/s avg 134B
+20:47:42  framepace game focused: 4150 attempts, 4150 submitted, 0 GPU-busy; average wait 6.30 ms, CPU 0.34 ms, Present 0.24 ms (max 0.61); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.28 ms/wait, buffer 0.02 ms/wait (max 5.14, including retries); frame limit 2
+20:47:45  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 3.8 ms old (p50), 11.5 p95, 29.2 max | R6 published a new one every 7.4 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+20:47:47  state     build 0xFCF66644 image 0x1B0C0000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+20:47:47  state     CHARACTER rva 0x11647F60  ENTITY rva 0x1154E208  DAMAGE rva 0x11932F60  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+20:47:47  state     mode char=1 xbuild=1 pos_ok=1 ready=1 anchors=1  (+3 like this in the last minute)
+20:47:47  state     counts total=4 havepos=4 groups=4 | skeletons posed=0  (+3 like this in the last minute)
+20:47:47  state     health native_fn=1 receiver=the entity thread_teb=0x0 | camera (-24.1 -42.0 5.3)  (+3 like this in the last minute)
+20:47:47  state     memory R6 private 7108 MB, working set 3567 MB | our scan buffers ~354 MB | machine 19452 of 32721 MB free  (+3 like this in the last minute)
+20:47:47  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 4 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 8596 occluder(s)  (+11 like this in the last minute)
+20:47:47  havok     walk saw 4198 region(s), 2894 MB, 397 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+20:47:47  havok     621 body range(s), 9262 validated bodies in 28640 slots (478 sparse ranges); individual layout validation unchanged
+20:47:48  havok     8988 bodies: 8670 slab occluder(s) kept, 318 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 17695 ms  (+1 like this in the last minute)
+20:47:48  havok     world spans x -94..259  y -94..589  z -97..19  |  camera (-24.1 -42.0 5.3)  (+1 like this in the last minute)
+20:47:48  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:47:52  esp-filt  total=4 player=4 teamok=4 alive=4 havepos=4 groups=4  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x4  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+11 like this in the last minute)
+20:47:53  entlist   facing changes/s per character: 0.1 0.1 15.6 31.4 0.1 24.2 1.1 0.1 0.1  (+5 like this in the last minute)
+20:47:56  nskel     candidate entity 0x18124B6DE50 component 0x17FFDBB2030 object 0x18075F1BE30 abstraction+0xB8 descriptor joints 222  (+3 like this in the last minute)
+20:47:56  nskel     boundary rsp 0x7FF7228A1F50 -> 0x7FF7228A1F50, tracked calls 1 -> 1, skipped API calls 0 (last target 0x0)  (+1 like this in the last minute)
+20:47:56  nskel     execution context entry 0x7FF77D6F7CB0 input-rcx 0x18075F1BEE8 gs/TEB 0x68F0BB9000 return-to 0x7FF781E20B6A steps 97 reads 29 shadow-bytes 0 completed=0 bad-read 0x99FF7415A392BEB6  (+1 like this in the last minute)
+20:47:56  nskel     failure registers rax=78 rcx=4BD0B6A rdx=D1F679A521A1758F r8=7FF72289A550 r9=7FF77D250000 r10=0 r11=0 flags Z0 C1 S0 O0 P1  (+1 like this in the last minute)
+20:47:56  nskel     tracked frame 0 stack 0x7FF7228A1FC8 return 0x7FF781E20B6A  (+2 like this in the last minute)
+20:47:56  nskel     local virtual stack +0x0 at 0x7FF7228A1F50 = 0x0  (+7 like this in the last minute)
+20:47:56  nskel     GetTransforms rva 0x4A7CB0 (returns to 0x4BD0B6A): 331 candidate class(es) point at a skeleton component, none produced a pose on two characters (413 hit(s)). Of them 79 had two bodies to test, 1 held GetTransforms in a vtable (deepest slot seen: see below), 1 run(s) attempted  (+3 like this in the last minute)
+20:47:56  nskel     deepest vtable slot GetTransforms was found at: 6  (+3 like this in the last minute)
+20:47:56  native    health 0 of 9 read | operator 9 of 9 (Sledge Thermite Thunderbird Alibi Nomad Kapkan Melusi Thatcher Ash) | 1 CRC layout(s) of 44 vtables tried  (+5 like this in the last minute)
+20:47:59  entlist   dead at (-16.4 -43.6 3.8): health 0  (+4 like this in the last minute)
+20:47:59  team      char+0x690 CONFIRMED -- agreed with every named operator for 45 s; it now also covers unnamed players
+20:48:01  entlist     [0] 0000018075F08720  (-2.1 -37.9 3.8)  hp 0/130  DEAD  (+73 like this in the last minute)
+20:48:02  esp-draw  groups=3 drawn=0 | dropped: dist=0 strict=0 local=1 team=2 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=learned)  (+9 like this in the last minute)
+20:48:11  overlay   hiding the ESP: foreground is hwnd 0x00000000000404B0 class 'Chrome_WidgetWin_1' pid 9512 (R6 is 0x0000000000F00876). If this keeps happening while you play, THAT window is what blanks the overlay.
+20:48:12  entv2     no characters for 2153 ms -- dropping 3 stale box(es) rather than drawing them at their last position
+20:48:12  entv2     classic path has 3/3 with positions and EntityV2 returned nothing  (+7 like this in the last minute)
+20:48:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window
+20:48:16  view-scan cached block no longer self-consistent and none of the 1 known block(s) fits — re-scanning
+20:48:16  view-scan camera poll: 305 read(s)/s, 86 of them a new view | failed reads 272, no-block ticks 23, current block 0x0  (+1 like this in the last minute)
+20:48:17  watchdog  ===============================================
+20:48:17  watchdog  RainbowSix.exe (pid 11748) has EXITED. Everything below
+20:48:17  watchdog  this line about unreadable PE headers or a missing
+20:48:17  watchdog  window is that, not a bad build. Waiting for the game.
+20:48:17  watchdog  RainbowSix.exe (pid 11748) exit code 0x00000000 -- clean exit -- closed normally, NOT a crash
+20:48:17  watchdog  it ran for 3 min 30 s
+20:48:17  watchdog  memory AT THE MOMENT IT WENT: 23624 of 32721 MB free (27% in use). A game that dies with little free memory may simply have run out.
+20:48:17  watchdog  Windows logs the faulting MODULE and OFFSET for a crash: Event Viewer > Windows Logs > Application, source "Application Error", newest entry for RainbowSix.exe. That names what actually broke.
+20:48:17            =======================================================
+20:48:17               Rainbow Six is not running.
+20:48:17               Please launch the game and get to the MAIN MENU.
+20:48:17               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)
+20:48:18               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)
+20:48:18               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)
+20:48:19               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)
+20:48:23               Waiting for RainbowSix.exe...   [xref] no .text
+20:48:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+352 like this in the last minute)
+20:48:37               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+20:48:43  xref      no .text
+20:48:48  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+20:48:52  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:48:52  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:48:52  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:49:13  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+10 like this in the last minute)
+20:49:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:49:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+20:49:18               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:49:19               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+28 like this in the last minute)
+20:49:19               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:49:20               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:49:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1078 like this in the last minute)
+20:49:45  xref      no .text  (+2 like this in the last minute)
+20:49:46               Waiting for RainbowSix.exe..   [view-scan] camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0
+20:49:48  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+14 like this in the last minute)
+20:49:51  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+20:49:51  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+20:49:51  view-scan pattern not found (94821ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 1000ms
+20:49:56  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:49:56  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:49:56  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:50:13  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+20:50:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:50:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0
+20:50:18               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:50:19               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:50:19               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:50:20               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+28 like this in the last minute)
+20:50:28               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+20:50:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1079 like this in the last minute)
+20:50:46  xref      no .text  (+2 like this in the last minute)
+20:50:48  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+14 like this in the last minute)
+20:51:00  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:51:00  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:51:00  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:51:14  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+10 like this in the last minute)
+20:51:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:51:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+20:51:18               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:51:19               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:51:21               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:51:22               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:51:27  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+20:51:27  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+20:51:27  view-scan pattern not found (94961ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 2000ms
+20:51:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1078 like this in the last minute)
+20:51:48  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+14 like this in the last minute)
+20:51:49  xref      no .text  (+2 like this in the last minute)
+20:51:56               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+20:52:04  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:52:04  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:52:04  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:52:14  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+20:52:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:52:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+20:52:20               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:52:21               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:52:21               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:52:24               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+28 like this in the last minute)
+20:52:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1079 like this in the last minute)
+20:52:48  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+12 like this in the last minute)
+20:52:49  xref      no .text  (+2 like this in the last minute)
+20:53:05  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+20:53:05  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+20:53:05  view-scan pattern not found (96581ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 4000ms
+20:53:08  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:53:08  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:53:08  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:53:15  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+20:53:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:53:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+20:53:21               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:53:22               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:53:23               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:53:24               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:53:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1077 like this in the last minute)
+20:53:36               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+20:53:48  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+13 like this in the last minute)
+20:53:51  xref      no .text  (+2 like this in the last minute)
+20:53:55               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+20:54:00               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+20:54:12  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:54:12  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:54:12  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:54:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:54:15  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+9 like this in the last minute)
+20:54:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+20:54:21               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:54:22               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:54:23               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+28 like this in the last minute)
+20:54:26               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+26 like this in the last minute)
+20:54:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1082 like this in the last minute)
+20:54:43  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+20:54:43  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+20:54:43  view-scan pattern not found (94257ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+20:54:48               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+2 like this in the last minute)
+20:54:52  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+12 like this in the last minute)
+20:54:53  xref      no .text  (+2 like this in the last minute)
+20:55:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:55:16  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+20:55:16  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:55:16  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:55:16  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:55:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+20:55:21               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:55:23               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:55:24               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:55:26               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+26 like this in the last minute)
+20:55:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1080 like this in the last minute)
+20:55:52               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+20:55:56  xref      no .text  (+2 like this in the last minute)
+20:55:56  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+11 like this in the last minute)
+20:56:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:56:16  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+20:56:17  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+20:56:20  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:56:20  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:56:20  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:56:23               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:56:23               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:56:24               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:56:26  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+20:56:26  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+20:56:26  view-scan pattern not found (94734ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+20:56:30               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+27 like this in the last minute)
+20:56:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1082 like this in the last minute)
+20:56:56  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+11 like this in the last minute)
+20:56:57  xref      no .text  (+2 like this in the last minute)
+20:57:08               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+20:57:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:57:17  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+20:57:17  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+20:57:23               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:57:24               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:57:24  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:57:24  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:57:24  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:57:25               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:57:30               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+27 like this in the last minute)
+20:57:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1079 like this in the last minute)
+20:57:43               Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+20:57:56  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+12 like this in the last minute)
+20:57:58  xref      no .text  (+2 like this in the last minute)
+20:58:10  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+20:58:10  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+20:58:10  view-scan pattern not found (95938ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+20:58:12               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+1 like this in the last minute)
+20:58:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:58:17  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+20:58:18  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+10 like this in the last minute)
+20:58:25               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:58:25               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:58:26               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:58:28  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:58:28  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:58:28  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:58:30               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+25 like this in the last minute)
+20:58:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1083 like this in the last minute)
+20:58:56  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+10 like this in the last minute)
+20:59:00  xref      no .text  (+2 like this in the last minute)
+20:59:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+20:59:17  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+20:59:19  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+20:59:20               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+4 like this in the last minute)
+20:59:25               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+20:59:27               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:59:28               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+20:59:32               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+26 like this in the last minute)
+20:59:32  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+20:59:32  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+20:59:32  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+20:59:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1082 like this in the last minute)
+20:59:53  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+20:59:53  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+20:59:53  view-scan pattern not found (94863ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+20:59:56  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+10 like this in the last minute)
+21:00:02  xref      no .text  (+2 like this in the last minute)
+21:00:09               Waiting for RainbowSix.exe   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+21:00:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+21:00:17  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+21:00:19  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+10 like this in the last minute)
+21:00:27               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+21:00:28               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+21:00:29               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+21:00:34               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+27 like this in the last minute)
+21:00:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1081 like this in the last minute)
+21:00:36               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+4 like this in the last minute)
+21:00:36  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+21:00:36  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+21:00:36  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+21:00:43               Waiting for RainbowSix.exe...   [xref] no .text
+21:00:56  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+11 like this in the last minute)
+21:01:03  xref      no .text  (+1 like this in the last minute)
+21:01:05               Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+21:01:10               Waiting for RainbowSix.exe.   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+21:01:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+21:01:17  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+21:01:20  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+9 like this in the last minute)
+21:01:27               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+27 like this in the last minute)
+21:01:28               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+28 like this in the last minute)
+21:01:29               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+21:01:34               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+25 like this in the last minute)
+21:01:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1084 like this in the last minute)
+21:01:35  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+21:01:35  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+21:01:35  view-scan pattern not found (94424ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+21:01:36               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+21:01:40  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+21:01:40  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+21:01:40  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+21:01:44               Waiting for RainbowSix.exe..   [xref] no .text
+21:01:56  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+10 like this in the last minute)
+21:02:04  xref      no .text  (+1 like this in the last minute)
+21:02:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+21:02:17  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1197, current block 0x0  (+1 like this in the last minute)
+21:02:20  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+11 like this in the last minute)
+21:02:27               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+21:02:28               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+21:02:30               Waiting for RainbowSix.exe..   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+21:02:31               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+21:02:34               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+23 like this in the last minute)
+21:02:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1083 like this in the last minute)
+21:02:44               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+21:02:44  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+21:02:44  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+21:02:44  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+21:03:00  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+10 like this in the last minute)
+21:03:05  xref      no .text  (+2 like this in the last minute)
+21:03:11               Waiting for RainbowSix.exe...   [entv2] classic path has 0/0 with positions and EntityV2 returned nothing
+21:03:15  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+21:03:17  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 1198, current block 0x0  (+1 like this in the last minute)
+21:03:20  view-scan pattern slice: 0/0 region(s), requested 0 MB, anchor hits 0, rejected first 0 after-60ms 0, result=sweep-complete-no-match
+21:03:20  view-scan derive: swept to the end, no validated matrix projected all 3 point(s) -- restarting the cursor
+21:03:20  view-scan pattern not found (96827ms) [rpm_ok=0 rpm_blocked=0 drv_saved=0 drv_fail=0] — retry in 8000ms
+21:03:21  entv2     classic path has 0/0 with positions and EntityV2 returned nothing  (+9 like this in the last minute)
+21:03:29               Waiting for RainbowSix.exe...   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+29 like this in the last minute)
+21:03:30               Waiting for RainbowSix.exe.   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+21:03:33               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+30 like this in the last minute)
+21:03:34  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+1083 like this in the last minute)
+21:03:36               Waiting for RainbowSix.exe..   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+26 like this in the last minute)
+21:03:48  havok     0 bodies: 0 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 0 ms  (+1 like this in the last minute)
+21:03:48  havok     world spans x 0..0  y 0..0  z 0..0  |  camera (-19.4 -39.3 5.3)  (+1 like this in the last minute)
+21:03:48  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+21:03:52               Waiting for RainbowSix.exe..   [havok] walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+3 like this in the last minute)
+21:04:00  havok     walk saw 0 region(s), 0 MB, 0 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))  (+10 like this in the last minute)
+21:04:06  xref      no .text  (+2 like this in the last minute)
+17:06:45  nskel     no game thread block yet -- it is found from the game window's thread, so the named pose waits for the window  (+3 like this in the last minute)
+17:06:45  view-scan camera poll: 0 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 966, current block 0x0  (+1 like this in the last minute)
+17:06:45  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+655 like this in the last minute)
+17:06:45               Waiting for RainbowSix.exe   [entlist] char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (0 ms, next sweep rests 3000 ms)  (+18 like this in the last minute)
+17:06:46  auth      license lease expired or could not be renewed; reopen the launcher.
