@@ -1,0 +1,649 @@
+=== kayaz.xyz internal =================================================
+  when          2026-12-07 22:40:39   (external, driver)
+  log           C:\Users\yusuf\AppData\Local\Kayaz\logs\kayaz_20261207_224039_pid17636.log
+  process       C:\Users\yusuf\AppData\Local\Kayaz\bin\rohkslnafa.exe   pid 17636
+  OUR exe       0x00007FF7E8280000  size 0x00E0F000  stamp 0x6B170E17   <- NOT the game
+  our code at   0x00007FF7E83CFB50
+  machine       Windows 10.0.19045  16 core(s)  32 GB RAM  1920x1080
+========================================================================
+  THE GAME'S BUILD STAMP IS NOT ABOVE -- externally the line above is
+  our own exe. R6's stamp is on the `[state] build 0x...` line, and on
+  `[entlist] ... this is build stamp 0x...`. Read one of those.
+  A different stamp is a DIFFERENT BINARY -- another account, another
+  store, or a game update -- so every class and offset is re-derived
+  from scratch and none of them are comparable across stamps.
+========================================================================
+22:40:39  panel     console buffer 64x14, window 64x14
+22:40:40  auth      gate 1/3 ok
+22:40:40  sidecar   self-test: OK  (TSC=0x00000B36DB5AB973)
+22:40:40  backend   Kayaz driver up -- memory R/W + MSR + kernel + IPI wired.
+22:40:40  msr       sweep 'gameup' begins, 16 core(s). Columns: index, value on core 0, ALL-CORES or per-core, stable or MOVES on a re-read.
+22:40:40  msr       gameup 00000010 00000B36DB6CEF07 per-core MOVES
+22:40:40  msr       sweep 'gameup' done: 1 readable non-zero, 8446 refused
+22:40:43  attach    pid 16900: 4247 MB and steady for 3000 ms -- this is the game.
+22:40:43  backend   Process PID: 16900
+22:40:43  backend   CR3 (DTB): 0x17bf85000
+22:40:43  backend   Base: 0x7ff68c6c0000
+22:40:43            === kayaz.xyz external ================================================
+22:40:43              when          2026-12-07 22:40:43   (external, driver)
+22:40:43              log           C:\Users\yusuf\AppData\Local\Kayaz\logs\kayaz_20261207_224039_pid17636.log
+22:40:43              game pid      16900
+22:40:43              game module   0x00007FF68C6C0000  BUILD STAMP 0xC30D85E6
+22:40:43              machine       16 core(s)  31 GB RAM
+22:40:43            ========================================================================
+22:40:43              READ THE BUILD STAMP ABOVE before calling anything here a regression.
+22:40:43  bones     0 custom model(s) total
+22:40:43  config    loaded from C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini
+22:40:43  overlay   overlay thread started  (tid 17860)
+22:40:43  overlay   waiting for R6's window
+22:40:43  view-scan scanner started for pid=16900
+22:40:43  view-scan camera poll thread ready
+22:40:43  dumpcfg   C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat is for build 0x81F5E896, this is 0xC30D85E6 -- but it carries 6 cross-build anchor(s), keeping it as a candidate
+22:40:43  dumpcfg   no cfg for build 0xC30D85E6, using the CROSS-BUILD anchors from C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat (dumped on build 0x81F5E896) -- the classes are re-found on this build, no dump needed here
+22:40:43  view-scan layout pid=16900 module=0x7FF68C6C0000 anchor-fnv=DF80FE5E length=40 block-from-hit=-676 cam+0x190 vp+0x250
+22:40:43  entlist   entitylist.cfg: rva 0x13BA5378 pos +0x160
+22:40:43  entlist   node class NOT pinned: this is build stamp 0xC30D85E6 image 0x15C20000, and node_rva 0x146F4428 was measured on a different build
+22:40:43  nskel     fitted rigs PARKED (kFittedRigsParked) -- the named pose is the skeleton
+22:40:43  native    emulating on R6's window thread (tid 6480, TEB 0x70B3B29000)
+22:40:43  nskel     reading the pose decode keys through game thread block 0x70B3B29000
+22:40:43  overlay   GPU: AMD Radeon RX 5700 XT, 8152 MB dedicated, 16361 MB shared
+22:40:43  overlay   displays: 2 [1920x1080@144Hz PRIMARY, 1920x1080@144Hz]  -- MULTI-MONITOR: DWM composes every display, and a desktop recorder duplicates one of them; the user measured that dropping to a single 1080p screen is much smoother
+22:40:43  overlay   VRAM at startup: using 2 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)
+22:40:44  entlist   sig: 0 hits -- the pattern is dead on this build. Falling back to rva 0x13BA5378 from entitylist.cfg. Re-derive: prove the class by motion FIRST, then xref it.
+22:40:44  entlist   build stamp 0xC30D85E6 image 0x15C20000 is not the build the fallback rva 0x13BA5378 came from -- not using it
+22:40:44  xbuild    4 anchor(s) from C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat
+22:40:44  overlay   frame-latency waitable object ACTIVE (requested 2, reported 2): wait before drawing, with compositor pacing retained
+22:40:44  overlay   window + D3D11 created  (tid 17860)
+22:40:44  xbuild    read the game's .text: 307 MB in 126 ms (100.0% complete)
+22:40:44  entv2     sig: 0 raw hit(s) in .text
+22:40:44  entv2     sig: no lea found behind any hit
+22:40:44  entv2     derive: signature found nothing in 875 ms -- falling back to the heap route.
+22:40:44  xbuild    144929 vtable-store site(s), 46613 distinct vtable(s) in 451 ms
+22:40:44  xbuild    CHARACTER 0 candidate(s) -- not used (69 ms)
+22:40:44  xbuild    ENTITY    rva 0x135B1750  (anchor, 61 ms)
+22:40:44  xbuild    component array +0x60, count +0x68  (first of 1 candidate pair(s) from the ENTITY constructor on THIS build -- the sweep re-measures it if it pairs nothing)
+22:40:45  xbuild    DAMAGE    0 candidate(s) -- the sweep will pick the one every character owns (314 ms)
+22:40:45  xbuild    SKELETON  0 candidate(s) -- not used (71 ms)
+22:40:45  xbuild    no identity-quaternion store found here -- falling back to the cfg's facing candidate(s) from build 0x81F5E896
+22:40:45  xbuild    facing candidate(s): +0x20 +0x60 -- the one whose yaw tracks the camera wins
+22:40:45  xbuild    CHARACTER did not resolve -- cross-build OFF, nothing guessed
+22:40:45  entlist   ENTITY sig 0: 0 hit(s), none resolve to a sane vtable
+22:40:45  entlist   ENTITY: no signature resolved -- disabled, not guessed
+22:40:45  entlist   CHARACTER sig 0: 0 hit(s), none resolve to a sane vtable
+22:40:45  entlist   CHARACTER: no signature resolved -- disabled, not guessed
+22:40:45  entlist   DAMAGE sig 0: 0 hit(s), none resolve to a sane vtable
+22:40:45  entlist   DAMAGE: no signature resolved -- disabled, not guessed
+22:40:45  entlist   character mode UNAVAILABLE -- staying on the vtable-A +0x160 path with the geometric root filter
+22:40:45  entlist   *** UNSUPPORTED BUILD (stamp 0xC30D85E6 image 0x15C20000): no signature matched and no fallback is valid here. Entity list OFF. ***
+22:40:45  entlist   class = 0x0 (base 0x7FF68C6C0000 + rva 0x73940000 from cfg), pos +0x160, rot +0x0 (will search)
+22:40:45  chams     galaxy texture 512x512 with 10 mip levels ready
+22:40:45  intro     off in the config -- not loading any of it
+22:40:45  badges    78 operator badges ready (500x400 atlas)
+22:40:45  overlay   ImGui + fonts ready  (tid 17860)
+22:40:45  overlay   R6's window thread is tid 6480  (tid 17860)
+22:40:45  overlay   R6 window 0x00000000000403BE 1920x1080 -- our overlay window 0x00000000000709CE on top of it (no hooks), transparency via DirectComposition, click-through layered (the pointer is R6's)
+22:40:45  overlay   INSERT opens the menu. Run R6 in BORDERLESS or windowed.
+22:40:45  overlay   paced by DwmFlush (Present(0,0)); a waitable timer is held in reserve if DwmFlush stops pacing
+22:40:45  overlay   display refresh 6.94 ms (144 Hz); overlay thread at HIGHEST priority
+22:40:45  overlay   menu opened  (tid 17860)
+22:40:45  overlay   configured frame cap 0 FPS (0 = uncapped); menu always follows display cadence.
+22:40:45  overlay   stream proof OFF -- the overlay is in captures again
+22:40:45  esp-filt  total=0 player=0 teamok=0 alive=0 havepos=0 groups=0  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen:   <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+22:40:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat
+22:40:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8
+22:40:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0
+22:40:45  state     counts total=0 havepos=0 groups=0 | skeletons posed=0
+22:40:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (0.0 0.0 0.0)
+22:40:45  state     memory R6 private 4247 MB, working set 2749 MB | our scan buffers ~214 MB | machine 18757 of 32721 MB free
+22:40:45  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 0 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 0 occluder(s)
+22:40:45  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)
+22:40:45  overlay   SPIKE: one frame took 172.5 ms (wait 2.6 | pre-wait 0.44 | CPU 166.07 | draw 0.62 | Present 2.7)
+22:40:45  overlay     DRIVER during it: 120318 read(s) in 172.5 ms = 698/ms, against 0/ms on normal frames. -> driver traffic was NOT elevated: the stall is not our own reads.
+22:40:45  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)
+22:40:45  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people
+22:40:45  view-scan pattern slice: 783/4705 region(s), requested 906 MB, anchor hits 1, rejected first 0 after-60ms 0, result=accepted
+22:40:45  view-scan view_block @ 0x1F99BD9E900  in 2112ms  cam=(-106.8,-13.9,0.9)  [rpm_ok=0 rpm_blocked=325 drv_saved=1223 drv_fail=325]
+22:40:45  entv2     heap A: 45778 distinct module pointer(s) in 1281 ms
+22:40:45  entv2     heap B: 1294 real vtable(s)
+22:40:47  mapgeo    radar dots: 3379, from 9240 world matri(ces) around you (31 on characters left out) -- every placed object, no class chosen (1632 ms, around -107 -14 1)
+22:40:47  mapgeo    the dots are saved to C:\Users\yusuf\AppData\Local\Kayaz\logs\radar_dots_C30D85E6_2883937.bin -- send it if the radar looks wrong
+22:40:48  overlay   menu closed  (tid 17860)
+22:40:49  entv2     heap C: 52 (class, transform) candidate(s) -- every orthonormal offset kept, not just the first
+22:40:49  entv2     heap: camera up -- ranking by who stands at it
+22:40:50  havok     walk saw 2706 region(s), 2038 MB, 283 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:40:50  havok     1 body range(s), 18 validated bodies in 18 slots (0 sparse ranges); individual layout validation unchanged
+22:40:50  havok     18 bodies: 18 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 6518 ms
+22:40:50  havok     world spans x 0..1  y 0..0  z 0..1  |  camera (-106.8 -13.9 0.9)
+22:40:50  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.
+22:40:50  config    saved to C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini
+22:40:50  overlay   85 frames in 5.3 s | presenting every 1 refresh(es) (144 Hz target)
+22:40:50  overlay   85 frames in 5.3 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 613 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them
+22:40:50  overlay   pacing wait p50 6.61 ms p95 7.29 max 8.33 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)
+22:40:50  overlay   loop period p50 6.95 ms p95 7.88 max 172.48 | frame work p50 0.37 p95 0.61 max 169.47 (CPU p50 0.14 p95 0.28 | our draw p50 0.05 p95 0.07 | Present MEASURED p50 0.18 p95 0.27 max 2.69) | before the wait p50 0.00 p95 0.13 max 2.21
+22:40:50  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 2.00 ms | delivered every 62.7 ms on AVERAGE (median 6.95 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen
+22:40:50  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 5329 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.
+22:40:50  overlay   DRIVER reads: 31863/s total | view-scan(17864) 18494/s avg 21480B, ent-cache(17868) 6820/s avg 225516B, havok-world(17944) 2472/s avg 231682B, mapgeo(17984) 2472/s avg 231650B, entlist-tick(17940) 1147/s avg 632339B, cam-poll(17872) 457/s avg 256B
+22:40:50                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.
+22:40:50  overlay   VRAM now: using 43 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)
+22:40:50  framepace game unfocused: 82 attempts, 82 submitted, 0 GPU-busy; average wait 6.49 ms, CPU 2.20 ms, Present 0.22 ms (max 2.69); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.68 ms/wait, buffer 0.00 ms/wait (max 0.50, including retries); frame limit 2
+22:40:50  framepace game focused: 3 attempts, 3 submitted, 0 GPU-busy; average wait 5.70 ms, CPU 0.19 ms, Present 0.21 ms (max 0.29); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.76 ms/wait, buffer 0.00 ms/wait (max 0.08, including retries); frame limit 2
+22:40:50  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)
+22:40:52  entv2     heap C2: 1 candidate(s) hold WORLD positions (model-local frames dropped)
+22:40:52  entv2     heap D: watching 9 s for movement (a bonus, not a requirement -- shape alone can carry the pick)
+22:40:53  overlay   frame-latency waiting verified after 120 accepted frames
+22:40:56  view-scan the cached block has not changed in 10013 ms -- the game is not writing it any more, dropping it
+22:40:56  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile
+22:40:56  overlay   DRIVER reads: 1264/s total | ent-cache(17868) 761/s avg 292471B, cam-poll(17872) 499/s avg 256B
+22:40:56  framepace game focused: 69 attempts, 69 submitted, 0 GPU-busy; average wait 6.80 ms, CPU 0.13 ms, Present 0.18 ms (max 0.22); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.77 ms/wait, buffer 0.00 ms/wait (max 0.08, including retries); frame limit 2
+22:41:02  overlay   DRIVER reads: 4173/s total | ent-cache(17868) 2190/s avg 232521B, unnamed(17948) 1494/s avg 241830B, cam-poll(17872) 487/s avg 256B
+22:41:02  framepace game focused: 6 attempts, 6 submitted, 0 GPU-busy; average wait 6.77 ms, CPU 0.16 ms, Present 0.23 ms (max 0.26); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.77 ms/wait, buffer 0.00 ms/wait (max 0.04, including retries); frame limit 2
+22:41:05  entv2     heap E: consensus = 0 person/people from movement
+22:41:05  entv2       rva 0x13512108  rot +0x10 pos +0x40 stride 0x300  0 moving, 0 person-shaped, 98% off-origin
+22:41:06  entv2     type sweep: 0 offset(s) over 0x300 byte(s) gave character-shaped clusters
+22:41:06  entv2     derive: no (offset,bit) produced character-shaped clusters
+22:41:06  entv2       rva 0x13512108 rejected -- no character byte
+22:41:06  entv2     heap route: 1 candidate(s) and none carried a character byte -- retrying later
+22:41:06  entv2     derive: heap route did not resolve either. Retrying shortly.
+22:41:06  entv2     classic path has 0/0 with positions and EntityV2 returned nothing
+22:41:07  overlay   DRIVER reads: 7697/s total | ent-cache(17868) 5270/s avg 237621B, unnamed(17948) 1018/s avg 311213B, ent-sweep(18360) 973/s avg 188746B, cam-poll(17872) 433/s avg 256B
+22:41:07  framepace game focused: 5 attempts, 5 submitted, 0 GPU-busy; average wait 6.59 ms, CPU 0.15 ms, Present 0.24 ms (max 0.29); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.76 ms/wait, buffer 0.00 ms/wait (max 0.02, including retries); frame limit 2
+22:41:13  view-scan camera poll: 406 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 84, current block 0x1F99BD9E900
+22:41:13  overlay   DRIVER reads: 10647/s total | ent-sweep(18360) 6593/s avg 164089B, ent-cache(17868) 3760/s avg 211658B, cam-poll(17872) 289/s avg 256B
+22:41:13  framepace game focused: 6 attempts, 6 submitted, 0 GPU-busy; average wait 6.69 ms, CPU 0.14 ms, Present 0.21 ms (max 0.24); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.77 ms/wait, buffer 0.00 ms/wait (max 0.07, including retries); frame limit 2
+22:41:18  framepace game focused: 7 attempts, 7 submitted, 0 GPU-busy; average wait 6.54 ms, CPU 0.16 ms, Present 0.23 ms (max 0.32); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.76 ms/wait, buffer 0.00 ms/wait (max 0.05, including retries); frame limit 2
+22:41:20  xref      .text read failed
+22:41:24  overlay   DRIVER reads: 2269/s total | ent-cache(17868) 1127/s avg 275888B, ent-sweep(18360) 628/s avg 188834B, cam-poll(17872) 469/s avg 256B, unnamed(18388) 43/s avg 1243385B
+22:41:24  framepace game focused: 6 attempts, 6 submitted, 0 GPU-busy; average wait 6.50 ms, CPU 0.15 ms, Present 0.21 ms (max 0.27); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.78 ms/wait, buffer 0.00 ms/wait (max 0.03, including retries); frame limit 2
+22:41:28  entv2     the entity list has not produced a character in 45062 ms -- starting the warm-up after all
+22:41:28  entv2     warm-up: resolving class + first sweep
+22:41:30  overlay   DRIVER reads: 3019/s total | ent-cache(17868) 2461/s avg 232852B, cam-poll(17872) 499/s avg 256B, unnamed(18388) 56/s avg 9B
+22:41:30  framepace game focused: 9 attempts, 9 submitted, 0 GPU-busy; average wait 7.57 ms, CPU 0.18 ms, Present 0.22 ms (max 0.38); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.78 ms/wait, buffer 0.00 ms/wait (max 0.07, including retries); frame limit 2
+22:41:35  framepace game focused: 20 attempts, 20 submitted, 0 GPU-busy; average wait 7.37 ms, CPU 0.14 ms, Present 0.19 ms (max 0.24); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.80 ms/wait, buffer 0.00 ms/wait (max 0.07, including retries); frame limit 2
+22:41:38  pos       no orthonormal transform in actor 0x1F9D5940650 +0x10..+0x400 (sel@0x5E=32621)
+22:41:38  pos       learned inline transform at actor+0xF0 (translation +0x120) -- confirmed on 2 actors
+22:41:40  esp-filt  total=4 player=4 teamok=4 alive=4 havepos=2 groups=2  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x25 x1 0x5A x1 0xA8 x1 0xE2 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+22:41:41  mapgeo    4 character(s), steady for 2.5 s -- everyone has spawned, re-reading the walls
+22:41:41  overlay   DRIVER reads: 7437/s total | ent-cache(17868) 3881/s avg 169448B, ent-sweep(17512) 2310/s avg 179987B, entv2-warmup(18400) 822/s avg 259057B, cam-poll(17872) 370/s avg 256B, unnamed(18388) 52/s avg 1028873B
+22:41:41  framepace game focused: 12 attempts, 12 submitted, 0 GPU-busy; average wait 6.68 ms, CPU 0.19 ms, Present 0.22 ms (max 0.29); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.76 ms/wait, buffer 0.00 ms/wait (max 0.03, including retries); frame limit 2
+22:41:45  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+3 like this in the last minute)
+22:41:45  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+3 like this in the last minute)
+22:41:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:41:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:41:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:41:45  state     counts total=4 havepos=2 groups=2 | skeletons posed=0  (+3 like this in the last minute)
+22:41:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (0.0 0.0 0.0)  (+3 like this in the last minute)
+22:41:45  state     memory R6 private 4273 MB, working set 2781 MB | our scan buffers ~148 MB | machine 18996 of 32721 MB free  (+3 like this in the last minute)
+22:41:45  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 2 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 18 occluder(s)  (+11 like this in the last minute)
+22:41:45  esp-draw  groups=2 drawn=0 | dropped: dist=0 strict=0 local=2 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:41:50  entv2     heap C: 52 (class, transform) candidate(s) -- every orthonormal offset kept, not just the first  (+1 like this in the last minute)
+22:41:50  entv2     heap: camera up -- ranking by who stands at it  (+1 like this in the last minute)
+22:41:56  view-scan the cached block has not changed in 10172 ms -- the game is not writing it any more, dropping it  (+2 like this in the last minute)
+22:41:56  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile  (+2 like this in the last minute)
+22:41:57  entv2     heap C2: 0 candidate(s) hold WORLD positions (model-local frames dropped)  (+1 like this in the last minute)
+22:41:57  entv2     warm-up: class not resolved after 28610 ms
+22:42:00  havok     walk saw 2590 region(s), 1914 MB, 280 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:42:00  havok     1 body range(s), 18 validated bodies in 18 slots (0 sparse ranges); individual layout validation unchanged
+22:42:00  havok     18 bodies: 18 slab occluder(s) kept, 0 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 9832 ms  (+1 like this in the last minute)
+22:42:00  havok     world spans x 0..1  y 0..0  z 0..1  |  camera (0.0 0.0 0.0)  (+1 like this in the last minute)
+22:42:00  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:42:00  esp-filt  total=3 player=3 teamok=3 alive=3 havepos=1 groups=1  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x5A x1 0xA8 x1 0xE2 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+22:42:03  entv2     sig: 0 raw hit(s) in .text  (+2 like this in the last minute)
+22:42:03  entv2     sig: no lea found behind any hit  (+2 like this in the last minute)
+22:42:03  entv2     derive: signature found nothing in 1109 ms -- falling back to the heap route.  (+2 like this in the last minute)
+22:42:05  entv2     heap A: 57272 distinct module pointer(s) in 2407 ms  (+2 like this in the last minute)
+22:42:05  entv2     heap B: 1245 real vtable(s)  (+2 like this in the last minute)
+22:42:05  esp-filt  total=2 player=2 teamok=2 alive=2 havepos=0 groups=0  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x5A x1 0xA8 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+22:42:12  overlay   39 frames in 31.0 s | presenting every 1 refresh(es) (144 Hz target)  (+9 like this in the last minute)
+22:42:12  overlay   39 frames in 31.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 4423 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+9 like this in the last minute)
+22:42:12  overlay   pacing wait p50 6.75 ms p95 7.35 max 13.87 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+9 like this in the last minute)
+22:42:12  overlay   loop period p50 7.12 ms p95 7.85 max 172.48 | frame work p50 0.37 p95 0.57 max 169.47 (CPU p50 0.14 p95 0.26 | our draw p50 0.04 p95 0.06 | Present MEASURED p50 0.18 p95 0.27 max 2.69) | before the wait p50 0.01 p95 0.03 max 2.21  (+9 like this in the last minute)
+22:42:12  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 0.87 ms | delivered every 794.9 ms on AVERAGE (median 7.12 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 60.0 ms for how late our layer reaches the screen  (+9 like this in the last minute)
+22:42:12  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 31000 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+9 like this in the last minute)
+22:42:12  overlay   DRIVER reads: 8941/s total | ent-cache(17868) 3256/s avg 83200B, ent-sweep(9748) 1940/s avg 173057B, unnamed(17512) 1806/s avg 164590B, entv2-warmup(18400) 1131/s avg 229254B, havok-world(17944) 403/s avg 231003B, cam-poll(17872) 352/s avg 256B, unnamed(18388) 50/s avg 207773B, view-scan(17864) 3/s avg 98B
+22:42:12                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+9 like this in the last minute)
+22:42:12  overlay   VRAM now: using 43 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+9 like this in the last minute)
+22:42:12  framepace game focused: 39 attempts, 39 submitted, 0 GPU-busy; average wait 6.93 ms, CPU 0.16 ms, Present 0.20 ms (max 0.31); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.76 ms/wait, buffer 0.00 ms/wait (max 0.08, including retries); frame limit 2
+22:42:12  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+9 like this in the last minute)
+22:42:13  view-scan camera poll: 356 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:42:14  entv2     heap D: watching 9 s for movement (a bonus, not a requirement -- shape alone can carry the pick)  (+1 like this in the last minute)
+22:42:21  xref      .text read failed  (+2 like this in the last minute)
+22:42:29  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 2.2 ms old (p50), 130.7 p95, 151.8 max | R6 published a new one every 8.0 ms (p50), over 64 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.
+22:42:30  entv2     heap E: consensus = 0 person/people from movement  (+1 like this in the last minute)
+22:42:30  entv2       rva 0x13705A20  rot +0x70 pos +0xA0 stride 0x100  0 moving, 52 person-shaped, 99% off-origin  (+1 like this in the last minute)
+22:42:31  overlay   menu opened  (tid 17860)
+22:42:31  config    saved to C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini
+22:42:31  entv2     labelled: no cluster at the camera, so no known person to learn from
+22:42:33  entv2     type sweep: 2 offset(s) over 0x100 byte(s) gave character-shaped clusters  (+1 like this in the last minute)
+22:42:33  entv2       pass   +0x6E in {0xCB}: 29 node(s), 5 cluster(s)
+22:42:33  entv2       pass   +0x6F in {0x5E}: 29 node(s), 5 cluster(s)
+22:42:34  entv2       move   +0x6E in {0xCB}: 0 of 5 cluster(s) displaced
+22:42:34  entv2       move   +0x6F in {0x5E}: 0 of 5 cluster(s) displaced
+22:42:34  entv2     derive: WARNING nothing displaced -- everyone may be standing still; picked by coverage, re-derive while moving
+22:42:34  entv2     derive: type = +0x6E in {0xCB}  (5 cluster(s), 29 node(s), 0 displaced = 0%)
+22:42:36  entv2     validate: 5 person-shaped cluster(s) but NONE at the camera (-112.0 19.6 2.5) -- this class is not people
+22:42:36  entv2       rva 0x13705A20 rejected -- byte found but only 0 person-shaped cluster(s)
+22:42:39  entv2     derive: no (offset,bit) produced character-shaped clusters  (+1 like this in the last minute)
+22:42:39  entv2       rva 0x136BE0D0 rejected -- no character byte  (+1 like this in the last minute)
+22:42:43  overlay   DRIVER reads: 4727/s total | ent-cache(17868) 4186/s avg 226196B, cam-poll(17872) 497/s avg 256B, unnamed(18388) 41/s avg 506353B, view-scan(17864) 3/s avg 111B
+22:42:43  framepace game unfocused: 465 attempts, 465 submitted, 0 GPU-busy; average wait 6.63 ms, CPU 0.14 ms, Present 0.14 ms (max 0.32); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.70 ms/wait, buffer 0.01 ms/wait (max 0.25, including retries); frame limit 2
+22:42:43  framepace game focused: 275 attempts, 275 submitted, 0 GPU-busy; average wait 6.60 ms, CPU 0.16 ms, Present 0.21 ms (max 0.33); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.76 ms/wait, buffer 0.00 ms/wait (max 1.33, including retries); frame limit 2
+22:42:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:42:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:42:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:42:45  state     counts total=2 havepos=0 groups=0 | skeletons posed=0  (+3 like this in the last minute)
+22:42:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-112.0 19.6 2.5)  (+3 like this in the last minute)
+22:42:45  state     memory R6 private 4648 MB, working set 2963 MB | our scan buffers ~163 MB | machine 18761 of 32721 MB free  (+3 like this in the last minute)
+22:42:45  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 0 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 18 occluder(s)  (+11 like this in the last minute)
+22:42:45  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:42:46  overlay   menu closed  (tid 17860)
+22:42:46  overlay   SPIKE: one frame took 83.2 ms (wait 82.4 | pre-wait 0.49 | CPU 0.13 | draw 0.04 | Present 0.2)
+22:42:46  overlay     DRIVER during it: 406 read(s) in 83.2 ms = 5/ms, against 60/ms on normal frames. -> driver traffic was NOT elevated: the stall is not our own reads.
+22:42:46  entv2     heap route: 5 candidate(s) and none carried a character byte -- retrying later  (+1 like this in the last minute)
+22:42:46  entv2     derive: heap route did not resolve either. Retrying shortly.  (+2 like this in the last minute)
+22:42:46  entv2     classic path has 0/2 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:43:00  entv2     heap C: 45 (class, transform) candidate(s) -- every orthonormal offset kept, not just the first  (+1 like this in the last minute)
+22:43:00  entv2     heap: camera up -- ranking by who stands at it  (+1 like this in the last minute)
+22:43:00  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+4 like this in the last minute)
+22:43:00  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+4 like this in the last minute)
+22:43:05  esp-filt  total=2 player=2 teamok=2 alive=2 havepos=0 groups=0  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x5A x1 0xA8 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+11 like this in the last minute)
+22:43:07  entv2     heap C2: 5 candidate(s) hold WORLD positions (model-local frames dropped)  (+1 like this in the last minute)
+22:43:07  entv2     heap D: skipped -- 3 candidate(s) already have a cluster standing at the camera
+22:43:07  entv2       rva 0x136BE0D0  rot +0x40 pos +0x70 stride 0x170  0 moving, 58 person-shaped, 99% off-origin  <== AT THE CAMERA
+22:43:09  havok     walk saw 2758 region(s), 2165 MB, 397 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:43:09  havok     7 body range(s), 127 validated bodies in 239 slots (6 sparse ranges); individual layout validation unchanged
+22:43:09  havok     127 bodies: 114 slab occluder(s) kept, 13 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 9621 ms  (+1 like this in the last minute)
+22:43:09  havok     world spans x -123..1  y -20..65  z -8..15  |  camera (-99.5 37.0 2.5)  (+1 like this in the last minute)
+22:43:09  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:43:13  view-scan camera poll: 361 read(s)/s, 84 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:43:13  overlay   2950 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:43:13  overlay   2950 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 99.9%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 12 | 0 skipped with nothing on them | 1358 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:43:13  overlay   pacing wait p50 6.56 ms p95 6.80 max 7.65 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:43:13  overlay   loop period p50 6.94 ms p95 7.24 max 7.98 | frame work p50 0.38 p95 0.52 max 1.24 (CPU p50 0.13 p95 0.22 | our draw p50 0.04 p95 0.05 | Present MEASURED p50 0.20 p95 0.29 max 0.40) | before the wait p50 0.00 p95 0.02 max 0.37  (+1 like this in the last minute)
+22:43:13  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 0.86 ms | delivered every 10.2 ms on AVERAGE (median 6.94 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:43:13  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30015 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:43:13  overlay   DRIVER reads: 6851/s total | ent-cache(17868) 3462/s avg 236113B, ent-sweep(18296) 2555/s avg 167541B, havok-world(17944) 428/s avg 235075B, cam-poll(17872) 362/s avg 256B, unnamed(18388) 41/s avg 262680B, view-scan(17864) 3/s avg 112B
+22:43:13                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:43:13  overlay   VRAM now: using 30 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:43:13  framepace game unfocused: 22 attempts, 22 submitted, 0 GPU-busy; average wait 6.55 ms, CPU 0.23 ms, Present 0.21 ms (max 0.39); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.75 ms/wait, buffer 0.00 ms/wait (max 0.03, including retries); frame limit 2
+22:43:13  framepace game focused: 2928 attempts, 2928 submitted, 0 GPU-busy; average wait 6.56 ms, CPU 0.15 ms, Present 0.21 ms (max 0.55); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.59 ms/wait, buffer 0.02 ms/wait (max 0.61, including retries); frame limit 2
+22:43:13  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:43:21  xref      .text read failed  (+2 like this in the last minute)
+22:43:25  esp-filt  total=4 player=4 teamok=4 alive=4 havepos=0 groups=0  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x4A x1 0x5A x1 0x8B x1 0xA8 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+3 like this in the last minute)
+22:43:26  entv2     sig: 0 raw hit(s) in .text  (+1 like this in the last minute)
+22:43:26  entv2     sig: no lea found behind any hit  (+1 like this in the last minute)
+22:43:26  entv2     derive: signature found nothing in 1282 ms -- falling back to the heap route.  (+1 like this in the last minute)
+22:43:30  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 4.4 ms old (p50), 10.2 p95, 17.2 max | R6 published a new one every 7.7 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+22:43:31  entv2     heap A: 60756 distinct module pointer(s) in 4453 ms  (+1 like this in the last minute)
+22:43:31  entv2     heap B: 1322 real vtable(s)  (+1 like this in the last minute)
+22:43:43  overlay   DRIVER reads: 6629/s total | ent-cache(17868) 3696/s avg 229037B, ent-sweep(17728) 2511/s avg 168140B, cam-poll(17872) 367/s avg 256B, unnamed(18388) 49/s avg 434604B, view-scan(17864) 4/s avg 134B
+22:43:43  framepace game focused: 3501 attempts, 3501 submitted, 0 GPU-busy; average wait 6.54 ms, CPU 0.14 ms, Present 0.21 ms (max 0.52); nonblocking enabled, latency wait active (1 timeouts, 0 recoveries total); compositor 6.57 ms/wait, buffer 0.02 ms/wait (max 0.47, including retries); frame limit 2
+22:43:45  entv2     heap D: watching 0 s for movement (a bonus, not a requirement -- shape alone can carry the pick)  (+1 like this in the last minute)
+22:43:45  entv2     heap E: consensus = 0 person/people from movement  (+1 like this in the last minute)
+22:43:45  entv2       rva 0x13705A20  rot +0x70 pos +0xA0 stride 0x100  0 moving, 56 person-shaped, 99% off-origin  (+6 like this in the last minute)
+22:43:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:43:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:43:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:43:45  state     counts total=4 havepos=0 groups=0 | skeletons posed=0  (+3 like this in the last minute)
+22:43:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-94.8 36.1 2.5)  (+3 like this in the last minute)
+22:43:45  state     memory R6 private 4659 MB, working set 2967 MB | our scan buffers ~179 MB | machine 18796 of 32721 MB free  (+3 like this in the last minute)
+22:43:45  skel      Skeleton=1 Solid=0 style=0 | have_sk 0 of 0 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 114 occluder(s)  (+11 like this in the last minute)
+22:43:45  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:43:47  entv2     labelled: no cluster at the camera, so no known person to learn from  (+5 like this in the last minute)
+22:43:49  entv2     type sweep: 0 offset(s) over 0x170 byte(s) gave character-shaped clusters  (+9 like this in the last minute)
+22:43:49  entv2     derive: no (offset,bit) produced character-shaped clusters  (+7 like this in the last minute)
+22:43:49  entv2       rva 0x136BE0D0 rejected -- no character byte  (+7 like this in the last minute)
+22:43:50  mapgeo    radar dots: 8452, from 27695 world matri(ces) around you (438 on characters left out) -- every placed object, no class chosen (2709 ms, around -94 32 2)
+22:43:51  entv2     labelled 3 point(s) on the player at the camera, 2875 prop point(s), from 54 cluster(s)
+22:43:52  overlay   menu opened  (tid 17860)
+22:43:52  config    saved to C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini  (+1 like this in the last minute)
+22:43:57  entv2       pass   +0xA in {0x02 0x03 0x07 0x41}: 15 node(s), 2 cluster(s)
+22:43:57  entv2       pass   +0xD in {0x04 0x0C}: 21 node(s), 2 cluster(s)
+22:43:57  entv2       pass   +0xE in {0x21 0x22 0x24 0x30}: 23 node(s), 2 cluster(s)
+22:43:57  entv2       pass   +0x20 in {0x10 0x20 0x30 0x60 0x80 0x90 0xA0 0xB0 0xD0 0xE0}: 16 node(s), 2 cluster(s)
+22:43:57  entv2       pass   +0x24 in {0x95}: 17 node(s), 2 cluster(s)  (+1 like this in the last minute)
+22:43:57  entv2       pass   +0x6E in {0xCB}: 36 node(s), 6 cluster(s)  (+1 like this in the last minute)
+22:43:57  entv2       move   +0xA in {0x02 0x03 0x07 0x41}: 0 of 2 cluster(s) displaced
+22:43:57  entv2       move   +0xD in {0x04 0x0C}: 0 of 2 cluster(s) displaced
+22:43:57  entv2       move   +0xE in {0x21 0x22 0x24 0x30}: 0 of 2 cluster(s) displaced
+22:43:57  entv2       move   +0x20 in {0x10 0x20 0x30 0x60 0x80 0x90 0xA0 0xB0 0xD0 0xE0}: 0 of 2 cluster(s) displaced
+22:43:57  entv2       move   +0x24 in {0x95}: 0 of 2 cluster(s) displaced  (+1 like this in the last minute)
+22:43:57  entv2       move   +0x6E in {0xCB}: 0 of 6 cluster(s) displaced  (+1 like this in the last minute)
+22:43:57  entv2     derive: WARNING nothing displaced -- everyone may be standing still; picked by coverage, re-derive while moving
+22:43:57  entv2     derive: type = +0x6E in {0xCB}  (6 cluster(s), 36 node(s), 0 displaced = 0%)  (+1 like this in the last minute)
+22:43:59  entv2     validate: 5 person-shaped cluster(s) but NONE at the camera (-96.8 28.7 2.5) -- this class is not people  (+1 like this in the last minute)
+22:43:59  entv2       rva 0x13705A20 rejected -- byte found but only 0 person-shaped cluster(s)  (+1 like this in the last minute)
+22:44:00  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+3 like this in the last minute)
+22:44:00  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+3 like this in the last minute)
+22:44:02  entv2     heap route: 5 candidate(s) and none carried a character byte -- retrying later  (+1 like this in the last minute)
+22:44:02  entv2     derive: heap route did not resolve either. Retrying shortly.  (+1 like this in the last minute)
+22:44:02  entv2     classic path has 0/4 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:44:04  overlay   menu closed  (tid 17860)
+22:44:04  view-scan the cached block has not changed in 10220 ms -- the game is not writing it any more, dropping it  (+2 like this in the last minute)
+22:44:04  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile  (+2 like this in the last minute)
+22:44:13  view-scan camera poll: 407 read(s)/s, 46 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:44:14  overlay   1980 frames in 31.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:44:14  overlay   1980 frames in 31.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 2480 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:44:14  overlay   pacing wait p50 6.39 ms p95 6.83 max 8.83 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:44:14  overlay   loop period p50 6.95 ms p95 7.46 max 9.35 | frame work p50 0.55 p95 0.86 max 1.90 (CPU p50 0.29 p95 0.48 | our draw p50 0.10 p95 0.12 | Present MEASURED p50 0.16 p95 0.30 max 0.37) | before the wait p50 0.00 p95 0.05 max 2.18  (+1 like this in the last minute)
+22:44:14  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.08 ms | delivered every 15.6 ms on AVERAGE (median 6.95 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 15.2 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:44:14  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30969 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:44:14  overlay   DRIVER reads: 7617/s total | ent-cache(17868) 4745/s avg 228598B, ent-sweep(14196) 1693/s avg 166883B, mapgeo(17984) 416/s avg 234915B, cam-poll(17872) 406/s avg 256B, havok-world(17944) 260/s avg 185267B, unnamed(18388) 49/s avg 212433B, unnamed(17728) 46/s avg 134518B, view-scan(17864) 3/s avg 111B
+22:44:14                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:44:14  overlay   VRAM now: using 31 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:44:14  framepace game unfocused: 629 attempts, 629 submitted, 0 GPU-busy; average wait 6.43 ms, CPU 0.28 ms, Present 0.14 ms (max 0.34); nonblocking enabled, latency wait active (3 timeouts, 0 recoveries total); compositor 6.47 ms/wait, buffer 0.02 ms/wait (max 0.30, including retries); frame limit 2
+22:44:14  framepace game focused: 1351 attempts, 1351 submitted, 0 GPU-busy; average wait 6.42 ms, CPU 0.24 ms, Present 0.22 ms (max 0.50); nonblocking enabled, latency wait active (3 timeouts, 0 recoveries total); compositor 6.48 ms/wait, buffer 0.02 ms/wait (max 0.59, including retries); frame limit 2
+22:44:14  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:44:16  entv2     heap C: 49 (class, transform) candidate(s) -- every orthonormal offset kept, not just the first  (+1 like this in the last minute)
+22:44:16  entv2     heap: camera up -- ranking by who stands at it  (+1 like this in the last minute)
+22:44:21  havok     walk saw 2787 region(s), 2171 MB, 397 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:44:21  havok     7 body range(s), 127 validated bodies in 239 slots (6 sparse ranges); individual layout validation unchanged
+22:44:21  havok     127 bodies: 114 slab occluder(s) kept, 13 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 11162 ms  (+1 like this in the last minute)
+22:44:21  havok     world spans x -123..1  y -20..65  z -8..15  |  camera (-96.8 28.7 2.5)  (+1 like this in the last minute)
+22:44:21  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:44:22  xref      .text read failed  (+2 like this in the last minute)
+22:44:23  entv2     heap C2: 5 candidate(s) hold WORLD positions (model-local frames dropped)  (+1 like this in the last minute)
+22:44:25  esp-filt  total=4 player=4 teamok=4 alive=4 havepos=0 groups=0  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x4A x1 0x5A x1 0x8B x1 0xA8 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+11 like this in the last minute)
+22:44:30  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 4.4 ms old (p50), 26.4 p95, 43.5 max | R6 published a new one every 7.4 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+22:44:44  overlay   DRIVER reads: 4159/s total | ent-cache(17868) 2639/s avg 236106B, ent-sweep(14196) 846/s avg 166696B, cam-poll(17872) 456/s avg 256B, havok-world(17944) 165/s avg 310942B, unnamed(18388) 50/s avg 427394B, view-scan(17864) 3/s avg 111B
+22:44:44  framepace game focused: 484 attempts, 484 submitted, 0 GPU-busy; average wait 6.33 ms, CPU 0.32 ms, Present 0.21 ms (max 0.44); nonblocking enabled, latency wait active (3 timeouts, 0 recoveries total); compositor 6.53 ms/wait, buffer 0.00 ms/wait (max 0.26, including retries); frame limit 2
+22:44:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:44:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:44:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:44:45  state     counts total=4 havepos=0 groups=0 | skeletons posed=0  (+3 like this in the last minute)
+22:44:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-94.1 29.6 2.5)  (+3 like this in the last minute)
+22:44:45  state     memory R6 private 4690 MB, working set 2971 MB | our scan buffers ~187 MB | machine 18797 of 32721 MB free  (+3 like this in the last minute)
+22:44:45  skel      Skeleton=1 Solid=1 style=0 | have_sk 0 of 0 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 114 occluder(s)  (+11 like this in the last minute)
+22:44:45  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:44:47  entv2       pass   +0x20 in {0x10 0x20 0x30 0x50 0x60 0x80 0x90 0xA0 0xB0 0xC0 0xD0 0xF0}: 18 node(s), 2 cluster(s)
+22:44:47  entv2       pass   +0x23 in {0xD3 0xD4 0xE2 0xE7 0xE9 0xF9 0xFC}: 16 node(s), 2 cluster(s)
+22:44:47  entv2       move   +0x20 in {0x10 0x20 0x30 0x50 0x60 0x80 0x90 0xA0 0xB0 0xC0 0xD0 0xF0}: 1 of 2 cluster(s) displaced
+22:44:47  entv2       move   +0x23 in {0xD3 0xD4 0xE2 0xE7 0xE9 0xF9 0xFC}: 1 of 2 cluster(s) displaced
+22:44:47  entv2     derive: type = +0xE in {0x21 0x22 0x24 0x30}  (2 cluster(s), 25 node(s), 1 displaced = 50%)
+22:44:56  entv2     at the camera on 3 of 3 sample(s) -- that is a person, not a coincidence
+22:44:56  entv2     heap route: vtable = 0x7FF69FDC5A20 (RVA 0x13705A20, stride 0x100, rot +0x70, pos +0xA0) in 52079 ms -- no .text read
+22:45:04  entv2     cached the derived class -- next launch on this build skips the heap route entirely
+22:45:04  entv2     classic path has 0/4 with positions and EntityV2 returned nothing
+22:45:09  entv2     funnel: vt 4205 -> type(1 vote) 45 -> pos 24   [rot +0x70 pos +0xA0 stride 0x100]
+22:45:09  entv2     type bytes: 0x20:4160 0x21:17 0x22:19 0x24:5 0x30:4
+22:45:09  entv2     24 node(s) -> 4 cluster(s) -> 1 character(s) (0 single-part, 0 unmarked, 3 flat dropped)
+22:45:09  entv2       char[0] = (-81.8 34.1 1.0) id=1 coast=0   SPAN 1.38  p50 1.18 drop 0.00 root=n anchor=m  18 part(s)  raw 1.51  box 1.00  types: 21:2 22:13 24:2 30:1
+22:45:09  entv2     read interval: avg 7.0 ms  max 7 ms  (1 samples)
+22:45:09  entv2     root type 0x24 joins the set (8 ground sighting(s)) -- 1 type(s) now anchor bodies
+22:45:10  esp-filt  total=2 player=2 teamok=2 alive=2 havepos=2 groups=2  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x2  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+22:45:10  esp-draw    first box: world=(-75.0 28.1 1.0) feet=(1101 574) head=(1104 434) w=91 h=156 screen=1920x1080
+22:45:12  entv2       char[0] = (-73.7 34.6 1.0) id=1 coast=0   SPAN 1.40  p50 1.16 drop 0.00 root=y anchor=r  18 part(s)  raw 1.48  box 1.00 moved 8.51/8.83 m  types: 21:2 22:13 24:2 30:1
+22:45:12  entv2       char[1] = (-75.0 28.1 1.0) id=2 coast=0   SPAN 1.07  p50 0.03 drop 0.00 root=y anchor=r  3 part(s)  raw 1.07  box 1.00  types: 20:1 24:1 30:1
+22:45:13  view-scan camera poll: 422 read(s)/s, 130 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:45:14  overlay   4193 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:45:14  overlay   4193 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 128 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:45:14  overlay   pacing wait p50 6.44 ms p95 6.69 max 7.74 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:45:14  overlay   loop period p50 6.94 ms p95 7.30 max 8.25 | frame work p50 0.50 p95 0.72 max 1.06 (CPU p50 0.24 p95 0.37 | our draw p50 0.06 p95 0.08 | Present MEASURED p50 0.19 p95 0.28 max 0.44) | before the wait p50 0.00 p95 0.02 max 0.47  (+1 like this in the last minute)
+22:45:14  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.02 ms | delivered every 7.2 ms on AVERAGE (median 6.94 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:45:14  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:45:14  overlay   DRIVER reads: 8646/s total | ent-cache(17868) 5376/s avg 171379B, ent-sweep(16008) 1465/s avg 169462B, entv2-sweep(6968) 926/s avg 229923B, cam-poll(17872) 418/s avg 256B, entv2-tick(18200) 406/s avg 256B, unnamed(18388) 50/s avg 215995B, view-scan(17864) 4/s avg 134B, havok-world(17944) 2/s avg 6555B
+22:45:14                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:45:14  overlay   VRAM now: using 31 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:45:14  framepace game focused: 4193 attempts, 4193 submitted, 0 GPU-busy; average wait 6.35 ms, CPU 0.30 ms, Present 0.21 ms (max 0.52); nonblocking enabled, latency wait active (3 timeouts, 0 recoveries total); compositor 6.33 ms/wait, buffer 0.02 ms/wait (max 1.46, including retries); frame limit 2
+22:45:14  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:45:15  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+4 like this in the last minute)
+22:45:15  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+4 like this in the last minute)
+22:45:15  entv2       char[1] = (-75.0 28.1 1.0) id=2 coast=0   SPAN 1.07  p50 0.03 drop 0.00 root=y anchor=r  3 part(s)  raw 1.07  box 1.00 moved 0.00/0.00 m  types: 20:1 24:1 30:1
+22:45:21  entv2     validated: a character cluster sits at the camera -- this class is people
+22:45:23  xref      .text read failed  (+2 like this in the last minute)
+22:45:26  entv2     stance root = type 0x24 (2 of 3 character(s) agree)
+22:45:27  entv2       char[2] = (-56.4 32.1 5.4) id=3 coast=0   SPAN 1.34  p50 1.11 drop 0.00 root=y anchor=r  8 part(s)  raw 1.34  box 5.40  types: 20:3 22:3 24:1 30:1
+22:45:28  mapgeo    3 character(s), steady for 2.5 s -- everyone has spawned, re-reading the walls
+22:45:30  havok     walk saw 2803 region(s), 2174 MB, 398 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:45:30  havok     7 body range(s), 127 validated bodies in 239 slots (6 sparse ranges); individual layout validation unchanged
+22:45:30  havok     127 bodies: 114 slab occluder(s) kept, 13 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 9204 ms  (+1 like this in the last minute)
+22:45:30  havok     world spans x -123..1  y -20..65  z -8..15  |  camera (-60.4 34.1 6.9)  (+1 like this in the last minute)
+22:45:30  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:45:30  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 3.8 ms old (p50), 7.8 p95, 30.6 max | R6 published a new one every 6.5 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+22:45:30  entv2       char[0] = (-60.1 33.6 5.4) id=1 coast=0   SPAN 1.43  p50 1.14 drop 0.00 root=y anchor=r  21 part(s)  raw 1.46  box 5.40 moved 2.09/2.20 m  types: 20:3 21:2 22:13 24:2 30:1
+22:45:31  mapgeo    radar dots: 9034, from 29001 world matri(ces) around you (593 on characters left out) -- every placed object, no class chosen (2666 ms, around -59 35 7)
+22:45:33  overlay   menu opened  (tid 17860)  (+1 like this in the last minute)
+22:45:33  config    saved to C:\Users\yusuf\AppData\Local\Kayaz\bin\config.ini  (+5 like this in the last minute)
+22:45:43  overlay   menu closed  (tid 17860)  (+1 like this in the last minute)
+22:45:44  overlay   DRIVER reads: 21326/s total | ent-cache(17868) 9276/s avg 136B, entv2-tick(18200) 4607/s avg 256B, unnamed(17800) 1296/s avg 234275B, unnamed(17356) 1296/s avg 234279B, unnamed(13128) 1295/s avg 234297B, ent-sweep(16008) 1123/s avg 163491B, unnamed(6968) 802/s avg 239206B, cam-poll(17872) 434/s avg 256B, havok-world(17944) 433/s avg 233679B, mapgeo(17984) 432/s avg 234292B, entv2-sweep(18140) 280/s avg 190344B, unnamed(18388) 49/s avg 434604B, view-scan(17864) 4/s avg 134B
+22:45:44  framepace game unfocused: 503 attempts, 503 submitted, 0 GPU-busy; average wait 6.47 ms, CPU 0.27 ms, Present 0.15 ms (max 0.33); nonblocking enabled, latency wait active (5 timeouts, 0 recoveries total); compositor 6.53 ms/wait, buffer 0.01 ms/wait (max 0.23, including retries); frame limit 2
+22:45:44  framepace game focused: 2504 attempts, 2504 submitted, 0 GPU-busy; average wait 6.37 ms, CPU 0.28 ms, Present 0.21 ms (max 0.51); nonblocking enabled, latency wait active (5 timeouts, 0 recoveries total); compositor 6.39 ms/wait, buffer 0.03 ms/wait (max 0.63, including retries); frame limit 2
+22:45:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:45:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:45:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:45:45  state     counts total=3 havepos=3 groups=3 | skeletons posed=0  (+3 like this in the last minute)
+22:45:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-58.8 34.6 6.9)  (+3 like this in the last minute)
+22:45:45  state     memory R6 private 4688 MB, working set 2970 MB | our scan buffers ~235 MB | machine 18853 of 32721 MB free  (+3 like this in the last minute)
+22:45:45  skel      Skeleton=1 Solid=1 style=1 | have_sk 0 of 3 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=1: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 114 occluder(s)  (+11 like this in the last minute)
+22:45:45  esp-draw  groups=3 drawn=1 | dropped: dist=0 strict=0 local=1 team=0 decoy=0 proj=1  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:46:01  view-scan the cached block has not changed in 10015 ms -- the game is not writing it any more, dropping it  (+1 like this in the last minute)
+22:46:01  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile  (+1 like this in the last minute)
+22:46:09  entv2     read interval: avg 5.1 ms  max 10 ms  (985 samples)  (+11 like this in the last minute)
+22:46:09  entv2     119 node(s) -> 5 cluster(s) -> 3 character(s) (0 single-part, 0 unmarked, 2 flat dropped)  (+19 like this in the last minute)
+22:46:10  entv2     funnel: vt 4252 -> type(1 vote) 50 -> pos 29   [rot +0x70 pos +0xA0 stride 0x100]  (+7 like this in the last minute)
+22:46:10  entv2     type bytes: 0x20:4202 0x21:17 0x22:22 0x24:6 0x30:5  (+7 like this in the last minute)
+22:46:10  esp-filt  total=3 player=3 teamok=3 alive=3 havepos=3 groups=3  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x3  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+11 like this in the last minute)
+22:46:10  esp-draw    first box: world=(-56.4 32.1 5.4) feet=(850 688) head=(880 446) w=156 h=270 screen=1920x1080  (+9 like this in the last minute)
+22:46:13  entv2       char[2] = (-57.8 31.9 5.4) id=3 coast=0   SPAN 1.33  p50 1.10 drop 0.00 root=y anchor=r  8 part(s)  raw 1.33  box 5.40 moved 1.55/0.01 m  types: 20:3 22:3 24:1 30:1  (+19 like this in the last minute)
+22:46:13  view-scan camera poll: 495 read(s)/s, 31 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:46:14  overlay   3421 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:46:14  overlay   3421 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 1 | 0 skipped with nothing on them | 900 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:46:14  overlay   pacing wait p50 6.43 ms p95 6.69 max 7.50 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:46:14  overlay   loop period p50 6.95 ms p95 7.27 max 8.20 | frame work p50 0.51 p95 0.71 max 0.91 (CPU p50 0.24 p95 0.39 | our draw p50 0.07 p95 0.09 | Present MEASURED p50 0.19 p95 0.27 max 0.35) | before the wait p50 0.00 p95 0.01 max 0.48  (+1 like this in the last minute)
+22:46:14  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.02 ms | delivered every 8.8 ms on AVERAGE (median 6.95 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:46:14  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30015 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:46:14  overlay   DRIVER reads: 23289/s total | ent-cache(17868) 10965/s avg 140B, entv2-tick(18200) 5321/s avg 256B, unnamed(18068) 1296/s avg 234180B, unnamed(18044) 1296/s avg 234206B, unnamed(17512) 1296/s avg 234214B, unnamed(18288) 1296/s avg 234223B, unnamed(18140) 1017/s avg 246279B, cam-poll(17872) 495/s avg 256B, entv2-sweep(18048) 252/s avg 178642B, unnamed(18388) 50/s avg 215995B, view-scan(17864) 3/s avg 111B, havok-world(17944) 2/s avg 6555B
+22:46:14                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:46:14  overlay   VRAM now: using 31 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:46:14  framepace game focused: 3421 attempts, 3421 submitted, 0 GPU-busy; average wait 6.40 ms, CPU 0.28 ms, Present 0.20 ms (max 0.42); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.42 ms/wait, buffer 0.02 ms/wait (max 0.34, including retries); frame limit 2
+22:46:14  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:46:15  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+3 like this in the last minute)
+22:46:15  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+3 like this in the last minute)
+22:46:16  entv2       char[1] = (-75.0 28.1 1.0) id=2 coast=0   SPAN 1.07  p50 0.03 drop 0.00 root=y anchor=r  3 part(s)  raw 1.07  box 1.00 moved 0.00/0.00 m  types: 20:1 24:1 30:1  (+19 like this in the last minute)
+22:46:23  xref      .text read failed  (+2 like this in the last minute)
+22:46:30  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 2.3 ms old (p50), 20.9 p95, 36.9 max | R6 published a new one every 6.1 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+22:46:30  esp-filt  total=3 player=3 teamok=3 alive=2 havepos=2 groups=2  (TeamCheck=1 DeadCheck=1) | dead-by-marker=1 | byte4 seen: 0x00 x2 0x84 x1(DEAD)  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+22:46:31  entv2       char[0] = (-58.5 34.5 5.4) id=1 coast=0   SPAN 1.45  p50 1.07 drop 0.00 root=y anchor=r  25 part(s)  raw 1.53  box 5.40 moved 0.00/0.06 m  types: 20:7 21:2 22:13 24:2 30:1  (+19 like this in the last minute)
+22:46:31  entv2       char[2] = (-58.2 30.5 5.4) id=4 coast=0  DEAD  SPAN 1.31  p50 1.14 drop 0.00 root=y anchor=r  5 part(s)  raw 1.31  box 5.40  types: 22:3 24:1 30:1
+22:46:34  entv2       char[2] = (-58.2 30.5 5.4) id=4 coast=0  DEAD  SPAN 1.31  p50 1.14 drop 0.00 root=y anchor=r  5 part(s)  raw 1.31  box 5.40 moved 0.00/0.03 m  types: 22:3 24:1 30:1
+22:46:37  havok     walk saw 2821 region(s), 2175 MB, 398 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:46:37  havok     7 body range(s), 127 validated bodies in 239 slots (6 sparse ranges); individual layout validation unchanged
+22:46:37  havok     127 bodies: 114 slab occluder(s) kept, 13 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 7617 ms  (+1 like this in the last minute)
+22:46:37  havok     world spans x -123..1  y -20..65  z -8..15  |  camera (-58.8 34.7 6.9)  (+1 like this in the last minute)
+22:46:37  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:46:44  overlay   DRIVER reads: 23208/s total | ent-cache(17868) 11147/s avg 143B, entv2-tick(18200) 5328/s avg 256B, unnamed(18072) 1298/s avg 234033B, unnamed(18192) 1298/s avg 234041B, unnamed(18076) 1297/s avg 234063B, unnamed(18048) 1044/s avg 247569B, entv2-sweep(15388) 813/s avg 226616B, cam-poll(17872) 495/s avg 256B, havok-world(17944) 434/s avg 233447B, unnamed(18388) 51/s avg 420420B, view-scan(17864) 3/s avg 111B
+22:46:44  framepace game focused: 2353 attempts, 2353 submitted, 0 GPU-busy; average wait 6.40 ms, CPU 0.28 ms, Present 0.21 ms (max 0.42); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.48 ms/wait, buffer 0.01 ms/wait (max 0.40, including retries); frame limit 2
+22:46:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:46:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:46:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:46:45  state     counts total=3 havepos=2 groups=2 | skeletons posed=0  (+3 like this in the last minute)
+22:46:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-62.1 33.4 6.9)  (+3 like this in the last minute)
+22:46:45  state     memory R6 private 4692 MB, working set 2903 MB | our scan buffers ~276 MB | machine 18918 of 32721 MB free  (+3 like this in the last minute)
+22:46:45  skel      Skeleton=1 Solid=1 style=1 | have_sk 0 of 2 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=1: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 114 occluder(s)  (+11 like this in the last minute)
+22:46:45  esp-draw  groups=2 drawn=1 | dropped: dist=0 strict=0 local=1 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:47:09  entv2     read interval: avg 5.1 ms  max 8 ms  (982 samples)  (+11 like this in the last minute)
+22:47:10  entv2     113 node(s) -> 6 cluster(s) -> 2 character(s) (0 single-part, 0 unmarked, 4 flat dropped)  (+19 like this in the last minute)
+22:47:10  esp-filt  total=2 player=2 teamok=2 alive=2 havepos=2 groups=2  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x2  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+4 like this in the last minute)
+22:47:10  esp-draw    first box: world=(-75.0 28.1 1.0) feet=(4686 1345) head=(5171 1029) w=208 h=358 screen=1920x1080  (+7 like this in the last minute)
+22:47:13  entv2       char[0] = (-60.5 29.7 5.4) id=1 coast=0   SPAN 1.55  p50 1.40 drop 0.00 root=y anchor=r  18 part(s)  raw 1.67  box 5.40 moved 3.71/5.09 m  types: 21:2 22:13 24:2 30:1  (+9 like this in the last minute)
+22:47:13  entv2     funnel: vt 4269 -> type(1 vote) 51 -> pos 28   [rot +0x70 pos +0xA0 stride 0x100]  (+9 like this in the last minute)
+22:47:13  entv2     type bytes: 0x20:4218 0x21:17 0x22:21 0x24:7 0x30:6  (+9 like this in the last minute)
+22:47:13  view-scan camera poll: 495 read(s)/s, 134 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:47:14  overlay   3937 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:47:14  overlay   3937 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 385 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:47:14  overlay   pacing wait p50 6.40 ms p95 6.63 max 7.43 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:47:14  overlay   loop period p50 6.94 ms p95 7.24 max 7.90 | frame work p50 0.54 p95 0.70 max 0.90 (CPU p50 0.26 p95 0.37 | our draw p50 0.07 p95 0.09 | Present MEASURED p50 0.19 p95 0.28 max 0.37) | before the wait p50 0.00 p95 0.01 max 0.38  (+1 like this in the last minute)
+22:47:14  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.00 ms | delivered every 7.6 ms on AVERAGE (median 6.94 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:47:14  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:47:14  overlay   DRIVER reads: 23564/s total | ent-cache(17868) 11208/s avg 143B, entv2-tick(18200) 5321/s avg 256B, unnamed(17216) 1298/s avg 233990B, unnamed(18256) 1298/s avg 234024B, unnamed(18056) 1297/s avg 234071B, unnamed(2388) 1297/s avg 234112B, entv2-sweep(13884) 810/s avg 226497B, cam-poll(17872) 495/s avg 256B, unnamed(15388) 484/s avg 246562B, unnamed(18388) 51/s avg 212433B, view-scan(17864) 4/s avg 134B, havok-world(17944) 2/s avg 6555B
+22:47:14                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:47:14  overlay   VRAM now: using 31 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:47:14  framepace game focused: 3937 attempts, 3937 submitted, 0 GPU-busy; average wait 6.37 ms, CPU 0.28 ms, Present 0.21 ms (max 0.54); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.37 ms/wait, buffer 0.02 ms/wait (max 0.42, including retries); frame limit 2
+22:47:14  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:47:15  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+3 like this in the last minute)
+22:47:15  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+3 like this in the last minute)
+22:47:16  entv2       char[1] = (-75.0 28.1 1.0) id=2 coast=0   SPAN 1.07  p50 0.03 drop 0.00 root=y anchor=r  3 part(s)  raw 1.07  box 1.00 moved 0.00/0.00 m  types: 20:1 24:1 30:1  (+19 like this in the last minute)
+22:47:23  xref      .text read failed  (+2 like this in the last minute)
+22:47:30  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 3.5 ms old (p50), 7.3 p95, 8.0 max | R6 published a new one every 6.3 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+22:47:35  entv2     validate: 2 person-shaped cluster(s) but NONE at the camera (-56.8 22.8 6.4) -- this class is not people
+22:47:40  entv2       char[2] = (-73.4 14.3 1.0) id=5 coast=0   SPAN 1.20  p50 0.03 drop 0.00 root=y anchor=r  14 part(s)  raw 1.34  box 1.00  types: 20:9 22:3 24:1 30:1
+22:47:44  overlay   DRIVER reads: 23275/s total | ent-cache(17868) 10963/s avg 141B, entv2-tick(18200) 5233/s avg 256B, unnamed(7488) 1664/s avg 230646B, unnamed(1512) 1299/s avg 233866B, unnamed(9232) 1299/s avg 233893B, unnamed(17056) 1298/s avg 233975B, cam-poll(17872) 496/s avg 256B, unnamed(13884) 488/s avg 246473B, havok-world(17944) 405/s avg 233562B, entv2-sweep(13868) 78/s avg 180110B, unnamed(18388) 50/s avg 427394B, view-scan(17864) 4/s avg 134B
+22:47:44  framepace game focused: 4310 attempts, 4310 submitted, 0 GPU-busy; average wait 6.37 ms, CPU 0.28 ms, Present 0.21 ms (max 0.56); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.34 ms/wait, buffer 0.03 ms/wait (max 0.35, including retries); frame limit 2
+22:47:45  havok     walk saw 2834 region(s), 2176 MB, 398 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:47:45  havok     7 body range(s), 127 validated bodies in 239 slots (6 sparse ranges); individual layout validation unchanged
+22:47:45  havok     127 bodies: 114 slab occluder(s) kept, 13 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 7734 ms  (+1 like this in the last minute)
+22:47:45  havok     world spans x -123..1  y -20..65  z -8..15  |  camera (-63.8 16.1 2.0)  (+1 like this in the last minute)
+22:47:45  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:47:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:47:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:47:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:47:45  state     counts total=3 havepos=3 groups=3 | skeletons posed=0  (+3 like this in the last minute)
+22:47:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-63.8 16.3 2.0)  (+3 like this in the last minute)
+22:47:45  state     memory R6 private 4689 MB, working set 2782 MB | our scan buffers ~387 MB | machine 18966 of 32721 MB free  (+3 like this in the last minute)
+22:47:45  skel      Skeleton=1 Solid=1 style=1 | have_sk 0 of 3 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=1: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 114 occluder(s)  (+11 like this in the last minute)
+22:47:45  esp-draw  groups=3 drawn=2 | dropped: dist=0 strict=0 local=1 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:47:48  entv2     root type 0x30 joins the set (8 ground sighting(s)) -- 3 type(s) now anchor bodies  (+1 like this in the last minute)
+22:47:49  entv2       char[0] = (-66.0 16.3 1.0) id=1 coast=0   SPAN 0.43  p50 0.29 drop 0.00 root=y anchor=r  24 part(s)  raw 0.57  box 1.00 moved 1.73/2.10 m  types: 20:6 21:2 22:13 24:2 30:1  (+8 like this in the last minute)
+22:47:58  entv2       char[3] = (-80.4 12.8 1.0) id=7 coast=0   SPAN 1.33  p50 1.16 drop 0.00 root=y anchor=r  5 part(s)  raw 1.33  box 1.00  types: 22:3 24:1 30:1
+22:48:01  view-scan the cached block has not changed in 10015 ms -- the game is not writing it any more, dropping it  (+1 like this in the last minute)
+22:48:01  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile  (+1 like this in the last minute)
+22:48:04  overlay   SPIKE: one frame took 342.3 ms (wait 341.5 | pre-wait 0.00 | CPU 0.51 | draw 0.08 | Present 0.2)
+22:48:04  overlay     DRIVER during it: 9304 read(s) in 342.3 ms = 27/ms, against 147/ms on normal frames. -> driver traffic was NOT elevated: the stall is not our own reads.
+22:48:09  entv2     read interval: avg 5.1 ms  max 8 ms  (972 samples)  (+11 like this in the last minute)
+22:48:10  entv2     196 node(s) -> 9 cluster(s) -> 4 character(s) (0 single-part, 0 unmarked, 5 flat dropped)  (+19 like this in the last minute)
+22:48:10  esp-filt  total=4 player=4 teamok=4 alive=4 havepos=4 groups=4  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x4  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+11 like this in the last minute)
+22:48:10  esp-draw    first box: world=(-73.4 14.3 1.0) feet=(1251 445) head=(1242 309) w=88 h=152 screen=1920x1080  (+7 like this in the last minute)
+22:48:13  view-scan camera poll: 496 read(s)/s, 36 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:48:13  entv2     funnel: vt 4349 -> type(1 vote) 61 -> pos 35   [rot +0x70 pos +0xA0 stride 0x100]  (+7 like this in the last minute)
+22:48:13  entv2     type bytes: 0x20:4288 0x21:19 0x22:25 0x24:9 0x30:8  (+7 like this in the last minute)
+22:48:14  overlay   1663 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:48:14  overlay   1663 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 99.8%, two 0.1%, three 0.0%, 4+ 0.1% -- the first number IS "frame perfect" | missed 49 | 0 skipped with nothing on them | 2603 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:48:14  overlay   pacing wait p50 6.57 ms p95 7.36 max 341.53 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:48:14  overlay   loop period p50 7.12 ms p95 7.82 max 342.34 | frame work p50 0.51 p95 0.74 max 0.88 (CPU p50 0.25 p95 0.39 | our draw p50 0.07 p95 0.09 | Present MEASURED p50 0.19 p95 0.29 max 0.35) | before the wait p50 0.01 p95 0.01 max 0.50  (+1 like this in the last minute)
+22:48:14  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 1.04 ms | delivered every 18.0 ms on AVERAGE (median 7.12 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 15.2 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:48:14  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:48:14  overlay   DRIVER reads: 27130/s total | ent-cache(17868) 11981/s avg 150B, entv2-tick(18200) 8876/s avg 256B, unnamed(16440) 1663/s avg 230658B, unnamed(4592) 1663/s avg 230657B, unnamed(13868) 1586/s avg 233051B, entv2-sweep(7352) 780/s avg 226767B, cam-poll(17872) 496/s avg 256B, unnamed(18388) 51/s avg 212433B, havok-world(17944) 31/s avg 215884B, view-scan(17864) 3/s avg 111B
+22:48:14                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:48:14  overlay   VRAM now: using 30 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:48:14  framepace game unfocused: 80 attempts, 80 submitted, 0 GPU-busy; average wait 7.37 ms, CPU 0.21 ms, Present 0.17 ms (max 0.32); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.87 ms/wait, buffer 0.00 ms/wait (max 0.02, including retries); frame limit 2
+22:48:14  framepace game focused: 1583 attempts, 1583 submitted, 0 GPU-busy; average wait 6.62 ms, CPU 0.30 ms, Present 0.21 ms (max 0.52); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.59 ms/wait, buffer 0.01 ms/wait (max 0.26, including retries); frame limit 2
+22:48:14  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:48:15  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+3 like this in the last minute)
+22:48:15  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+3 like this in the last minute)
+22:48:16  entv2       char[1] = (-75.0 28.1 1.0) id=2 coast=0   SPAN 1.07  p50 0.03 drop 0.00 root=y anchor=r  3 part(s)  raw 1.07  box 1.00 moved 0.00/0.00 m  types: 20:1 24:1 30:1  (+32 like this in the last minute)
+22:48:24  xref      .text read failed  (+2 like this in the last minute)
+22:48:30  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 4.0 ms old (p50), 7.7 p95, 31.1 max | R6 published a new one every 6.3 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+22:48:34  mapgeo    radar dots: 9362, from 30309 world matri(ces) around you (687 on characters left out) -- every placed object, no class chosen (2453 ms, around -66 17 1)
+22:48:36  entv2     validate: 1 person-shaped cluster(s) but NONE at the camera (-66.5 16.8 1.4) -- this class is not people  (+13 like this in the last minute)
+22:48:36  entv2     the class has had NO cluster at the camera for 61 s over 8 checks -- it is not people. Dropping the pin and re-deriving.
+22:48:36  entv2     RESET (no player at the camera for a minute) -- re-deriving from scratch
+22:48:37  entv2     sig: 0 raw hit(s) in .text  (+1 like this in the last minute)
+22:48:37  entv2     sig: no lea found behind any hit  (+1 like this in the last minute)
+22:48:37  entv2     derive: signature found nothing in 687 ms -- falling back to the heap route.  (+1 like this in the last minute)
+22:48:39  entv2     heap A: 61496 distinct module pointer(s) in 1891 ms  (+1 like this in the last minute)
+22:48:39  entv2     heap B: 1392 real vtable(s)  (+1 like this in the last minute)
+22:48:43  entv2     heap C: 47 (class, transform) candidate(s) -- every orthonormal offset kept, not just the first
+22:48:43  entv2     heap: camera up -- ranking by who stands at it
+22:48:44  overlay   DRIVER reads: 22228/s total | ent-cache(17868) 10110/s avg 26446B, entv2-tick(18200) 6925/s avg 256B, unnamed(16308) 1663/s avg 230634B, entv2-sweep(17440) 1663/s avg 230634B, unnamed(7352) 883/s avg 234070B, cam-poll(17872) 496/s avg 256B, mapgeo(17984) 433/s avg 233912B, unnamed(18388) 51/s avg 420420B, view-scan(17864) 3/s avg 102B
+22:48:44  framepace game unfocused: 747 attempts, 747 submitted, 0 GPU-busy; average wait 6.78 ms, CPU 0.24 ms, Present 0.18 ms (max 0.70); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.65 ms/wait, buffer 0.00 ms/wait (max 0.26, including retries); frame limit 2
+22:48:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:48:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:48:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:48:45  state     counts total=4 havepos=4 groups=4 | skeletons posed=0  (+3 like this in the last minute)
+22:48:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-66.5 16.8 1.4)  (+3 like this in the last minute)
+22:48:45  state     memory R6 private 4689 MB, working set 2781 MB | our scan buffers ~427 MB | machine 18914 of 32721 MB free  (+3 like this in the last minute)
+22:48:45  skel      Skeleton=1 Solid=1 style=1 | have_sk 0 of 4 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=1: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 114 occluder(s)  (+11 like this in the last minute)
+22:48:45  esp-draw  groups=4 drawn=2 | dropped: dist=0 strict=0 local=1 team=0 decoy=0 proj=1  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:48:47  entv2     heap C2: 4 candidate(s) hold WORLD positions (model-local frames dropped)
+22:48:47  entv2     heap D: watching 9 s for movement (a bonus, not a requirement -- shape alone can carry the pick)  (+1 like this in the last minute)
+22:48:52  havok     walk saw 2843 region(s), 2176 MB, 397 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:48:52  havok     7 body range(s), 127 validated bodies in 239 slots (6 sparse ranges); individual layout validation unchanged
+22:48:52  havok     127 bodies: 114 slab occluder(s) kept, 13 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 7007 ms  (+1 like this in the last minute)
+22:48:52  havok     world spans x -123..1  y -20..65  z -8..15  |  camera (-66.5 16.8 1.4)  (+1 like this in the last minute)
+22:48:52  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:49:01  view-scan the cached block has not changed in 10014 ms -- the game is not writing it any more, dropping it  (+2 like this in the last minute)
+22:49:01  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile  (+2 like this in the last minute)
+22:49:02  entv2     heap E: consensus = 0 person/people from movement  (+1 like this in the last minute)
+22:49:02  entv2       rva 0x13705A20  rot +0x70 pos +0xA0 stride 0x100  0 moving, 57 person-shaped, 96% off-origin  (+7 like this in the last minute)
+22:49:04  entv2     labelled: no cluster at the camera, so no known person to learn from  (+2 like this in the last minute)
+22:49:06  entv2     type sweep: 0 offset(s) over 0x100 byte(s) gave character-shaped clusters  (+6 like this in the last minute)
+22:49:06  entv2     derive: no (offset,bit) produced character-shaped clusters  (+4 like this in the last minute)
+22:49:06  entv2       rva 0x13705A20 rejected -- no character byte  (+4 like this in the last minute)
+22:49:10  esp-filt  total=4 player=4 teamok=4 alive=4 havepos=4 groups=4  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x4  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+11 like this in the last minute)
+22:49:10  esp-draw    first box: world=(-73.4 14.3 1.0) feet=(1251 445) head=(1242 309) w=88 h=152 screen=1920x1080  (+11 like this in the last minute)
+22:49:13  view-scan camera poll: 496 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:49:13  entv2       pass   +0xE4 in {0xF9}: 42 node(s), 6 cluster(s)  (+5 like this in the last minute)
+22:49:13  entv2       pass   +0x124 in {0x29 0x36 0x66 0xD7}: 24 node(s), 4 cluster(s)
+22:49:13  entv2       pass   +0x125 in {0x99 0xB5 0xE7 0xFD}: 25 node(s), 4 cluster(s)
+22:49:13  entv2       pass   +0x126 in {0x15 0x20}: 28 node(s), 5 cluster(s)
+22:49:14  entv2       move   +0xE4 in {0xF9}: 0 of 6 cluster(s) displaced  (+5 like this in the last minute)
+22:49:14  entv2       move   +0x124 in {0x29 0x36 0x66 0xD7}: 0 of 4 cluster(s) displaced
+22:49:14  entv2       move   +0x125 in {0x99 0xB5 0xE7 0xFD}: 0 of 4 cluster(s) displaced
+22:49:14  entv2       move   +0x126 in {0x15 0x20}: 0 of 5 cluster(s) displaced
+22:49:14  entv2     derive: WARNING nothing displaced -- everyone may be standing still; picked by coverage, re-derive while moving
+22:49:14  entv2     derive: type = +0x12B in {0x3C 0x3F}  (6 cluster(s), 49 node(s), 0 displaced = 0%)
+22:49:14  overlay   692 frames in 30.0 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:49:14  overlay   692 frames in 30.0 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 3629 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:49:14  overlay   pacing wait p50 6.65 ms p95 7.15 max 7.98 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:49:14  overlay   loop period p50 7.13 ms p95 7.75 max 8.55 | frame work p50 0.47 p95 0.69 max 1.02 (CPU p50 0.23 p95 0.36 | our draw p50 0.07 p95 0.10 | Present MEASURED p50 0.17 p95 0.23 max 0.35) | before the wait p50 0.00 p95 0.01 max 0.39  (+1 like this in the last minute)
+22:49:14  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 0.98 ms | delivered every 43.4 ms on AVERAGE (median 7.13 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 19.4 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:49:14  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:49:14  overlay   DRIVER reads: 4867/s total | ent-cache(17868) 3883/s avg 233023B, cam-poll(17872) 497/s avg 256B, havok-world(17944) 434/s avg 233166B, unnamed(18388) 50/s avg 215995B, view-scan(17864) 3/s avg 90B
+22:49:14                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:49:14  overlay   VRAM now: using 30 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:49:14  framepace game unfocused: 692 attempts, 692 submitted, 0 GPU-busy; average wait 6.61 ms, CPU 0.24 ms, Present 0.17 ms (max 0.35); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.62 ms/wait, buffer 0.00 ms/wait (max 0.11, including retries); frame limit 2
+22:49:14  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:49:16  entv2       rva 0x137059A0 rejected -- byte found but only 0 person-shaped cluster(s)
+22:49:18  entv2     heap route: 4 candidate(s) and none carried a character byte -- retrying later
+22:49:18  entv2     derive: heap route did not resolve either. Retrying shortly.
+22:49:18  entv2     classic path has 4/4 with positions and EntityV2 returned nothing  (+1 like this in the last minute)
+22:49:24  xref      .text read failed  (+2 like this in the last minute)
+22:49:30  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)  (+4 like this in the last minute)
+22:49:30  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people  (+4 like this in the last minute)
+22:49:31  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 4.0 ms old (p50), 7.7 p95, 31.1 max | R6 published a new one every 6.3 ms (p50), over 256 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.  (+11 like this in the last minute)
+22:49:45  overlay   DRIVER reads: 3665/s total | ent-cache(17868) 3111/s avg 236763B, cam-poll(17872) 498/s avg 256B, unnamed(18388) 52/s avg 413669B, view-scan(17864) 3/s avg 102B, havok-world(17944) 2/s avg 6555B
+22:49:45  framepace game unfocused: 746 attempts, 746 submitted, 0 GPU-busy; average wait 6.63 ms, CPU 0.25 ms, Present 0.17 ms (max 0.74); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.62 ms/wait, buffer 0.00 ms/wait (max 0.13, including retries); frame limit 2
+22:49:45  state     build 0xC30D85E6 image 0x15C20000 | cfg dumped on 0x81F5E896: C:\Users\yusuf\AppData\Local\Kayaz\cfg\KAYAZ-Int.dat  (+3 like this in the last minute)
+22:49:45  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8  (+3 like this in the last minute)
+22:49:45  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0  (+3 like this in the last minute)
+22:49:45  state     counts total=4 havepos=4 groups=4 | skeletons posed=0  (+3 like this in the last minute)
+22:49:45  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (-66.5 16.8 1.4)  (+3 like this in the last minute)
+22:49:45  state     memory R6 private 4689 MB, working set 2781 MB | our scan buffers ~427 MB | machine 19192 of 32721 MB free  (+3 like this in the last minute)
+22:49:45  skel      Skeleton=1 Solid=1 style=1 | have_sk 0 of 4 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=1: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=1 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 114 occluder(s)  (+11 like this in the last minute)
+22:49:45  esp-draw  groups=4 drawn=2 | dropped: dist=0 strict=0 local=1 team=0 decoy=0 proj=1  (Enabled=1 Box=1 TeamCheck=1 side=unknown)  (+11 like this in the last minute)
+22:49:57  entv2     validate: 6 person-shaped cluster(s) but NONE at the camera (-66.5 16.8 1.4) -- this class is not people  (+1 like this in the last minute)
+22:49:59  entv2     no characters for 41179 ms -- dropping 4 stale box(es) rather than drawing them at their last position
+22:50:00  havok     walk saw 2846 region(s), 2177 MB, 398 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+22:50:00  havok     7 body range(s), 127 validated bodies in 239 slots (6 sparse ranges); individual layout validation unchanged
+22:50:00  havok     127 bodies: 114 slab occluder(s) kept, 13 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 7200 ms  (+1 like this in the last minute)
+22:50:00  havok     world spans x -123..1  y -20..65  z -8..15  |  camera (-66.5 16.8 1.4)  (+1 like this in the last minute)
+22:50:00  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.  (+1 like this in the last minute)
+22:50:00  entv2     sig: 0 raw hit(s) in .text  (+1 like this in the last minute)
+22:50:00  entv2     sig: no lea found behind any hit  (+1 like this in the last minute)
+22:50:00  entv2     derive: signature found nothing in 750 ms -- falling back to the heap route.  (+1 like this in the last minute)
+22:50:00  esp-filt  total=0 player=0 teamok=0 alive=0 havepos=0 groups=0  (TeamCheck=1 DeadCheck=1) | dead-by-marker=0 | byte4 seen:   <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build  (+10 like this in the last minute)
+22:50:01  view-scan the cached block has not changed in 10015 ms -- the game is not writing it any more, dropping it  (+2 like this in the last minute)
+22:50:01  view-scan the cached block has stopped changing and no other known block is live -- re-scanning for the real one, still drawing with this one meanwhile  (+2 like this in the last minute)
+22:50:01  entv2     heap A: 61574 distinct module pointer(s) in 1844 ms  (+1 like this in the last minute)
+22:50:01  entv2     heap B: 1393 real vtable(s)  (+1 like this in the last minute)
+22:50:05  entv2     heap C: 47 (class, transform) candidate(s) -- every orthonormal offset kept, not just the first  (+1 like this in the last minute)
+22:50:05  entv2     heap: camera up -- ranking by who stands at it  (+1 like this in the last minute)
+22:50:09  entv2     heap C2: 4 candidate(s) hold WORLD positions (model-local frames dropped)  (+1 like this in the last minute)
+22:50:09  entv2     heap D: watching 9 s for movement (a bonus, not a requirement -- shape alone can carry the pick)  (+1 like this in the last minute)
+22:50:13  view-scan camera poll: 496 read(s)/s, 0 of them a new view | failed reads 0, no-block ticks 0, current block 0x1F99BD9E900  (+1 like this in the last minute)
+22:50:15  overlay   343 frames in 30.6 s | presenting every 1 refresh(es) (144 Hz target)  (+1 like this in the last minute)
+22:50:15  overlay   343 frames in 30.6 s | paced by DwmFlush at 6.944 ms (DWM refresh 6.944 ms) | delivered one refresh apart 100.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 4068 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them  (+1 like this in the last minute)
+22:50:15  overlay   pacing wait p50 6.68 ms p95 7.10 max 8.28 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.94 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)  (+1 like this in the last minute)
+22:50:15  overlay   loop period p50 7.16 ms p95 7.67 max 8.99 | frame work p50 0.47 p95 0.64 max 1.57 (CPU p50 0.22 p95 0.34 | our draw p50 0.08 p95 0.09 | Present MEASURED p50 0.17 p95 0.24 max 0.42) | before the wait p50 0.00 p95 0.01 max 0.34  (+1 like this in the last minute)
+22:50:15  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 0.95 ms | delivered every 89.3 ms on AVERAGE (median 7.16 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 20.8 ms for how late our layer reaches the screen  (+1 like this in the last minute)
+22:50:15  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 30625 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.  (+1 like this in the last minute)
+22:50:15  overlay   DRIVER reads: 5678/s total | ent-cache(17868) 4702/s avg 233551B, cam-poll(17872) 497/s avg 256B, havok-world(17944) 425/s avg 233249B, unnamed(18388) 50/s avg 208987B, view-scan(17864) 3/s avg 92B
+22:50:15                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.  (+1 like this in the last minute)
+22:50:15  overlay   VRAM now: using 30 MB of a 7384 MB budget (reserved 0 MB, could reserve 3820 MB)  (+1 like this in the last minute)
+22:50:15  framepace game unfocused: 343 attempts, 343 submitted, 0 GPU-busy; average wait 6.63 ms, CPU 0.24 ms, Present 0.17 ms (max 0.33); nonblocking enabled, latency wait active (6 timeouts, 0 recoveries total); compositor 6.65 ms/wait, buffer 0.00 ms/wait (max 0.10, including retries); frame limit 2
+22:50:15  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)  (+1 like this in the last minute)
+22:50:24  xref      .text read failed  (+2 like this in the last minute)
+22:50:25  entv2     heap E: consensus = 0 person/people from movement  (+1 like this in the last minute)
+22:50:25  entv2       rva 0x13705A20  rot +0x70 pos +0xA0 stride 0x100  0 moving, 57 person-shaped, 96% off-origin  (+7 like this in the last minute)
+22:50:27  entv2     labelled: no cluster at the camera, so no known person to learn from  (+5 like this in the last minute)
+22:50:27  overlay   SPIKE: one frame took 130.3 ms (wait 129.7 | pre-wait 0.01 | CPU 0.28 | draw 0.07 | Present 0.2)  (+2 like this in the last minute)
+22:50:27  overlay     DRIVER during it: 1666 read(s) in 130.3 ms = 13/ms, against 78/ms on normal frames. -> driver traffic was NOT elevated: the stall is not our own reads.  (+2 like this in the last minute)
