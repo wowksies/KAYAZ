@@ -28,7 +28,21 @@ const TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
+  catch { res.writeHead(400); res.end('Bad request'); return; }
+  // Development preview must not publish credentials, Git metadata or session logs.
+  const parts = pathname.split('/');
+  if (parts.some(p => p.startsWith('.')) ||
+      /^\/(logs|scripts|src|node_modules|local)(\/|$)/i.test(pathname) ||
+      /(?:package(?:-lock)?\.json|firebase\.rules\.json|vercel\.json|serviceAccount[^/]*\.json)$/i.test(pathname)) {
+    res.writeHead(404); res.end('Not found'); return;
+  }
+  if (pathname === '/api/redeem') {
+    res.writeHead(503, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' });
+    res.end(JSON.stringify({ error: 'Protected downloads require the deployed API.' }));
+    return;
+  }
 
   if (pathname.startsWith('/api/')) {
     res.writeHead(200, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' });

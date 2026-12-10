@@ -597,8 +597,11 @@ export const r6db = {
   del: p => r6Fetch(p, { method: 'DELETE' })
 };
 
-export function readBody(req) {
-  if (req.body && typeof req.body === 'object') return Promise.resolve(Array.isArray(req.body) ? {} : req.body);
+export function readBody(req, maxBytes = 8e6) {
+  if (req.body && typeof req.body === 'object') {
+    if (Buffer.byteLength(JSON.stringify(req.body), 'utf8') > maxBytes) return Promise.resolve({});
+    return Promise.resolve(Array.isArray(req.body) ? {} : req.body);
+  }
   return new Promise(resolve => {
     let d = '';
     let done = false;
@@ -609,7 +612,7 @@ export function readBody(req) {
     };
     req.on('data', c => {
       d += c;
-      if (d.length > 8e6) {
+      if (Buffer.byteLength(d, 'utf8') > maxBytes) {
         finish({});
         try { req.destroy(); } catch (e) {}
       }
