@@ -19,6 +19,7 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -59,7 +60,8 @@ const server = http.createServer((req, res) => {
   try {
     if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   } catch {
-    if (!path.extname(file)) file = path.join(file, 'index.html');
+    if (pathname === '/external/access') file += '.html';
+    else if (!path.extname(file)) file = path.join(file, 'index.html');
   }
 
   fs.readFile(file, (error, data) => {

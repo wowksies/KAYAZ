@@ -9,6 +9,11 @@ import esbuild from 'esbuild';
 
 const effects = [
   {
+    entry: 'src/neon-logo.js',
+    outfile: 'assets/neon-logo.js',
+    component: 'NeonLogo'
+  },
+  {
     entry: 'src/crt-warp.js',
     outfile: 'assets/crt-warp.js',
     component: 'CRTWarp'
@@ -26,6 +31,7 @@ const effects = [
 ];
 
 for (const effect of effects) {
+  if (process.argv[2] && process.argv[2] !== effect.component) continue;
   await esbuild.build({
     bundle: true,
     minify: true,

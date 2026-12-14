@@ -375,6 +375,10 @@ export const TECH_TEXT_PROPS = {
       raf = 0;
       var dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
+      // Resizing clears the bitmap. Keep the last frame until we can replace it.
+      var pixelWidth = Math.round(width * dpr), pixelHeight = Math.round(height * dpr);
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       var view = ensureLayout();
       var sweeping = s.sweep && !reducedMotion && !pointer.inside && dragging < 0;
       if (sweeping) clock += dt * s.speed;
@@ -474,8 +478,6 @@ export const TECH_TEXT_PROPS = {
       width = Math.max(1, container.clientWidth);
       height = Math.max(1, container.clientHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
       layoutKey = '';
       wake();
     }

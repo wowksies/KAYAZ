@@ -2,9 +2,12 @@
 
 ## React Bits
 
-The animated storefront background and cards are built from React Bits
+The portfolio and storefront use React Bits
 components (https://reactbits.dev):
 
+- **LatticeLoader**, **RefineFrame**, **BranchedMenu** and **Topography** in `src/portfolio/` use the supplied React Bits source, adapted for interactive card content, navigation links and a terrain fallback.
+- **[Floating Lines](https://reactbits.dev/backgrounds/floating-lines)** in `src/portfolio/FloatingLines.jsx` and its CSS, adapted with a pixel budget, static frame for reduced motion and a fallback indicator.
+- **BlurText** and **TiltedCard** in `src/portfolio/` animate the title and project thumbnails.
 - **CRTWarp** - `src/crt-warp.js` (upstream React component ported to a plain DOM
   mount; shaders, uniforms and defaults unchanged), bundled to
   `assets/crt-warp.js`. The port draws through `ogl` rather than `three`, which
@@ -12,10 +15,13 @@ components (https://reactbits.dev):
 - **PixelCard** - `src/pixel-card.js` (upstream React component ported to a plain
   DOM mount; pixel class, variant table and defaults unchanged), bundled to
   `assets/pixel-card.js`
+- **NeonLogo** - `src/neon-logo.js` (PNG-only DOM adaptation of the React
+  component with reduced-motion support and a static image fallback), bundled
+  to `assets/neon-logo.js` for the R6 External wordmark.
 - **TechText** - `src/tech-text.js` (upstream React component ported to a plain
   DOM mount; glyph layout, dash outlines, specks, selection frame, drag springs
   and every default unchanged), bundled to `assets/tech-text.js`. It draws the
-  storefront slogan and the profile page wordmark.
+  storefront slogan and the profile name.
 
 Licence: **MIT + Commons Clause License Condition v1.0**
 
@@ -55,5 +61,14 @@ resold or redistributed as a component.
 
 Bundled into `assets/crt-warp.js`: `ogl` (MIT). The TechText and PixelCard
 bundles have no dependencies.
+
+Hugeicons React and Core Free Icons, React, React DOM, Scheduler, Motion and Framer Motion are bundled in
+`assets/portfolio/app.js`. Their licenses are in `assets/portfolio/licenses.txt`.
+
+The Inter font uses the SIL Open Font License, included in
+`assets/portfolio/inter-license.txt`. The GitHub, Discord and TikTok icons
+in `src/portfolio/brands.json` use SVG path data from
+[Font Awesome Free](https://fontawesome.com/license/free) by Fonticons, Inc.
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Dev tooling only: `esbuild` (MIT), `pngjs` (MIT).
