@@ -108,7 +108,9 @@ export const TECH_TEXT_PROPS = {
     var scratchCtx = scratch.getContext('2d');
     if (!ctx || !scratchCtx) return { destroy: function () {} };
 
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reducedMotion = document.documentElement.dataset.motion
+      ? document.documentElement.dataset.motion === 'off'
+      : window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var width = 1, height = 1, dpr = 1, raf = 0, last = performance.now();
     var visible = true, alive = true, layoutKey = '', requestedFont = '';
     var word = null, glyphs = [], presence = 0, clock = 0, pulse = 0, placed = false, dragging = -1;

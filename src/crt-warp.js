@@ -366,7 +366,9 @@ function readProps(el) {
 }
 
 export function mountAll(root = document) {
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = document.documentElement.dataset.motion
+    ? document.documentElement.dataset.motion === 'off'
+    : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.querySelectorAll('[data-crt-warp]').forEach((el) => {
     if (el.__crtWarp) return;
     try {

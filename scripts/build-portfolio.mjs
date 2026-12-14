@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import {writeFile,readFile} from 'node:fs/promises';
 
@@ -18,6 +19,12 @@ const notices = await Promise.all(dependencies.map(async name => {
 }));
 await writeFile('assets/portfolio/licenses.txt', notices.join('\n\n'));
 
+async function assetVersion(name) {
+  return createHash('sha256').update(await readFile('assets/portfolio/'+name)).digest('hex').slice(0,12);
+}
+const jsVersion=await assetVersion('app.js');
+const cssVersion=await assetVersion('app.css');
+
 // Each URL has a static entry point. Reloads and bookmarked pages need no redirect.
 const pages = [
   ['', 'KAYAZ','Explore KAYAZ projects, profile and R6 External.'],
@@ -36,8 +43,8 @@ for (const [dir,title,description] of pages) {
   <meta name="description" content="${description}">
   <link rel="icon" href="/assets/kayaz-logo.png">
   <link rel="preload" href="/assets/portfolio/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/portfolio/app.css">
-  <script defer src="/assets/portfolio/app.js"></script>
+  <link rel="stylesheet" href="/assets/portfolio/app.css?v=${cssVersion}">
+  <script defer src="/assets/portfolio/app.js?v=${jsVersion}"></script>
 </head>
 <body>
   <div id="root"></div>

@@ -263,7 +263,10 @@ const measureGain = canvas => {
 function mountNeonLogo(container, images) {
   const canvas = container.querySelector('canvas');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let reduce = motion.matches;
+  const wantsStill = () => document.documentElement.dataset.motion
+    ? document.documentElement.dataset.motion === 'off'
+    : motion.matches;
+  let reduce = wantsStill();
   const settings = {
     colors: KAYAZ_COLORS, baseColor: '#f4ede8',
     heat: 0.44, radius: 0.88, softness: 0.22, swell: 0.12, speed: 1.95,
@@ -606,7 +609,7 @@ function mountNeonLogo(container, images) {
     mountNeonLogo(container, images);
   };
   const onMotion = () => {
-    reduce = motion.matches;
+    reduce = wantsStill();
     state.grow = 1;
     state.growing = false;
     state.flare = null;

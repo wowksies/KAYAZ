@@ -1,6 +1,6 @@
 import { useCallback, useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-import { useReducedMotion } from './motion';
+import { reduceMotion, setAnimations, useReducedMotion } from './motion';
 import BlurText from './BlurText';
 import TiltedCard from './TiltedCard';
 import BranchedMenu from './BranchedMenu';
@@ -24,7 +24,7 @@ const route = () => {
 };
 
 function goTo(to) {
-  if (route() !== to) history.pushState({portfolio:true},'',to);
+  if (route() !== to) history.pushState({portfolio:true},'',reduceMotion() ? to+'?motion=off' : to);
   else if (to !== '/') return;
   window.dispatchEvent(new Event('portfolio-navigate'));
 }
@@ -124,7 +124,7 @@ const destinations = [{
   ]
 }];
 
-function Header({page,contact}) {
+function Header({page,contact,reduced}) {
   const [open,setOpen]=useState(false);
   const menu=useRef(null);
   const trigger=useRef(null);
@@ -156,11 +156,17 @@ function Header({page,contact}) {
     <button className="contact" onClick={contact} aria-haspopup="dialog">Get in touch <Icon name="up" size={16}/></button>
     <div className="navigation" ref={menu}>
       <button ref={trigger} className="circle menu" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label="Menu" aria-controls="links">
-        <span aria-hidden="true"><i/><i/><i/></span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+          strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M2 4H18"/><path d="M2 10H18"/><path d="M2 16H18"/>
+        </svg>
       </button>
       <div id="links" className="dropdown" hidden={!open}>
         {open && <BranchedMenu items={destinations} defaultActive={page} onSelect={select}
           accentColor="#ff6958" lineColor="#655050" rowHeight={42} drawDuration={360} foldDuration={260}/>}
+        <button className="motion-switch" role="switch" aria-checked={!reduced} onClick={()=>setAnimations(reduced)}>
+          Animations <span aria-hidden="true"/>
+        </button>
       </div>
     </div>
   </header>;
@@ -302,12 +308,12 @@ function App(){
     {covered && <Intro onReveal={reveal}/>}
     <div inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':page.slice(1))}>
     {page!=='/external' && <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>}
-    <Header page={page} contact={()=>setContact(true)}/>
+    <Header page={page} reduced={reduced} contact={()=>setContact(true)}/>
     <main key={page} ref={content} tabIndex={-1}>
       {page==='/' && !covered && <Home reduced={reduced}/>}
       {page==='/projects' && <Projects reduced={reduced}/>}
       {page==='/profile' && <Profile {...{reduced,Link,SocialLinks,Icon}}/>}
-      {page==='/external' && <iframe title="KAYAZ R6 External" src="/external/access"/>}
+      {page==='/external' && <iframe title="KAYAZ R6 External" key={String(reduced)} src={reduced?'/external/access?motion=off':'/external/access?motion=on'}/>}
     </main>
     <footer>
       {page!=='/profile' && page!=='/external' && <SocialLinks/>}

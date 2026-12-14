@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <base target="_top">
-<script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
+<script>
+if (window.self !== window.top) document.documentElement.classList.add('embedded');
+document.documentElement.dataset.motion = new URLSearchParams(location.search).get('motion') === 'off' ? 'off' : 'on';
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KAYAZ R6: External &middot; Private access</title>
 <meta name="description" content="KAYAZ R6: The External for Rainbow Six Siege. Have an eye of an eagle: private access with limited slots. Join Discord to apply.">
@@ -280,9 +283,7 @@ footer.mini {
     .mini-inner { padding-block:6px; }
 }
 
-@media (prefers-reduced-motion:reduce) {
-    *, *::before, *::after { animation:none !important; transition:none !important; }
-}
+html[data-motion=off] *, html[data-motion=off] *::before, html[data-motion=off] *::after { animation:none !important; transition:none !important; }
 .embedded .privacy-link, .embedded .mini-links { display:none; }
 .embedded footer.mini { background:transparent; border:none; backdrop-filter:none; }
 .embedded .mini-inner { justify-content:center; padding:6px 0 12px; }
@@ -376,10 +377,10 @@ function toast(msg) {
 </script>
 
 
-<script src="/assets/crt-warp.js" defer></script>
+<script src="/assets/crt-warp.js?v=motion2" defer></script>
 
-<script src="/assets/tech-text.js" defer></script>
-<script src="/assets/neon-logo.js" defer></script>
+<script src="/assets/tech-text.js?v=motion2" defer></script>
+<script src="/assets/neon-logo.js?v=motion2" defer></script>
 
 </body>
 </html>

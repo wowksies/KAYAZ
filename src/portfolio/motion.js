@@ -1,16 +1,32 @@
 import { useSyncExternalStore } from 'react';
 
-// Local design previews play by default, including in browsers that request reduced motion.
-// Public pages follow the device preference.
-const preview = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
-  && new URLSearchParams(location.search).get('motion') !== 'off';
-const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-export const reduceMotion = () => !preview && preference.matches;
+// Use the same setting on every host and keep the opt-out in the URL.
+function syncMotion() {
+  const off = new URLSearchParams(location.search).get('motion') === 'off';
+  document.documentElement.dataset.motion = off ? 'off' : 'on';
+}
+syncMotion();
+window.addEventListener('popstate', syncMotion);
+
+export const reduceMotion = () => document.documentElement.dataset.motion === 'off';
+
+export function setAnimations(enabled) {
+  const url = new URL(location.href);
+  if (enabled) url.searchParams.delete('motion');
+  else url.searchParams.set('motion', 'off');
+  history.replaceState(history.state, '', url);
+  syncMotion();
+  window.dispatchEvent(new Event('motion-change'));
+}
+
 function subscribe(update) {
-  preference.addEventListener('change', update);
-  return () => preference.removeEventListener('change', update);
+  window.addEventListener('motion-change', update);
+  window.addEventListener('popstate', update);
+  return () => {
+    window.removeEventListener('motion-change', update);
+    window.removeEventListener('popstate', update);
+  };
 }
 export function useReducedMotion() {
   return useSyncExternalStore(subscribe, reduceMotion);
 }
-document.documentElement.toggleAttribute('data-motion-preview', preview);

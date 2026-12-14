@@ -96,11 +96,23 @@ header { height:clamp(82px,12vh,130px); position:relative; }
 .contact { margin-left:auto; }
 .navigation { position:relative; margin-left:14px; }
 .navigation .menu { width:46px; height:46px; }
-.menu span { width:18px; display:grid; gap:4px; place-content:center; }
-.menu i { display:block; width:18px; height:1.6px; border-radius:2px; background:currentColor; transition:transform .28s var(--ease),opacity .2s; }
-.menu[aria-expanded=true] i:first-child { transform:translateY(5.6px) rotate(45deg); }
-.menu[aria-expanded=true] i:nth-child(2) { opacity:0; }
-.menu[aria-expanded=true] i:last-child { transform:translateY(-5.6px) rotate(-45deg); }
+.menu svg { flex:none; }
+.menu path { transform-origin:10px 10px; transition:transform .28s var(--ease), opacity .2s; }
+.menu[aria-expanded=true] path:first-child { transform:rotate(45deg) translateY(6px); }
+.menu[aria-expanded=true] path:nth-child(2) { opacity:0; }
+.menu[aria-expanded=true] path:last-child { transform:rotate(-45deg) translateY(-6px); }
+.motion-switch {
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  margin-top:6px; padding:13px 3px 4px; border-top:1px solid #ffffff20;
+  font-size:.8rem; color:#e0d9db;
+}
+.motion-switch span { width:32px; height:18px; border-radius:12px; background:#635a5c; padding:3px; }
+.motion-switch span::before {
+  content:""; display:block; width:12px; height:12px; border-radius:50%;
+  background:white; transition:transform .22s var(--ease);
+}
+.motion-switch[aria-checked=true] span { background:var(--red); }
+.motion-switch[aria-checked=true] span::before { transform:translateX(14px); }
 .dropdown {
   position:absolute; top:calc(100% + 12px); right:0; width:min(248px,88vw);
   max-height:calc(100dvh - 106px); overflow:auto; padding:16px 18px 10px;
@@ -393,6 +405,7 @@ progress { width:100%; height:5px; margin-top:8px; accent-color:var(--peach); }
 
 .actions { animation-delay:.28s; }
 @keyframes rise { from {opacity:0;transform:translateY(15px);filter:blur(4px)} }
-@media (prefers-reduced-motion:reduce) {
-  html:not([data-motion-preview]) *,html:not([data-motion-preview]) *::before,html:not([data-motion-preview]) *::after { animation:none!important; transition:none!important; }
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after {
+  animation:none!important;
+  transition:none!important;
 }

@@ -114,7 +114,7 @@ export default function RefineFrame({
   const canvasRef = useRef(null);
   const sim = useRef({ p: 0, raf: 0, last: 0, key: '', w: 0, h: 0, levels: [], glint: null, sent: false });
   const live = useRef({});
-  live.current = { status, stageDuration, sweep, reduce: live.current.reduce ?? false };
+  live.current = { status, stageDuration, sweep, reduce: reduceMotion() };
   const [mosaic, setMosaic] = useState(false);
   const [resolved, setResolved] = useState(false);
 
@@ -200,16 +200,6 @@ export default function RefineFrame({
     const s = sim.current;
     if (!s.raf) s.raf = requestAnimationFrame(tick);
   };
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      live.current.reduce = reduceMotion();
-    };
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
 
   useEffect(() => {
     if (interactive) return;
