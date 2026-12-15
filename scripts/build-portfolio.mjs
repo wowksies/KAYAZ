@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
-import {writeFile,readFile} from 'node:fs/promises';
+import {projects} from '../src/portfolio/projects.js';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 
 await build({
   entryPoints: ['src/portfolio/main.jsx'],
@@ -30,9 +31,11 @@ const pages = [
   ['', 'KAYAZ','Explore KAYAZ projects, profile and R6 External.'],
   ['profile/','Profile · KAYAZ','KAYAZ’s profile, current activity and social links.'],
   ['projects/','Projects · KAYAZ','Explore KAYAZ’s projects and screenshots.'],
+  ...projects.map(({path,name,description})=>[path.slice(1)+'/',name+' · KAYAZ',description]),
   ['external/','R6 External · KAYAZ','KAYAZ R6 External private access and application information.']
 ];
 for (const [dir,title,description] of pages) {
+  if(dir) await mkdir(dir,{recursive:true});
   await writeFile(dir+'index.html', `<!doctype html>
 <html lang="en">
 <head>

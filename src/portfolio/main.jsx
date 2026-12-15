@@ -5,6 +5,7 @@ import BlurText from './BlurText';
 import TiltedCard from './TiltedCard';
 import BranchedMenu from './BranchedMenu';
 import LatticeLoader from './LatticeLoader';
+import Sound from './Sound';
 import Backdrop from './Backdrop';
 import Profile from './Profile';
 import {projects} from './projects';
@@ -12,6 +13,7 @@ import brands from './brands.json';
 import './style.css';
 
 const pages = { '/': 'Home', '/projects':'Projects', '/profile':'Profile', '/external':'R6 External' };
+for (const project of projects) pages[project.path]=project.name;
 const socials = {
   Github: ['GitHub', 'https://github.com/wowksies'],
   Discord: ['Discord', 'https://discord.com/users/747411610389446747'],
@@ -44,6 +46,7 @@ function Icon({name,size=20}) {
     return <svg width={size} height={size} viewBox={'0 0 '+w+' '+h} fill="currentColor" aria-hidden="true"><path d={d}/></svg>;
   }
   const lines = {
+    play:'M6 4v16l13-8Z',
     up:'M5 19 19 5M6 5h13v13', next:'M3 12h17M13 5l7 7-7 7', back:'M21 12H4M11 5l-7 7 7 7',
     close:'M5 5l14 14m0-14L5 19', lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3'
   };
@@ -57,31 +60,6 @@ function SocialLinks({expanded=false}) {
       href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
       <Icon name={name} size={21}/>{expanded && <>{label}<Icon name="up" size={16}/></>}
     </a>)}
-  </div>;
-}
-
-function Sound() {
-  const audio = useRef(null);
-  const [playing,setPlaying]=useState(false);
-  const [error,setError]=useState(false);
-  async function toggle() {
-    const player=audio.current;
-    if (!player.paused) {player.pause(); return;}
-    setError(false);
-    if (!player.src) {
-      player.src='/Yasuha%20-%20Fly-day%20Chinatown.mp3';
-      player.volume=0.28;
-    }
-    try { await player.play(); } catch { setError(true); }
-  }
-  return <div className="sound">
-    <audio loop ref={audio} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setError(true)}/>
-    {playing && <input aria-label="Music volume" type="range" min="0" max="100"
-      defaultValue={Math.round(audio.current.volume*100)} onChange={event=>audio.current.volume=event.target.valueAsNumber/100}/>}
-    <button className="sound-switch" aria-label="Background music" aria-pressed={playing} onClick={toggle}>
-      <span className="wave" aria-hidden="true">{[5,12,19,10,16,7].map((h,i)=><i key={i} style={{height:h, animationDelay:(-.22*i)+'s'}}/>)}</span>
-      <span aria-live="polite">{error?'Retry audio':playing?'Sound on':'Sound off'}</span>
-    </button>
   </div>;
 }
 
@@ -196,47 +174,72 @@ function Home({reduced}) {
   </section>;
 }
 
-const screenshot = key => '/projects/'+key+'.webp';
-
 function Projects({reduced}) {
-  const [selected,select] = useState(null);
-  const [slide,show]=useState(0);
-  function step(n){ show(i=>(i+selected.images.length+n)%selected.images.length); }
   return <section className="work">
     <h1>{reduced ? "Projects" : <BlurText text="Projects" trigger="load" animateBy="letters" delay={30} stepDuration={0.19} distance={14}/>}</h1>
     <div className="project-list">
       {projects.map(item=>{
-        const art=screenshot(item.images[0]);
-        return <button key={item.name} className="project" aria-haspopup="dialog" onClick={()=>{show(0); select(item)}}>
+        const art=item.media[0].src;
+        return <Link key={item.path} className="project" to={item.path}>
           <div className="thumbnail">
             {reduced ? <img src={art} alt=""/> :
               <TiltedCard imageSrc={art} altText="" containerHeight="100%" containerWidth="100%" imageHeight="100%"
-                imageWidth="100%" rotateAmplitude={6} scaleOnHover={1.025} radius={14}
+                imageWidth="100%" rotateAmplitude={6} scaleOnHover={1} radius={14}
                 intro={false} gyroscope={false} showTooltip={false} glare={0.22} shadow={0.35} />}
           </div>
           <span className="caption"><strong>{item.name}</strong><Icon name="up" size={18}/></span>
           <span className="category">{item.category} · {item.kind}</span>
-        </button>
+        </Link>
       })}
     </div>
-    {selected && <Modal label={selected.name} close={()=>select(null)} onKeyDown={event=>{
-        if(event.key==='ArrowRight') step(1);
-        if(event.key==='ArrowLeft') step(-1);
-      }}>
-      <div className="detail">
-        <img src={screenshot(selected.images[slide])} alt={selected.name+' preview '+(slide+1)}/>
-        {selected.images.length>1 && <div className="slides">
-          <button className="circle" aria-label="Previous image" onClick={()=>step(-1)}><Icon name="back"/></button>
-          <span aria-live="polite">{slide+1} / {selected.images.length}</span>
-          <button className="circle" aria-label="Next image" onClick={()=>step(1)}><Icon name="next"/></button>
-        </div>}
-        <div className="meta">
-          <h2>{selected.name}</h2><p>{selected.category} · {selected.kind}</p>
-          {selected.path && <Link className="action primary" to={selected.path}>View External <Icon name="next"/></Link>}
-          {selected.link && <a className="action glass" href={selected.link} target="_blank" rel="noopener noreferrer">GitHub <Icon name="up"/></a>}
-        </div>
+  </section>;
+}
+
+function ProjectPage({project,reduced}) {
+  const {media,name,category,kind,description,access,link}=project;
+  const [index,show]=useState(0);
+  const item=media[index];
+  const multiple=media.length>1;
+  function step(n) { show(i=>(i+media.length+n)%media.length); }
+  useEffect(()=>{
+    if(media.length<2) return;
+    function onKey(event) {
+      if(event.altKey || event.ctrlKey || event.metaKey || !event.target.closest('main') || event.target.closest('video')) return;
+      if(event.key==='ArrowRight') step(1);
+      if(event.key==='ArrowLeft') step(-1);
+    }
+    document.addEventListener('keydown',onKey);
+    return ()=>document.removeEventListener('keydown',onKey);
+  },[media]);
+  const viewer = <div className="viewer" key={item.src}>
+    {item.video
+      ? <video src={item.src} aria-label={item.alt} controls playsInline preload="metadata"/>
+      : <img src={item.src} alt={item.alt}/>}
+  </div>;
+  const controls = multiple && <div className="slides">
+    <button className="circle" aria-label="Previous media" onClick={()=>step(-1)}><Icon name="back" size={17}/></button>
+    {media.map((entry,i)=><button key={entry.src} className="preview" aria-label={entry.alt}
+        aria-pressed={i===index} onClick={()=>show(i)}>
+      {entry.video ? <><Icon name="play" size={15}/>Video</> : <img src={entry.src} alt=""/>}
+    </button>)}
+    <button className="circle" aria-label="Next media" onClick={()=>step(1)}><Icon name="next" size={17}/></button>
+  </div>;
+  return <section className="project-page" aria-label={name}>
+    <Link className="back-projects" to="/projects"><Icon name="back" size={17}/>All projects</Link>
+    <div className="project-body">
+      <div className="gallery">
+        {viewer}
+        {controls}
+        <span className="media-status" role="status">{index+1} of {media.length}. {item.alt}</span>
       </div>
-    </Modal>}
+      <div className="meta">
+        <p className="category">{category} <span>·</span> {kind}</p>
+        <h1>{reduced ? name : <BlurText trigger="load" text={name} animateBy="words" delay={70} stepDuration={.24} distance={14}/>}</h1>
+        <p className="description">{description}</p>
+        {access && <Link className="action primary" to={access}>Private access <Icon name="next" size={18}/></Link>}
+        {link && <a className="action glass" href={link} target="_blank" rel="noopener noreferrer">View on GitHub <Icon name="up" size={17}/></a>}
+      </div>
+    </div>
   </section>;
 }
 
@@ -271,6 +274,7 @@ function Intro({onReveal}) {
 
 function App(){
   const [page,setPage]=useState(route);
+  const project=projects.find(item=>item.path===page);
   const [contact,setContact]=useState(false);
   const reduced=useReducedMotion();
   const [intro,setIntro]=useState(()=>page==='/' && !reduced ? 'working' : 'off');
@@ -306,12 +310,13 @@ function App(){
 
   return <>
     {covered && <Intro onReveal={reveal}/>}
-    <div inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':page.slice(1))}>
+    <div inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':project?'projects':page.slice(1))}>
     {page!=='/external' && <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>}
-    <Header page={page} reduced={reduced} contact={()=>setContact(true)}/>
+    <Header page={project?'/projects':page} reduced={reduced} contact={()=>setContact(true)}/>
     <main key={page} ref={content} tabIndex={-1}>
       {page==='/' && !covered && <Home reduced={reduced}/>}
       {page==='/projects' && <Projects reduced={reduced}/>}
+      {project && <ProjectPage project={project} reduced={reduced}/>}
       {page==='/profile' && <Profile {...{reduced,Link,SocialLinks,Icon}}/>}
       {page==='/external' && <iframe title="KAYAZ R6 External" key={String(reduced)} src={reduced?'/external/access?motion=off':'/external/access?motion=on'}/>}
     </main>
@@ -320,9 +325,9 @@ function App(){
       <a className="privacy" href="/privacy">Privacy</a>
       {page==='/external' && <>
         <a className="privacy" href="/privacy#cookies">Cookies</a>
-        <a className="privacy" href="https://discord.gg/4WCVJJjsDU" target="_blank" rel="noopener noreferrer">Support</a>
+        <a className="privacy" href="https://discord.gg/PTTXK2x3VQ" target="_blank" rel="noopener noreferrer">Support</a>
       </>}
-      <Sound/>
+      <Sound reduced={reduced}/>
     </footer>
     {contact && <Modal label="Get in touch" close={()=>setContact(false)}>
       <div className="contact-content">

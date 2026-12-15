@@ -7,6 +7,7 @@ components (https://reactbits.dev):
 
 - **LatticeLoader**, **RefineFrame**, **BranchedMenu** and **Topography** in `src/portfolio/` use the supplied React Bits source, adapted for interactive card content, navigation links and a terrain fallback.
 - **[Floating Lines](https://reactbits.dev/backgrounds/floating-lines)** in `src/portfolio/FloatingLines.jsx` and its CSS, adapted with a pixel budget, static frame for reduced motion and a fallback indicator.
+- **BounceCards** in `src/portfolio/` uses the supplied React Bits source for the music picker.
 - **BlurText** and **TiltedCard** in `src/portfolio/` animate the title and project thumbnails.
 - **CRTWarp** - `src/crt-warp.js` (upstream React component ported to a plain DOM
   mount; shaders, uniforms and defaults unchanged), bundled to

@@ -1,17 +1,29 @@
-// Add work here. Image paths are local to the site, in display order.
+// The site and the static page builder share these routes and titles.
 export const projects = [
   {
-    name: 'KAYAZ R6 External',
+    name: 'KAYAZ R6 Ext/Int',
+    path: '/projects/r6',
     category: 'Rainbow Six Siege',
     kind: 'Private access',
-    path: '/external',
-    images: ['r6int1', 'r6int2', 'r6int3']
+    description: 'The external build uses a driver for read-only access. I can adapt it into an internal build for features like character dances and chams.',
+    access: '/external',
+    media: [
+      { src: '/projects/r6int1.webp', alt: 'Gold wireframe effect in the shooting range' },
+      { src: '/projects/r6-gameplay.mp4', alt: 'R6 gameplay and character dances', video: true },
+      { src: '/projects/r6-menu.png', alt: 'KAYAZ settings menu in the shooting range' },
+      { src: '/projects/r6-skeleton.png', alt: 'Pink skeleton effect on the victory screen' },
+      { src: '/projects/r6int2.webp', alt: 'Dark wireframe effect in the shooting range' }
+    ]
   },
   {
     name: 'Omnis CS2 External',
+    path: '/projects/cs2',
     category: 'Counter-Strike 2',
     kind: 'Open source',
+    description: 'My open-source external project for Counter-Strike 2. The screenshot shows the loadout menu and an in-game skin preview.',
     link: 'https://github.com/wowksies/Omnis-CS2-External',
-    images: ['cs2']
+    media: [
+      { src: '/projects/cs2.webp', alt: 'Omnis loadout menu and in-game skin preview' }
+    ]
   }
 ];
