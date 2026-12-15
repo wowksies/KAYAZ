@@ -117,7 +117,13 @@ export default function Sound({reduced}) {
       <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
     </button>
     <button className="music-play circle" aria-label={playing?'Pause music':'Play music'} onClick={toggle}>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={playing?'M3 2h3.5v12H3zm6.5 0H13v12H9.5z':'M3.5 2v12L14 8z'}/></svg>
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <circle cx="18" cy="18" r="17.5" fill="none"/>
+        {playing ? <>
+          <rect x="13" y="12" width="3" height="12" rx=".7"/>
+          <rect x="20" y="12" width="3" height="12" rx=".7"/>
+        </> : <path d="M14 12v12l10.5-6Z"/>}
+      </svg>
     </button>
     {open && <div id="playlist" className="playlist" role="group" aria-label="Playlist">
       <div className="music-head">Playlist {equalizer}</div>

@@ -211,23 +211,23 @@ function ProjectPage({project,reduced}) {
     document.addEventListener('keydown',onKey);
     return ()=>document.removeEventListener('keydown',onKey);
   },[media]);
-  const viewer = <div className="viewer" key={item.src}>
+  const viewer = <div className="viewer">
     {item.video
-      ? <video src={item.src} aria-label={item.alt} controls playsInline preload="metadata"/>
-      : <img src={item.src} alt={item.alt}/>}
+      ? <video key={item.src} src={item.src} aria-label={item.alt} controls playsInline preload="metadata"/>
+      : <img key={item.src} src={item.src} alt={item.alt}/>}
   </div>;
-  const controls = multiple && <div className="slides">
+  const controls = multiple && <div className="slides" role="group" aria-label="Gallery controls">
     <button className="circle" aria-label="Previous media" onClick={()=>step(-1)}><Icon name="back" size={17}/></button>
-    {media.map((entry,i)=><button key={entry.src} className="preview" aria-label={entry.alt}
+    {media.map((entry,i)=><button key={entry.src} className="preview" aria-label={entry.alt} title={entry.alt}
         aria-pressed={i===index} onClick={()=>show(i)}>
-      {entry.video ? <><Icon name="play" size={15}/>Video</> : <img src={entry.src} alt=""/>}
+      {entry.video ? <span className="clip-mark"><Icon name="play" size={14}/>0:29</span> : <img src={entry.src} alt=""/>}
     </button>)}
     <button className="circle" aria-label="Next media" onClick={()=>step(1)}><Icon name="next" size={17}/></button>
   </div>;
-  return <section className="project-page" aria-label={name}>
+  return <section className={multiple?"project-page showcase":"project-page"} aria-label={name}>
     <Link className="back-projects" to="/projects"><Icon name="back" size={17}/>All projects</Link>
     <div className="project-body">
-      <div className="gallery">
+      <div className="gallery" aria-label="Project media" role="group">
         {viewer}
         {controls}
         <span className="media-status" role="status">{index+1} of {media.length}. {item.alt}</span>
