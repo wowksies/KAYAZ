@@ -8,7 +8,7 @@ export const projects = [
     description: 'The external build uses a driver for read-only access. I can adapt it into an internal build for features like character dances and chams.',
     access: '/external',
     media: [
-      { src: '/projects/r6int1.webp', alt: 'Gold wireframe effect in the shooting range' },
+      { src: '/projects/r6int1.webp', ratio: 1600 / 1029, alt: 'Gold wireframe effect in the shooting range' },
       { src: '/projects/r6-gameplay.mp4', alt: 'R6 gameplay and character dances', video: true },
       { src: '/projects/r6-menu.png', alt: 'KAYAZ settings menu in the shooting range' },
       { src: '/projects/r6-skeleton.png', alt: 'Pink skeleton effect on the victory screen' },
@@ -23,7 +23,7 @@ export const projects = [
     description: 'My open-source external project for Counter-Strike 2. The screenshot shows the loadout menu and an in-game skin preview.',
     link: 'https://github.com/wowksies/Omnis-CS2-External',
     media: [
-      { src: '/projects/cs2.webp', alt: 'Omnis loadout menu and in-game skin preview' }
+      { src: '/projects/cs2.webp', ratio: 1600 / 898, alt: 'Omnis loadout menu and in-game skin preview' }
     ]
   }
 ];

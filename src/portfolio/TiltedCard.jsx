@@ -478,7 +478,7 @@ const TiltedCard = ({
 
   const corner = toLength(radius);
   const glareRgb = (parseColor(glareColor) || [255, 255, 255]).join(', ');
-  const bleed = Math.ceil(Math.sin((clamp(rotateAmplitude, 0, 60) * Math.PI) / 180) * 24 * Math.max(0, parallax)) + 1;
+  const bleed = parallax <= 0 ? 0 : Math.ceil(Math.sin((clamp(rotateAmplitude, 0, 60) * Math.PI) / 180) * 24 * Math.max(0, parallax)) + 1;
 
   return (
     <figure

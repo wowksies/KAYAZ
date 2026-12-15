@@ -199,9 +199,10 @@ footer { height:clamp(78px,11vh,125px); color:#dddcd9; font-size:.81rem; }
   font-size:clamp(2.8rem,6.3vw,6.5rem); font-weight:610; line-height:1.05; letter-spacing:-.065em;
 }
 .work h1 { letter-spacing:-.047em; margin:0 0 clamp(30px,5vh,60px); }
-.project-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.1vw,36px); }
-.project { text-align:left; border-radius:14px; }
-.thumbnail { width:100%; aspect-ratio:1.7778; background:#1c1c1e; border-radius:14px; }
+/* Proportional widths keep the covers aligned at their native aspect ratios. */
+.project-list { display:flex; gap:clamp(18px,2.1vw,36px); }
+.project { flex:var(--cover-ratio, 1.7778) 1 0; min-width:0; text-align:left; border-radius:14px; }
+.thumbnail { width:100%; aspect-ratio:var(--cover-ratio, 1.7778); border-radius:14px; }
 .thumbnail > img,.thumbnail .tilted-card__img { width:100%; height:100%; object-fit:contain; border-radius:inherit; }
 .caption { justify-content:space-between; margin:18px 0 6px; gap:8px; }
 .caption strong { font-weight:580; font-size:clamp(1.07rem,1.5vw,1.5rem); letter-spacing:-.042em; }
@@ -436,13 +437,13 @@ progress { width:100%; height:5px; margin-top:8px; accent-color:var(--peach); }
   .action { white-space:nowrap; padding:0 16px; min-height:48px; font-size:.9rem; gap:12px; }
   .work { width:min(530px,100%); padding-block:8px; }
   .work h1 { margin:0 0 clamp(16px,3.5dvh,34px); }
-  .project-list { grid-template-columns:1fr; gap:0; }
+  .project-list { display:block; }
   .project {
     display:grid; grid-template-columns:min(36%,22dvh) 1fr; column-gap:clamp(10px,4vw,25px);
     align-items:center; padding:clamp(9px,2.4dvh,22px) 0;
     border-radius:0; border-top:1px solid #ffffff26;
   }
-  .thumbnail { grid-row:1/3; aspect-ratio:1.32; border-radius:11px; }
+  .thumbnail { grid-row:1/3; border-radius:11px; }
   .caption { align-self:end; margin:0 0 5px; gap:4px; }
   .caption strong { font-size:clamp(.875rem,4vw,1.25rem); }
   .caption svg { width:15px; flex:none; }
@@ -450,7 +451,6 @@ progress { width:100%; height:5px; margin-top:8px; accent-color:var(--peach); }
   @media (max-height:680px) {
     .work h1 { font-size:2.2rem; }
     .project { padding-block:10px; }
-    .thumbnail { aspect-ratio:1.42; }
   }
   footer { height:clamp(58px,9vh,90px); font-size:.75rem; }
   .socials { gap:12px; }
@@ -481,6 +481,16 @@ progress { width:100%; height:5px; margin-top:8px; accent-color:var(--peach); }
   .actions { margin-top:14px; }
   .action { min-height:40px; padding-inline:14px; font-size:.81rem; gap:10px; }
   .kicker { font-size:.57rem; }
+}
+@media (max-height:820px) and (min-width:741px) {
+  .work { padding-block:4px; }
+  .work h1 { font-size:min(6.3vw,11dvh); margin-bottom:3.5dvh; }
+}
+@media (max-height:650px) and (orientation:landscape) {
+  main:has(.work) { padding-block:3px; }
+  .work { padding-block:0; }
+  .work h1 { font-size:min(6.3vw,8dvh); margin-bottom:2dvh; }
+  .caption { margin:8px 0 2px; }
 }
 .actions,.work,.project-page,.profile-sheet,dialog[open] { animation:rise .75s var(--ease) backwards; }
 

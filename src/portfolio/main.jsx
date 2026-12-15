@@ -179,12 +179,12 @@ function Projects({reduced}) {
     <h1>{reduced ? "Projects" : <BlurText text="Projects" trigger="load" animateBy="letters" delay={30} stepDuration={0.19} distance={14}/>}</h1>
     <div className="project-list">
       {projects.map(item=>{
-        const art=item.media[0].src;
-        return <Link key={item.path} className="project" to={item.path}>
+        const {src:art,ratio}=item.media[0];
+        return <Link key={item.path} className="project" to={item.path} style={{'--cover-ratio':ratio}}>
           <div className="thumbnail">
             {reduced ? <img src={art} alt=""/> :
               <TiltedCard imageSrc={art} altText="" containerHeight="100%" containerWidth="100%" imageHeight="100%"
-                imageWidth="100%" rotateAmplitude={6} scaleOnHover={1} radius={14}
+                imageWidth="100%" rotateAmplitude={6} scaleOnHover={1} parallax={0} radius={14}
                 intro={false} gyroscope={false} showTooltip={false} glare={0.22} shadow={0.35} />}
           </div>
           <span className="caption"><strong>{item.name}</strong><Icon name="up" size={18}/></span>
