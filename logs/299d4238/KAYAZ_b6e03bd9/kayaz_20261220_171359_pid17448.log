@@ -1,0 +1,184 @@
+=== kayaz.xyz internal =================================================
+  when          2026-12-20 17:13:59   (external, driver)
+  log           C:\Users\kajus\AppData\Local\Kayaz\logs\kayaz_20261220_171359_pid17448.log
+  process       D:\Important\Projects\R6\Main Workspace\shadowfsx\external\build\KAYAZ-Ext.exe   pid 17448
+  OUR exe       0x00007FF67EC60000  size 0x00815000  stamp 0x6B280BE6   <- NOT the game
+  our code at   0x00007FF67ED77310
+  machine       Windows 10.0.26300  16 core(s)  32 GB RAM  2560x1440
+========================================================================
+  THE GAME'S BUILD STAMP IS NOT ABOVE -- externally the line above is
+  our own exe. R6's stamp is on the `[state] build 0x...` line, and on
+  `[entlist] ... this is build stamp 0x...`. Read one of those.
+  A different stamp is a DIFFERENT BINARY -- another account, another
+  store, or a game update -- so every class and offset is re-derived
+  from scratch and none of them are comparable across stamps.
+========================================================================
+17:13:59  sidecar   self-test: OK  (TSC=0x000005240A6BE6EB)
+17:13:59  backend   Kayaz driver up -- memory R/W + MSR + kernel + IPI wired.
+17:13:59  msr       sweep 'gameup' begins, 16 core(s). Columns: index, value on core 0, ALL-CORES or per-core, stable or MOVES on a re-read.
+17:13:59  msr       gameup 00000010 000005240A8548F8 per-core MOVES
+17:13:59  msr       gameup 0000038F 000000000000003F ALL-CORES stable
+17:13:59  panel     console buffer 64x14, window 64x14
+17:13:59  msr       sweep 'gameup' done: 2 readable non-zero, 8422 refused
+17:14:02  attach    pid 12680: 6187 MB and steady for 3000 ms -- this is the game.
+17:14:02  backend   Process PID: 12680
+17:14:02  backend   CR3 (DTB): 0x5d3f71000
+17:14:02  backend   Base: 0x7ff7a53d0000
+17:14:02            === shadowx external ================================================
+17:14:02              when          2026-12-20 17:14:02   (external, driver)
+17:14:02              log           C:\Users\kajus\AppData\Local\Kayaz\logs\kayaz_20261220_171359_pid17448.log
+17:14:02              game pid      12680
+17:14:02              game module   0x00007FF7A53D0000  BUILD STAMP 0x3DC0AC95
+17:14:02              machine       16 core(s)  31 GB RAM
+17:14:02            ========================================================================
+17:14:02              READ THE BUILD STAMP ABOVE before calling anything here a regression.
+17:14:02  bones     C:\Users\kajus\AppData\Local\custommodels -> 2 file(s)
+17:14:02  bones     C:\Users\kajus\AppData\Local\kayaz\custommodels -> 0 file(s)
+17:14:02  bones     D:\Important\Projects\R6\Main Workspace\shadowfsx\external\build\custommodels -> 1 file(s)
+17:14:02  bones     3 custom model(s) total
+17:14:02  bones       "ShadowX R6 Skeleton"  D:\Important\Projects\R6\Main Workspace\shadowfsx\external\build\custommodels\ShadowX R6 Skeleton.kmesh
+17:14:02  bones       "Skeleton"  C:\Users\kajus\AppData\Local\custommodels\skeleton.kmesh
+17:14:02  bones       "Skeleton articulated"  C:\Users\kajus\AppData\Local\custommodels\skeleton-articulated.kmesh
+17:14:02  config    no config at D:\Important\Projects\R6\Main Workspace\shadowfsx\external\build\config.ini (using defaults)
+17:14:02  view-scan scanner started for pid=12680
+17:14:02  entlist   no entitylist.cfg -- using built-in rva 0x13BA5378 pos +0x160
+17:14:02  entlist   node class NOT pinned: this is build stamp 0x3DC0AC95 image 0x16ACE000, and node_rva 0x146F4428 was measured on a different build
+17:14:02  overlay   overlay thread started  (tid 21308)
+17:14:02  overlay   waiting for R6's window
+17:14:02  view-scan camera poll thread ready
+17:14:02  nskel     MSR self-test passed: index 0xFFFFFFFF was refused, so the driver catches the fault instead of dying on it. Probing for real.
+17:14:02  dumpcfg   C:\Users\kajus\AppData\Local\Kayaz\cfg\dumper.cfg has newer config data than C:\Users\kajus\AppData\Local\Kayaz\cfg\dumper_3DC0AC95.cfg -- using it (dump generation 20261216202714)
+17:14:02  dumpcfg   C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper_3DC0AC95.cfg has newer config data than C:\Users\kajus\AppData\Local\Kayaz\cfg\dumper.cfg -- using it (dump generation 20261216202714)
+17:14:02  dumpcfg   C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper.cfg has newer config data than C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper_3DC0AC95.cfg -- using it (dump generation 20261216202714)
+17:14:02  dumpcfg   loaded C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper.cfg (14 values) for build 0x3DC0AC95 -- it goes first, signatures and built-in values are the fallback
+17:14:02  dumpcfg   selected dump generation 20261216202714
+17:14:02  view-scan dumper cfg: built-in camera anchor still valid on this build
+17:14:02  view-scan layout pid=12680 module=0x7FF7A53D0000 anchor-fnv=DF80FE5E length=40 block-from-hit=-676 cam+0x190 vp+0x250
+17:14:02  overlay   GPU: NVIDIA GeForce RTX 4060, 7956 MB dedicated, 16274 MB shared
+17:14:02  overlay   displays: 2 [2560x1440@165Hz PRIMARY, 1920x1080@165Hz]  -- MULTI-MONITOR: DWM composes every display, and a desktop recorder duplicates one of them; the user measured that dropping to a single 1080p screen is much smoother
+17:14:02  overlay   VRAM at startup: using 7 MB of a 7188 MB budget (reserved 0 MB, could reserve 3722 MB)
+17:14:02  overlay   frame-latency waitable object ACTIVE (requested 2, reported 2): wait before drawing, with compositor pacing retained
+17:14:02  overlay   window + D3D11 created  (tid 21308)
+17:14:02  chams     galaxy texture 512x512 with 10 mip levels ready
+17:14:02  badges    78 operator badges ready (500x400 atlas)
+17:14:02  overlay   ImGui + fonts ready  (tid 21308)
+17:14:02  overlay   R6's window thread is tid 2292  (tid 21308)
+17:14:02  overlay   R6 window 0x0000000000050A98 2560x1440 -- our overlay window 0x0000000000170A6C on top of it (no hooks), transparency via DirectComposition, click-through layered (the pointer is R6's)
+17:14:02  overlay   INSERT opens the menu. Run R6 in BORDERLESS or windowed.
+17:14:02  overlay   paced by DwmFlush (Present(0,0)); a waitable timer is held in reserve if DwmFlush stops pacing
+17:14:02  overlay   display refresh 6.06 ms (165 Hz); overlay thread at HIGHEST priority
+17:14:02  overlay   configured frame cap 0 FPS (0 = uncapped); menu always follows display cadence.
+17:14:02  overlay   stream proof OFF -- the overlay is in captures again
+17:14:02  esp-filt  total=0 player=0 teamok=0 alive=0 havepos=0 groups=0  (TeamCheck=0 DeadCheck=1) | dead-by-marker=0 | byte4 seen:   <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+17:14:02  state     build 0x3DC0AC95 image 0x16ACE000 | cfg dumped on 0x00000000: (none)
+17:14:02  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8
+17:14:02  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0
+17:14:02  state     counts total=0 havepos=0 groups=0 | skeletons posed=0
+17:14:02  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (0.0 0.0 0.0)
+17:14:02  state     memory R6 private 6187 MB, working set 3812 MB | our scan buffers ~0 MB | machine 17718 of 32547 MB free
+17:14:02  team      char+0x3B (u8) remembered from an earlier session on this build
+17:14:02  skel      Skeleton=0 Solid=0 style=0 | have_sk 0 of 0 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=0 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 0 occluder(s)
+17:14:02  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=0 side=learned)
+17:14:02  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)
+17:14:02  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people
+17:14:03  nskel     IPI scan: 300 poll(s), 304 non-zero sample(s) -> 2 unique candidate(s), added 2. RAW distinct: FFFFF52A6DEA3A73 x303 000000000040E000 x1 | CONTROL (our own pid): 000000000040E000 x1 -- different.
+17:14:03  nskel     wrote 2 IPI candidate(s) to C:\Users\kajus\AppData\Local\Kayaz\cfg\fs_key.json (the dumper reads this)
+17:14:03  nskel     fitted rigs PARKED (kFittedRigsParked) -- the named pose is the skeleton
+17:14:03  entlist   wrote entitylist.cfg
+17:14:03  entlist   sig: 0 hits -- the pattern is dead on this build. Falling back to rva 0x13BA5378 from entitylist.cfg. Re-derive: prove the class by motion FIRST, then xref it.
+17:14:03  entlist   build stamp 0x3DC0AC95 image 0x16ACE000 is not the build the fallback rva 0x13BA5378 came from -- not using it
+17:14:03  dumpcfg   signature library C:\Users\kajus\AppData\Local\Kayaz\cfg\sigs.txt: 78 usable here (90 known bad on this build)
+17:14:03  entlist   ENTITY sig 0: 0 hit(s), none resolve to a sane vtable
+17:14:03  entlist   ENTITY: no signature resolved -- disabled, not guessed
+17:14:03  entlist   CHARACTER vtable rva 0x145C0370  (from dumper cfg)
+17:14:03  entlist   DAMAGE sig 0: 0 hit(s), none resolve to a sane vtable
+17:14:03  entlist   DAMAGE: no signature resolved -- disabled, not guessed
+17:14:03  dumpcfg   CHARACTER position: +0x70 from dumper cfg (built-in +0x1E0)
+17:14:03  dumpcfg   CHARACTER facing quaternion: +0x80 from dumper cfg (built-in +0x0)
+17:14:03  entlist   the dump names CHARACTER (0x145C0370) but no ENTITY -- character mode stays ON and the owner is derived from the characters once a round is up (XBuild::FindOwner), rather than falling back to the node path
+17:14:03  entlist   CHARACTER MODE: identity by component, per-frame position at +0x70, health OFF (damage class unresolved)
+17:14:03  entlist   class = 0x7FF7B9990370 (base 0x7FF7A53D0000 + rva 0x145C0370 CHARACTER sig), pos +0x70, rot +0x0 (will search)
+17:14:03  xbuild    ENTITY is not known on this build -- finding it from the CHARACTER instances (needs no sweep and no round, just characters in memory)
+17:14:03  entv2     warm-up NOT STARTED: the entity list is driving (1250 ms in), so this pipeline's result would go straight to standby. It starts by itself if the list stops.
+17:14:03  entv2     sig: 0 raw hit(s) in .text
+17:14:03  entv2     sig: no lea found behind any hit
+17:14:03  entv2     derive: entity list is driving -- heap route skipped
+17:14:03  entv2     classic path has 0/0 with positions and EntityV2 returned nothing
+17:14:07  view-scan pattern budget reached; next slice starts at 0x1B12D4DFE05 (heap)
+17:14:07  view-scan pattern slice: 1613/6636 region(s), requested 1096 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused
+17:14:07  view-scan pattern sweep continues (5076ms) [rpm_ok=0 rpm_blocked=355 drv_saved=2073 drv_fail=355] — next in 250ms
+17:14:07  overlay   6 frames in 5.0 s | presenting every 1 refresh(es) (165 Hz target)
+17:14:07  overlay   6 frames in 5.0 s | paced by DwmFlush at 6.058 ms (DWM refresh 6.058 ms) | delivered one refresh apart 0.0%, two 0.0%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 0 | 0 skipped with nothing on them | 822 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them
+17:14:07  overlay   pacing wait p50 5.99 ms p95 7.34 max 7.34 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.06 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)
+17:14:07  overlay   loop period p50 7.35 ms p95 10.22 max 10.22 | frame work p50 0.39 p95 5.26 max 5.26 (CPU p50 0.04 p95 3.03 | our draw p50 0.05 p95 0.33 | Present MEASURED p50 0.30 p95 1.84 max 1.84) | before the wait p50 0.00 p95 0.43 max 0.43
+17:14:07  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 2.00 ms | delivered every 836.0 ms on AVERAGE (median 7.35 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen
+17:14:07  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 5016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.
+17:14:07  overlay   DRIVER reads: 33449/s total | view-scan(13652) 23435/s avg 21768B, ent-sweep(8260) 2933/s avg 171928B, entlist-heap(22876) 2817/s avg 212099B, entlist-tick(19528) 1878/s avg 1893542B, havok-world(19308) 1806/s avg 169454B, ent-cache(11072) 580/s avg 126604B
+17:14:07                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.
+17:14:07  overlay   VRAM now: using 58 MB of a 7188 MB budget (reserved 0 MB, could reserve 3722 MB)
+17:14:07  framepace game unfocused: 6 attempts, 6 submitted, 0 GPU-busy; average wait 5.90 ms, CPU 0.54 ms, Present 0.56 ms (max 1.84); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 6.00 ms/wait, buffer 0.00 ms/wait (max 0.04, including retries); frame limit 2
+17:14:07  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)
+17:14:07  view-scan candidate recheck pattern-first block 0x1B131B6D370: eye-zero, eye=(0 0 0) forward=1 eye-depth=0, cam+0x190 vp+0x250
+17:14:08  pos       no orthonormal transform in actor 0x1B16A0D5C50 +0x10..+0x400 (sel@0x5E=0)
+17:14:08  entlist   char sweep: 0 entities, 0 character comps, 0 damage comps -> 0 character(s), 0 with health, 0 with 2+ damage comps (5013 ms, next sweep rests 8000 ms)
+17:14:08  entlist     heap walk DID NOT READ part of the process: 4055 of 4422 region(s) scanned (2682 MB) | skipped: 0 too big (0 MB), 0 no buffer, 367 read FAILED (275 MB). A character in a skipped region cannot be found at all
+17:14:08  entlist     of the 2682 MB it did read, 187 MB was ZERO-FILL (7.0%) across 392 region(s) with holes -- an object in a hole is missing exactly like one that does not exist
+17:14:08  entlist     4 KB probe of 3 region(s) that failed outright: 6 of 64 page(s) readable -- a finer retry ladder WOULD recover some of it
+17:14:12  esp-filt  total=2 player=2 teamok=2 alive=2 havepos=0 groups=0  (TeamCheck=0 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0xA3 x1 0xB6 x1  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+17:14:13  view-scan previously inactive anchor recovered camera @ 0x1B131B6D370
+17:14:13  view-scan view_block @ 0x1B131B6D370  in 61ms  cam=(39.9,-7.4,32.9)  [rpm_ok=0 rpm_blocked=8 drv_saved=2150 drv_fail=8]
+17:14:13  learned   4 value(s) remembered from an earlier run on this build (C:\Users\kajus\AppData\Local\Kayaz\cfg\learned_3DC0AC95_16ACE000.txt)
+17:14:13  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 3.8 ms old (p50), 11.4 p95, 17.6 max | R6 published a new one every 7.7 ms (p50), over 64 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.
+17:14:13  overlay   DRIVER reads: 14519/s total | ent-cache(11072) 4559/s avg 45B, ent-sweep(8260) 4163/s avg 173522B, entlist-heap(22876) 3006/s avg 232306B, view-scan(13652) 1562/s avg 154834B, havok-world(19308) 947/s avg 288674B, entlist-owner(2684) 247/s avg 237549B, cam-poll(2236) 34/s avg 256B
+17:14:13  framepace game unfocused: 1 attempts, 1 submitted, 0 GPU-busy; average wait 6.30 ms, CPU 0.04 ms, Present 0.17 ms (max 0.17); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.99 ms/wait, buffer 0.00 ms/wait (max 0.02, including retries); frame limit 2
+17:14:13  framepace game focused: 67 attempts, 67 submitted, 0 GPU-busy; average wait 5.80 ms, CPU 0.08 ms, Present 0.19 ms (max 0.43); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.95 ms/wait, buffer 0.00 ms/wait (max 0.09, including retries); frame limit 2
+17:14:14  hp-draw   HealthBar=1 | native hp -2 | row hp -2 | bar no source knows this body's health | rect x -3822..-3818 y 3402..3539 (w 4.8 h 136.8, box w 79, screen 2560x1440, Box=1)
+17:14:14  entlist   14 character(s) had no readable owning entity this sweep -- published from their own position anyway (no facing from the entity; the skeleton uses the Reflex facing regardless)
+17:14:14  entlist   publishing 14 character(s) while the owner is still being found -- positions come from the characters themselves; facing and health wait for the entity
+17:14:14  entlist   OK -- 14 object(s) of the configured class
+17:14:14  entlist   rotation: NO offset holds on a majority of 12 entit(ies) -- candidates: +0x120(2/12) +0x134(2/12) +0x200(2/12) +0x214(2/12) +0x2E0(1/12) +0x2F4(1/12) +0x3C0(1/12) 
+17:14:14  entlist   8 stale duplicate(s) folded (prefer the component whose position was last written to most recently) -- 6 character(s)
+17:14:14  entlist   6 live entit(ies) from 14 slot(s), 0 held DEAD so not drawn
+17:14:14  entlist     dead check: health OFF (no damage class) | hp: 0 untouched, 14 unknown, 0 damaged, 0 at zero | pose guess: 0 stood, 0 vetoed by health
+17:14:14  entlist     [0] 000001B205AF2930  (40.5 -7.3 31.4)  hp -2/-1
+17:14:14  entlist-repoll refreshed 6/6 pos(es) in the last tick
+17:14:14  native    .pdata was unreadable in memory (ok 65536 of 0x41CA30) but READ FROM THE EXE ON DISK: 359300 function(s) -- section '.pdata', file offset 0x151EE000, 359300 of 359300 record(s) sane. Function bounds are exact again, so the health shape search and the method interpreter both get their real extents instead of the 0x400 fallback
+17:14:14  native    LoadModule ok: 359300 function(s) from .pdata on disk, code rva 0x1000 size 0x140E7A00
+17:14:14  native    359300 functions in .pdata, code rva 0x1000 size 0x140E7A00
+17:14:14  esp-src   ENTITY LIST driving -- 6 entit(ies)
+17:14:14  overlay   menu opened  (tid 21308)
+17:14:14  config    saved to D:\Important\Projects\R6\Main Workspace\shadowfsx\external\build\config.ini
+17:14:14  overlay   SPIKE: one frame took 72.2 ms (wait 4.5 | pre-wait 0.26 | CPU 67.17 | draw 0.08 | Present 0.2)
+17:14:14  overlay     DRIVER during it: 10751 read(s) in 72.2 ms = 149/ms, against 236/ms on normal frames. -> driver traffic was NOT elevated: the stall is not our own reads.
+17:14:15  overlay   frame-latency waiting verified after 120 accepted frames
+17:14:16  havok     walk saw 4084 region(s), 2688 MB, 349 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+17:14:16  havok     11 body range(s), 420 validated bodies in 438 slots (5 sparse ranges); individual layout validation unchanged
+17:14:16  havok     420 bodies: 408 slab occluder(s) kept, 12 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 13023 ms
+17:14:16  havok     world spans x -8..75  y -42..96  z -100..41  |  camera (40.5 -7.3 32.9)
+17:14:16  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.
+17:14:16  native    health: 2 function(s) fit the shape -- keeping all of them and letting a live run decide, the first that returns a sane value wins
+17:14:16  native      candidate 0: rva 0x1242AC30, current ebp, maximum r14d
+17:14:16  native      candidate 1: rva 0x12529350, current r15d, maximum r9d
+17:14:16  native    game module TLS slot index 0 -- threads without it are skipped
+17:14:16  native    96 of 99 thread(s) have the game's TLS slot -- only those can run its code
+17:14:17  native    health: no receiver/thread pair lets the run finish (10 receiver(s) x 96 thread(s) tried) -- retrying
+17:14:17  native    health run stopped at rva 0x124C6CCE (read failed) after 45 step(s), address 0x5F959D28D9145DC5
+17:14:17  native    health: diagnostic written to C:\Users\kajus\AppData\Local\Temp\native_health_3DC0AC95.txt
+17:14:17  native    module layout FROM DATA on component vtable rva 0x145330F0: checksum +0x1D8, primary +0x190, list +0xD0/+0xD8, signature +0x74 (holds on 6 bodies, names a known operator on 1) (198 ms)
+17:14:17  native    health 0 of 14 read | operator 0 of 14 () | 1 CRC layout(s) of 18 vtables tried
+17:14:17  native    0x1B205AF2930 is Ash
+17:14:17  native    0x1B1C54398C0: module list valid but its id 0x040F8FEA is not in the operator table (new operator?)
+17:14:17  esp-filt  total=6 player=6 teamok=6 alive=6 havepos=6 groups=6  (TeamCheck=0 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x6  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+17:14:17  esp-draw    first box: world=(59.0 20.4 31.4) feet=(1958 738) head=(1959 698) w=26 h=45 screen=2560x1440
+17:14:18  xbuild    read the game's .text: 320 MB in 248 ms (99.3% complete)
+17:14:18  overlay   DRIVER reads: 25623/s total | ent-cache(11072) 9920/s avg 45B, ent-sweep(8260) 3980/s avg 154658B, native-info(6508) 3531/s avg 21601B, entlist-owner(2684) 3189/s avg 237761B, entlist-heap(22876) 2012/s avg 186368B, entlist-tick(19528) 1365/s avg 1024B, entlist-repoll(7392) 715/s avg 32B, havok-world(19308) 386/s avg 317385B, cam-poll(2236) 357/s avg 256B, unnamed(4440) 163/s avg 450920B
+17:14:18  framepace game unfocused: 46 attempts, 46 submitted, 0 GPU-busy; average wait 5.67 ms, CPU 0.12 ms, Present 0.13 ms (max 0.30); nonblocking enabled, latency wait active (5 timeouts, 0 recoveries total); compositor 5.57 ms/wait, buffer 0.13 ms/wait (max 0.51, including retries); frame limit 2
+17:14:18  framepace game focused: 304 attempts, 304 submitted, 0 GPU-busy; average wait 5.59 ms, CPU 0.38 ms, Present 0.16 ms (max 0.47); nonblocking enabled, latency wait active (5 timeouts, 0 recoveries total); compositor 5.66 ms/wait, buffer 0.07 ms/wait (max 1.08, including retries); frame limit 2
+17:14:18  xbuild    144827 vtable-store site(s), 46483 distinct vtable(s) in 424 ms
+17:14:24  overlay   DRIVER reads: 30373/s total | ent-cache(11072) 16368/s avg 44B, entlist-owner(2684) 3117/s avg 227882B, ent-sweep(8260) 2348/s avg 196443B, native-info(6508) 2065/s avg 13B, entlist-tick(19528) 2057/s avg 1024B, unnamed(4440) 1865/s avg 190752B, entlist-heap(22876) 1395/s avg 290455B, entlist-repoll(7392) 809/s avg 32B, cam-poll(2236) 340/s avg 256B
+17:14:24  framepace game unfocused: 752 attempts, 752 submitted, 0 GPU-busy; average wait 5.70 ms, CPU 0.14 ms, Present 0.13 ms (max 0.40); nonblocking enabled, latency wait active (7 timeouts, 0 recoveries total); compositor 5.65 ms/wait, buffer 0.10 ms/wait (max 0.93, including retries); frame limit 2
+17:14:24  entlist   facing changes/s per character: 0.1 44.6 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1
+17:14:24  entlist   health field search: 40 sample(s), 0 offset/body pair(s) still plausible, 0 have been seen to fall, 252 offset(s) ruled out (out of range or rose outside a respawn)
+17:14:26  native    health 0 of 14 read | operator 1 of 14 (Ash) | 1 CRC layout(s) of 18 vtables tried
+17:14:29  overlay   DRIVER reads: 30641/s total | ent-cache(11072) 15290/s avg 44B, ent-sweep(8260) 2995/s avg 160487B, entlist-owner(2684) 2976/s avg 225553B, entlist-heap(22876) 2916/s avg 213463B, native-info(6508) 2446/s avg 13B, entlist-tick(19528) 1789/s avg 1024B, unnamed(4440) 1026/s avg 299716B, entlist-repoll(7392) 842/s avg 32B, cam-poll(2236) 355/s avg 256B
+17:14:29  framepace game unfocused: 573 attempts, 573 submitted, 0 GPU-busy; average wait 5.68 ms, CPU 0.15 ms, Present 0.13 ms (max 0.35); nonblocking enabled, latency wait active (12 timeouts, 0 recoveries total); compositor 5.62 ms/wait, buffer 0.10 ms/wait (max 1.54, including retries); frame limit 2
