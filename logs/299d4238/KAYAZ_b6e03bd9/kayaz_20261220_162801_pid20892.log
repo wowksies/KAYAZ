@@ -1,0 +1,306 @@
+=== kayaz.xyz internal =================================================
+  when          2026-12-20 16:28:01   (external, driver)
+  log           C:\Users\kajus\AppData\Local\Kayaz\logs\kayaz_20261220_162801_pid20892.log
+  process       D:\Important\Projects\R6\Main Workspace\KayazR6\external\build\KAYAZ-Ext.exe   pid 20892
+  OUR exe       0x00007FF634960000  size 0x0081B000  stamp 0x6B280209   <- NOT the game
+  our code at   0x00007FF634A785A0
+  machine       Windows 10.0.26300  16 core(s)  32 GB RAM  2560x1440
+========================================================================
+  THE GAME'S BUILD STAMP IS NOT ABOVE -- externally the line above is
+  our own exe. R6's stamp is on the `[state] build 0x...` line, and on
+  `[entlist] ... this is build stamp 0x...`. Read one of those.
+  A different stamp is a DIFFERENT BINARY -- another account, another
+  store, or a game update -- so every class and offset is re-derived
+  from scratch and none of them are comparable across stamps.
+========================================================================
+16:28:01  sidecar   self-test: OK  (TSC=0x00000A096098638D)
+16:28:01  backend   Kayaz driver up -- memory R/W + MSR + kernel + IPI wired.
+16:28:01  msr       sweep 'gameup' begins, 16 core(s). Columns: index, value on core 0, ALL-CORES or per-core, stable or MOVES on a re-read.
+16:28:01  msr       gameup 00000010 00000A0960A58F08 per-core MOVES
+16:28:01  msr       gameup 0000038F 000000000000003F ALL-CORES stable
+16:28:01  panel     console buffer 64x14, window 64x14
+16:28:01  msr       sweep 'gameup' done: 2 readable non-zero, 8422 refused
+16:28:04  attach    pid 956: 8065 MB and steady for 3000 ms -- this is the game.
+16:28:04  backend   Process PID: 956
+16:28:04  backend   CR3 (DTB): 0x6dfcb6000
+16:28:04  backend   Base: 0x7ff67f300000
+16:28:04            === kayaz.xyz external ================================================
+16:28:04              when          2026-12-20 16:28:04   (external, driver)
+16:28:04              log           C:\Users\kajus\AppData\Local\Kayaz\logs\kayaz_20261220_162801_pid20892.log
+16:28:04              game pid      956
+16:28:04              game module   0x00007FF67F300000  BUILD STAMP 0x3DC0AC95
+16:28:04              machine       16 core(s)  31 GB RAM
+16:28:04            ========================================================================
+16:28:04              READ THE BUILD STAMP ABOVE before calling anything here a regression.
+16:28:04  bones     C:\Users\kajus\AppData\Local\custommodels -> 2 file(s)
+16:28:04  bones     C:\Users\kajus\AppData\Local\kayaz\custommodels -> 0 file(s)
+16:28:04  bones     2 custom model(s) total
+16:28:04  bones       "Skeleton"  C:\Users\kajus\AppData\Local\custommodels\skeleton.kmesh
+16:28:04  bones       "Skeleton articulated"  C:\Users\kajus\AppData\Local\custommodels\skeleton-articulated.kmesh
+16:28:04  config    no config at D:\Important\Projects\R6\Main Workspace\KayazR6\external\build\config.ini (using defaults)
+16:28:04  overlay   overlay thread started  (tid 25864)
+16:28:04  overlay   waiting for R6's window
+16:28:04  view-scan scanner started for pid=956
+16:28:04  entlist   no entitylist.cfg -- using built-in rva 0x13BA5378 pos +0x160
+16:28:04  entlist   node class NOT pinned: this is build stamp 0x3DC0AC95 image 0x16ACE000, and node_rva 0x146F4428 was measured on a different build
+16:28:04  view-scan camera poll thread ready
+16:28:04  nskel     MSR self-test passed: index 0xFFFFFFFF was refused, so the driver catches the fault instead of dying on it. Probing for real.
+16:28:04  dumpcfg   C:\Users\kajus\AppData\Local\Kayaz\cfg\dumper.cfg has newer config data than C:\Users\kajus\AppData\Local\Kayaz\cfg\dumper_3DC0AC95.cfg -- using it (dump generation 20261216202714)
+16:28:04  dumpcfg   C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper_3DC0AC95.cfg has newer config data than C:\Users\kajus\AppData\Local\Kayaz\cfg\dumper.cfg -- using it (dump generation 20261216202714)
+16:28:04  dumpcfg   C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper.cfg has newer config data than C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper_3DC0AC95.cfg -- using it (dump generation 20261216202714)
+16:28:04  dumpcfg   loaded C:\Users\kajus\AppData\Local\Kayaz\bin\results\dumper.cfg (14 values) for build 0x3DC0AC95 -- it goes first, signatures and built-in values are the fallback
+16:28:04  dumpcfg   selected dump generation 20261216202714
+16:28:04  view-scan dumper cfg: built-in camera anchor still valid on this build
+16:28:04  view-scan layout pid=956 module=0x7FF67F300000 anchor-fnv=DF80FE5E length=40 block-from-hit=-676 cam+0x190 vp+0x250
+16:28:05  overlay   GPU: NVIDIA GeForce RTX 4060, 7956 MB dedicated, 16274 MB shared
+16:28:05  overlay   displays: 2 [2560x1440@165Hz PRIMARY, 1920x1080@165Hz]  -- MULTI-MONITOR: DWM composes every display, and a desktop recorder duplicates one of them; the user measured that dropping to a single 1080p screen is much smoother
+16:28:05  overlay   VRAM at startup: using 7 MB of a 7188 MB budget (reserved 0 MB, could reserve 3722 MB)
+16:28:05  overlay   frame-latency waitable object ACTIVE (requested 2, reported 2): wait before drawing, with compositor pacing retained
+16:28:05  overlay   window + D3D11 created  (tid 25864)
+16:28:05  chams     galaxy texture 512x512 with 10 mip levels ready
+16:28:05  intro     logo 252x293 uploaded, glow built
+16:28:05  badges    78 operator badges ready (500x400 atlas)
+16:28:05  overlay   ImGui + fonts ready  (tid 25864)
+16:28:05  overlay   R6's window thread is tid 18936  (tid 25864)
+16:28:05  overlay   R6 window 0x0000000000050568 2560x1440 -- our overlay window 0x00000000022C0A5A on top of it (no hooks), transparency via DirectComposition, click-through layered (the pointer is R6's)
+16:28:05  overlay   INSERT opens the menu. Run R6 in BORDERLESS or windowed.
+16:28:05  overlay   paced by DwmFlush (Present(0,0)); a waitable timer is held in reserve if DwmFlush stops pacing
+16:28:05  overlay   display refresh 6.06 ms (165 Hz); overlay thread at HIGHEST priority
+16:28:05  overlay   configured frame cap 0 FPS (0 = uncapped); menu always follows display cadence.
+16:28:05  overlay   stream proof OFF -- the overlay is in captures again
+16:28:05  esp-filt  total=0 player=0 teamok=0 alive=0 havepos=0 groups=0  (TeamCheck=0 DeadCheck=1) | dead-by-marker=0 | byte4 seen:   <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+16:28:05  state     build 0x3DC0AC95 image 0x16ACE000 | cfg dumped on 0x00000000: (none)
+16:28:05  state     CHARACTER rva 0x00000000  ENTITY rva 0x00000000  DAMAGE rva 0x00000000  | comp array +0xE0 count +0xE8
+16:28:05  state     mode char=0 xbuild=0 pos_ok=0 ready=0 anchors=0
+16:28:05  state     counts total=0 havepos=0 groups=0 | skeletons posed=0
+16:28:05  state     health native_fn=0 receiver=the entity thread_teb=0x0 | camera (0.0 0.0 0.0)
+16:28:05  state     memory R6 private 8067 MB, working set 3818 MB | our scan buffers ~0 MB | machine 18385 of 32547 MB free
+16:28:05  skel      Skeleton=0 Solid=0 style=0 | have_sk 0 of 0 | block entered 0 | max nb 0 nlink 0 | bones projected 0 | solid: seen 0 span 0px drew 0 | body outline=0: 0 bod(ies), 0 line(s) | bones=0: 0 bod(ies), 0 tri(s) | chams=0 Glow: 0 bod(ies) | named 0 | MESH PARKED: drew 0 of 0, 0 tri(s) | declined off 0 sk 0 load 0 | refused asset 0 offscreen 0 big 0 culled 0 | VIS off: 0 shown 0 hidden of 0 occluder(s)
+16:28:05  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=0 side=unknown)
+16:28:05  team      char+0x3B (u8) remembered from an earlier session on this build
+16:28:05  team      0 character(s): 0 labelled attacker(s), 0 labelled defender(s)
+16:28:05  team      need at least 2 named operators on each side -- run this in a live round once the operator ESP has named people
+16:28:05  intro     9.38 s track, 36 beat(s), 101 bpm, timeline 9.38 s -- analysed in 29 ms
+16:28:05  overlay   SPIKE: one frame took 67.6 ms (wait 5.8 | pre-wait 0.01 | CPU 60.82 | draw 0.05 | Present 0.9)
+16:28:05  overlay     DRIVER during it: 1800 read(s) in 67.6 ms = 27/ms, against 2/ms on normal frames. -> driver traffic was HIGHER than normal: a worker is hammering it while we stall.
+16:28:05  nskel     IPI scan: 300 poll(s), 1324 non-zero sample(s) -> 4 unique candidate(s), added 4. RAW distinct: 000037EB84AC00EE x1317(key-shaped) 00000000010B9000 x2 00000000010E9000 x1 000000000101D000 x4 | CONTROL (our own pid): no sample -- the IPI did not catch one of our threads this time.
+16:28:05  nskel     wrote 4 IPI candidate(s) to C:\Users\kajus\AppData\Local\Kayaz\cfg\fs_key.json (the dumper reads this)
+16:28:05  nskel     fitted rigs PARKED (kFittedRigsParked) -- the named pose is the skeleton
+16:28:05  entlist   wrote entitylist.cfg
+16:28:06  entlist   sig: 0 hits -- the pattern is dead on this build. Falling back to rva 0x13BA5378 from entitylist.cfg. Re-derive: prove the class by motion FIRST, then xref it.
+16:28:06  entlist   build stamp 0x3DC0AC95 image 0x16ACE000 is not the build the fallback rva 0x13BA5378 came from -- not using it
+16:28:06  dumpcfg   signature library C:\Users\kajus\AppData\Local\Kayaz\cfg\sigs.txt: 78 usable here (90 known bad on this build)
+16:28:06  entlist   ENTITY sig 0: 0 hit(s), none resolve to a sane vtable
+16:28:06  entlist   ENTITY: no signature resolved -- disabled, not guessed
+16:28:06  entlist   CHARACTER vtable rva 0x145C0370  (from dumper cfg)
+16:28:06  entlist   DAMAGE sig 0: 0 hit(s), none resolve to a sane vtable
+16:28:06  overlay   frame-latency waiting verified after 120 accepted frames
+16:28:06  entlist   DAMAGE: no signature resolved -- disabled, not guessed
+16:28:06  dumpcfg   CHARACTER position: +0x70 from dumper cfg (built-in +0x1E0)
+16:28:06  dumpcfg   CHARACTER facing quaternion: +0x80 from dumper cfg (built-in +0x0)
+16:28:06  entlist   the dump names CHARACTER (0x145C0370) but no ENTITY -- character mode stays ON and the owner is derived from the characters once a round is up (XBuild::FindOwner), rather than falling back to the node path
+16:28:06  entlist   CHARACTER MODE: identity by component, per-frame position at +0x70, health OFF (damage class unresolved)
+16:28:06  entlist   class = 0x7FF6938C0370 (base 0x7FF67F300000 + rva 0x145C0370 CHARACTER sig), pos +0x70, rot +0x0 (will search)
+16:28:06  xbuild    ENTITY is not known on this build -- finding it from the CHARACTER instances (needs no sweep and no round, just characters in memory)
+16:28:06  entv2     warm-up NOT STARTED: the entity list is driving (1516 ms in), so this pipeline's result would go straight to standby. It starts by itself if the list stops.
+16:28:06  entv2     sig: 0 raw hit(s) in .text
+16:28:06  entv2     sig: no lea found behind any hit
+16:28:06  entv2     derive: entity list is driving -- heap route skipped
+16:28:06  entv2     classic path has 0/0 with positions and EntityV2 returned nothing
+16:28:09  view-scan pattern budget reached; next slice starts at 0x2036CD29A5D (heap)
+16:28:09  view-scan pattern slice: 571/7864 region(s), requested 603 MB, anchor hits 0, rejected first 0 after-60ms 0, result=budget-paused
+16:28:09  view-scan pattern sweep continues (5103ms) [rpm_ok=0 rpm_blocked=190 drv_saved=902 drv_fail=190] — next in 250ms
+16:28:10  esp-draw  groups=0 drawn=0 | dropped: dist=0 strict=0 local=0 team=0 decoy=0 proj=0  (Enabled=1 Box=1 TeamCheck=0 side=learned)
+16:28:10  overlay   800 frames in 5.0 s | presenting every 1 refresh(es) (165 Hz target)
+16:28:10  overlay   800 frames in 5.0 s | paced by DwmFlush at 6.058 ms (DWM refresh 6.058 ms) | delivered one refresh apart 99.5%, two 0.5%, three 0.0%, 4+ 0.0% -- the first number IS "frame perfect" | missed 4 | 0 skipped with nothing on them | 15 identical to the frame already up (not presented, not a miss) | 0 congested Present(s), 0 frame(s) at half rate after them
+16:28:10  overlay   pacing wait p50 5.76 ms p95 7.58 max 8.69 (asked for p50 0.00) -- a wait near zero while frame work exceeds 6.06 ms means the pacer is OFF and Present is pacing the loop | wake error p50 +0.00 p95 +0.00 p1 +0.00 (negative = the wait ended on something other than the timer) | 0 early wake(s), 0 timeout(s)
+16:28:10  overlay   loop period p50 6.20 ms p95 8.07 max 9.09 | frame work p50 0.37 p95 0.63 max 2.55 (CPU p50 0.19 p95 0.38 | our draw p50 0.02 p95 0.04 | Present MEASURED p50 0.15 p95 0.22 max 0.44) | before the wait p50 0.01 p95 0.04 max 0.34
+16:28:10  overlay   slot margin p50 +0.00 ms p1 +0.00 -- how early Present had returned before the compose it aimed at; it must stay POSITIVE or the frame missed its slot | lead now 0.95 ms | delivered every 6.3 ms on AVERAGE (median 6.20 -- if these disagree the stalls are bimodal and the median is lying) -> telling the ESP to lead 0.0 ms for how late our layer reaches the screen
+16:28:10  overlay   loop produced NO frame on 0 iteration(s), eating ~0 ms of the 5016 ms window (R6 not foreground -> overlay hidden + Sleep(50)); 0 parked. THIS TIME IS IN NO OTHER NUMBER HERE -- every percentile above is per delivered frame. If this is large it is the whole gap between "64% of frames are one refresh apart" and 20 fps.
+16:28:10  overlay   DRIVER reads: 23568/s total | view-scan(25868) 16085/s avg 19767B, ent-sweep(26300) 2036/s avg 180105B, entlist-heap(26244) 1995/s avg 168278B, entlist-tick(26124) 1878/s avg 1893542B, havok-world(26132) 1213/s avg 159420B, ent-cache(25872) 361/s avg 185814B
+16:28:10                      A thread with a SMALL avg is one IOCTL per field: coalesce its struct into one read and that traffic goes away. A large avg is real data and coalescing buys nothing.
+16:28:10  overlay   VRAM now: using 56 MB of a 7188 MB budget (reserved 0 MB, could reserve 3722 MB)
+16:28:10  framepace game focused: 800 attempts, 800 submitted, 0 GPU-busy; average wait 5.61 ms, CPU 0.32 ms, Present 0.17 ms (max 3.03); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.56 ms/wait, buffer 0.05 ms/wait (max 0.57, including retries); frame limit 2
+16:28:10  overlay   Present said: OCCLUDED 0 (DXGI THROTTLES presents when it says this -- a large number here IS the stall), still-drawing 0, other 0 (last 0x00000000)
+16:28:12  pos       no orthonormal transform in actor 0x2046DCF7E70 +0x10..+0x400 (sel@0x5E=32992)
+16:28:14  entlist   33 character(s) had no readable owning entity this sweep -- published from their own position anyway (no facing from the entity; the skeleton uses the Reflex facing regardless)
+16:28:14  entlist   char sweep: 0 entities, 33 character comps, 0 damage comps -> 33 character(s), 0 with health, 0 with 2+ damage comps (8038 ms, next sweep rests 8000 ms)
+16:28:14  entlist     heap walk DID NOT READ part of the process: 4817 of 5163 region(s) scanned (3012 MB) | skipped: 0 too big (0 MB), 0 no buffer, 346 read FAILED (183 MB). A character in a skipped region cannot be found at all
+16:28:14  entlist     of the 3012 MB it did read, 278 MB was ZERO-FILL (9.2%) across 444 region(s) with holes -- an object in a hole is missing exactly like one that does not exist
+16:28:14  entlist     4 KB probe of 3 region(s) that failed outright: 6 of 64 page(s) readable -- a finer retry ladder WOULD recover some of it
+16:28:14  entlist   publishing 33 character(s) while the owner is still being found -- positions come from the characters themselves; facing and health wait for the entity
+16:28:14  entlist   OK -- 33 object(s) of the configured class
+16:28:14  entlist   rotation: NO offset holds on a majority of 12 entit(ies) -- candidates: +0x130(1/12) +0x144(1/12) +0x260(1/12) +0x274(1/12) 
+16:28:14  entlist   17 stale duplicate(s) folded (prefer the component whose position was last written to most recently) -- 16 character(s)
+16:28:14  entlist   16 live entit(ies) from 33 slot(s), 0 held DEAD so not drawn
+16:28:14  entlist     dead check: health OFF (no damage class) | hp: 0 untouched, 33 unknown, 0 damaged, 0 at zero | pose guess: 0 stood, 0 vetoed by health
+16:28:14  entlist     [0] 00000205042B51E0  (-0.6 -33.0 -2.7)  hp -2/-1
+16:28:14  entlist-repoll refreshed 16/16 pos(es) in the last tick
+16:28:14  esp-src   ENTITY LIST driving -- 16 entit(ies)
+16:28:14  native    .pdata was unreadable in memory (ok 65536 of 0x41CA30) but READ FROM THE EXE ON DISK: 359300 function(s) -- section '.pdata', file offset 0x151EE000, 359300 of 359300 record(s) sane. Function bounds are exact again, so the health shape search and the method interpreter both get their real extents instead of the 0x400 fallback
+16:28:14  native    LoadModule ok: 359300 function(s) from .pdata on disk, code rva 0x1000 size 0x140E7A00
+16:28:14  native    359300 functions in .pdata, code rva 0x1000 size 0x140E7A00
+16:28:14  intro     finished
+16:28:15  esp-filt  total=16 player=16 teamok=16 alive=16 havepos=16 groups=16  (TeamCheck=0 DeadCheck=1) | dead-by-marker=0 | byte4 seen: 0x00 x16  <- IsPlayerDead only matches 0x84/0x82; if those never appear the dead check is a NO-OP on this build
+16:28:15  overlay   DRIVER reads: 16088/s total | ent-sweep(26300) 4315/s avg 162200B, view-scan(25868) 4147/s avg 33566B, ent-cache(25872) 3165/s avg 43B, entlist-heap(26244) 2253/s avg 250132B, havok-world(26132) 1071/s avg 240415B, entlist-tick(26124) 541/s avg 1024B, entlist-repoll(26120) 428/s avg 32B, native-info(25856) 169/s avg 380685B
+16:28:15  framepace game focused: 725 attempts, 725 submitted, 0 GPU-busy; average wait 5.59 ms, CPU 0.26 ms, Present 0.18 ms (max 1.15); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.62 ms/wait, buffer 0.04 ms/wait (max 0.60, including retries); frame limit 2
+16:28:16  native    health: 2 function(s) fit the shape -- keeping all of them and letting a live run decide, the first that returns a sane value wins
+16:28:16  native      candidate 0: rva 0x1242AC30, current ebp, maximum r14d
+16:28:16  native      candidate 1: rva 0x12529350, current r15d, maximum r9d
+16:28:16  native    game module TLS slot index 0 -- threads without it are skipped
+16:28:16  native    97 of 100 thread(s) have the game's TLS slot -- only those can run its code
+16:28:18  view-scan pattern slice: 163/7859 region(s), requested 78 MB, anchor hits 1, rejected first 0 after-60ms 0, result=accepted
+16:28:18  view-scan view_block @ 0x2043216CD70  in 2505ms  cam=(-13.6,-37.2,5.3)  [rpm_ok=0 rpm_blocked=60 drv_saved=142 drv_fail=60]
+16:28:18  hp-draw   HealthBar=1 | native hp -2 | row hp -2 | bar no source knows this body's health | rect x 1119..1122 y 948..1032 (w 2.9 h 83.8, box w 49, screen 2560x1440, Box=1)
+16:28:18  learned   4 value(s) remembered from an earlier run on this build (C:\Users\kajus\AppData\Local\Kayaz\cfg\learned_3DC0AC95_16ACE000.txt)
+16:28:18  cam-age   WHILE THE CAMERA WAS MOVING, the matrix we drew with was 3.4 ms old (p50), 9.6 p95, 10.3 max | R6 published a new one every 8.9 ms (p50), over 64 sample(s). Age near one publish interval means we are as fresh as the game allows; several intervals means we are sitting on stale matrices.
+16:28:19  native    health: no receiver/thread pair lets the run finish (10 receiver(s) x 97 thread(s) tried) -- retrying
+16:28:19  native    health run stopped at rva 0x124C6CCE (read failed) after 45 step(s), address 0x35B516E3B17C5232
+16:28:19  native    health: diagnostic written to D:\Important\potenial side projects\2\try\build\native_health_3DC0AC95.txt
+16:28:20  esp-draw    first box: world=(-0.6 -33.0 -2.7) feet=(1132 1246) head=(1130 1135) w=72 h=124 screen=2560x1440
+16:28:20  overlay   DRIVER reads: 25047/s total | ent-cache(25872) 5671/s avg 45B, ent-sweep(26300) 4490/s avg 148140B, entlist-heap(26244) 2784/s avg 243547B, native-info(25856) 2488/s avg 304B, view-scan(25868) 2386/s avg 18424B, entlist-tick(26124) 2151/s avg 1024B, entlist-owner(26248) 1989/s avg 169685B, entlist-repoll(26120) 1943/s avg 32B, havok-world(26132) 936/s avg 256365B, cam-poll(25876) 205/s avg 256B
+16:28:20  framepace game focused: 391 attempts, 391 submitted, 0 GPU-busy; average wait 5.73 ms, CPU 0.13 ms, Present 0.17 ms (max 0.38); nonblocking enabled, latency wait active (0 timeouts, 0 recoveries total); compositor 5.81 ms/wait, buffer 0.03 ms/wait (max 0.57, including retries); frame limit 2
+16:28:21  overlay   menu opened  (tid 25864)
+16:28:21  config    saved to D:\Important\Projects\R6\Main Workspace\KayazR6\external\build\config.ini
+16:28:22  havok     walk saw 4823 region(s), 3012 MB, 440 MB of it blank (ReadProcessMemory on the same process sees 4062 region(s))
+16:28:22  havok     268 body range(s), 2977 validated bodies in 8574 slots (267 sparse ranges); individual layout validation unchanged
+16:28:22  havok     2977 bodies: 2976 slab occluder(s) kept, 1 blob(s) dropped (they enclose air -- a facade's box would hide someone stood in its window) | 17108 ms
+16:28:22  havok     world spans x -1..1  y -1..1  z -0..1  |  camera (-6.4 -34.5 5.3)
+16:28:22  havok     ^^ IF THE CAMERA IS NOT INSIDE THAT BOX, Havok and the ESP are not in the same coordinate space, every ray is meaningless, and nothing will ever be reported hidden.
+16:28:22  xbuild    read the game's .text: 320 MB in 170 ms (100.0% complete)
+16:28:23  native    operator data search: component vtable rva 0x145330F0 holds a CRC-valid layout (checksum +0x1D8, primary +0x190, list +0xD0/+0xD8, signature +0x74) on 4 bodies that names no operator in the table -- keeping it as the fallback only, still looking (1545 ms)
+16:28:23  native    health 0 of 33 read | operator 0 of 33 () | 0 CRC layout(s) of 42 vtables tried
+16:28:23  xbuild    145780 vtable-store site(s), 46631 distinct vtable(s) in 416 ms
+16:28:23  native    0x205042B51E0: module list valid but its id 0xCC1CB93E is not in the operator table (new operator?)
+16:28:23  native    0x204FD8947B0 is Ash
+16:28:24  entlist   facing changes/s per character: 0.1 0.1 0.1 0.1 30.9 0.1 13.6 13.7 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 55.2 0.1 0.1 0.1 0.1 0.1 0.1
+16:28:24  entlist   health field search: 40 sample(s), 0 offset/body pair(s) still plausible, 0 have been seen to fall, 252 offset(s) ruled out (out of range or rose outside a respawn)
+16:28:24  native    emulating on R6's window thread (tid 18936, TEB 0xA0E6C7B000)
+16:28:24  nskel     reading the pose decode keys through game thread block 0xA0E6C7B000
+16:28:24  nskel     sections: .text@1000+140E7956 .rdata@140E9000+E46E48 .data@14F30000+14989C4 .pdata@163C9000+41CA30 .00cfg@167E6000+38 .gxfg@167E7000+4230 .retplne@167EC000+7C .tls@167ED000+4291 .voltbl@167F2000+5B6 _RDATA@167F3000+E8D4 .rsrc@16802000+1471B0 .reloc@1694A000+183A60
+16:28:25  overlay   DRIVER reads: 36220/s total | ent-cache(25872) 9034/s avg 45B, native-info(25856) 7426/s avg 68B, ent-sweep(26300) 6150/s avg 127691B, entlist-owner(26248) 4113/s avg 238380B, entlist-heap(26244) 2951/s avg 210190B, entlist-tick(26124) 2437/s avg 1024B, entlist-repoll(26120) 2079/s avg 32B, unnamed(26136) 1214/s avg 254078B, cam-poll(25876) 410/s avg 256B, havok-world(26132) 337/s avg 297484B, nskel-pose(26580) 64/s avg 1041799B
+16:28:25  framepace game unfocused: 343 attempts, 343 submitted, 0 GPU-busy; average wait 5.60 ms, CPU 0.15 ms, Present 0.15 ms (max 0.32); nonblocking enabled, latency wait active (9 timeouts, 0 recoveries total); compositor 5.43 ms/wait, buffer 0.23 ms/wait (max 1.80, including retries); frame limit 2
+16:28:25  framepace game focused: 293 attempts, 293 submitted, 0 GPU-busy; average wait 5.65 ms, CPU 0.29 ms, Present 0.17 ms (max 0.36); nonblocking enabled, latency wait active (9 timeouts, 0 recoveries total); compositor 5.55 ms/wait, buffer 0.14 ms/wait (max 2.63, including retries); frame limit 2
+16:28:26  overlay   menu closed  (tid 25864)
+16:28:26  native    health 0 of 33 read | operator 1 of 33 (Ash) | 0 CRC layout(s) of 43 vtables tried
+16:28:30  entlist   health field undecided: 0 offset(s) still in range on some body, 0 of them have ever been seen to FALL, 0 fit every rule. Nothing has fallen at all yet -- somebody has to actually take damage in view for this to resolve.
+16:28:30  overlay   DRIVER reads: 34160/s total | ent-cache(25872) 18605/s avg 45B, native-info(25856) 4099/s avg 13B, entlist-tick(26124) 2708/s avg 1024B, ent-sweep(26300) 2375/s avg 162750B, entlist-owner(26248) 2336/s avg 231244B, entlist-repoll(26120) 1707/s avg 32B, unnamed(26136) 1263/s avg 212029B, entlist-heap(26244) 705/s avg 274258B, cam-poll(25876) 307/s avg 256B, havok-world(26132) 53/s avg 6143B
+16:28:30  framepace game unfocused: 9 attempts, 9 submitted, 0 GPU-busy; average wait 6.65 ms, CPU 0.15 ms, Present 0.16 ms (max 0.23); nonblocking enabled, latency wait active (9 timeouts, 0 recoveries total); compositor 5.88 ms/wait, buffer 0.00 ms/wait (max 0.01, including retries); frame limit 2
+16:28:30  framepace game focused: 438 attempts, 438 submitted, 0 GPU-busy; average wait 5.74 ms, CPU 0.11 ms, Present 0.16 ms (max 0.75); nonblocking enabled, latency wait active (9 timeouts, 0 recoveries total); compositor 5.75 ms/wait, buffer 0.04 ms/wait (max 0.84, including retries); frame limit 2
+16:28:32  nskel     GetTransforms: 2 call site(s) matched the shape -- trying them in turn, the one that poses somebody wins
+16:28:32  nskel     GetTransforms at rva 0x504550, returns to 0x5185C94 (7521 ms)
+16:28:32  nskel     KEYDUMP: no `lea r13,[rip+..]` in the preamble -- cannot locate the round keys
+16:28:32  nskel     rdfsbase executed at rva 0x5045A3 -> 0x101D000 (hde64 flags it, see HdeTooOld) -- NON-ZERO STAND-IN; the guard only tests non-zero
+16:28:32  nskel     decrypt site 1 at .text+0x5035A8: reg 15, cipher 99289BD54D1B2232 read from 0x7FF693A78CB0
+16:28:32  nskel     *** THE KEY IS 000037EB84AC00EE *** found by probing 4 of 4 candidate(s): the game's own AES schedule turns this object's ciphertext into 0x2051F5A0AB0 with it -- the component exactly. Every decrypt site now works, not just the one we substituted.
+16:28:32  nskel     wrote PROVEN key to C:\Users\kajus\AppData\Local\Kayaz\cfg\fs_key.json
+16:28:32  nskel     PAIR-A at .text+0x50364D: hi=68442DE5F56B61B4 lo=41B88B9C74BFB438 cipher=29FCA0446172DF5C -> 000002051F5A0AB0  [reads]
+16:28:32  nskel     FP at .text+0x50364D: plaintext 0x2051F5A0AB0 | +0x80=0x4C13CC3D0C44B98 (self+0x90 = 0x2051F5A0B40) NO self-ptr | size=0x650 OUTSIDE the size range
+16:28:32  nskel     decrypt chain: site at .text+0x50364D  cipher from OBJECT+0xC0  -> COMPONENT+0x0  vtable .rdata+0x44A0F0  |  ALSO IN THE CLEAR at OBJECT+0x20 -- substitutable
+16:28:32  nskel     PAIR-B at .text+0x50384C: hi=14E7745C4A0C86A1 lo=2DD495078473A9A9 cipher=3933E350053EC758 -> 00000204CABE9850  [reads]
+16:28:32  nskel     FP at .text+0x50384C: plaintext 0x204CABE9850 | +0x80=0x204CABE98E0 (self+0x90 = 0x204CABE98E0) SELF-PTR OK | size=0x130 in 0x120..0x160
+16:28:32  nskel     decrypt chain: site at .text+0x50384C  cipher from COMPONENT+0xE8  -> 0x204CABE9850  vtable rva 0x87992C7E7D07567, no section  |  NOT in the clear within 0x800 of a known object
+16:28:32  nskel       -> no plain-pointer path within depth 3 (4000 node(s) walked)
+16:28:32  nskel     DEC32-A at .text+0x50386F: cipher 26334612 from COMPONENT+0x1D0 -> plain 21415 (0x53A7)  (not small)
+16:28:32  nskel     PAIR-C at .text+0x50393B: hi=E480FFFFB9DCAACA lo=67AA116CE3A8FC4A cipher=832AEC8E17BB3C30 -> 00000204CABE9AB0  [reads]
+16:28:32  nskel     DEC32-B at .text+0x503A69: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     DEC32-C at .text+0x503B0C: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     PAIR-D at .text+0x503BE6: hi=45BA783CE4B5174D lo=3DC8D376D275B73D cipher=7872AD46AD9A9E90 -> 0000020376B9D2A0  [reads]
+16:28:32  nskel     decrypt chain: site at .text+0x503BE6  cipher from 0x20308F16108  -> 0x20376B9D2A0  vtable not in the image  |  NOT in the clear within 0x800 of a known object
+16:28:32  nskel     DEC32-D at .text+0x503C7B: cipher 1E3C783D from 0x204CABE9BC0 -> plain 3874110721 (0xE6EA3D01)  (not small)
+16:28:32  nskel     DEC32-E at .text+0x503D23: cipher 1E3C783D from 0x204CABE9BC0 -> plain 3874110721 (0xE6EA3D01)  (not small)
+16:28:32  nskel     PAIR-E at .text+0x503E08: hi=EE583DBF70832214 lo=EE583DBF70832214 cipher=0D06DA2E00891D81 -> 0000020376B9F9C0  [reads]
+16:28:32  nskel     bone records at 0x20502757210, 120 of 0x1C bytes:
+16:28:32  nskel      [ 0] par    -1 id B6C65665 | FFFF77000000000000001451010000000080B22F6556C6B6FFFFFFFF | f+4    0.000 39728447488.000    0.000    0.000   -0.000     -nan
+16:28:32  nskel      [ 1] par     0 id 22E53C03 | 000074000100010000D0C0050100000000803086033CE5226556C6B6 | f+4    0.000    0.000    0.000   -0.000    0.000   -0.000
+16:28:32  nskel      [ 2] par     1 id DED10611 | 01006800020002000974B33101000000008011511106D1DE033CE522 | f+4    0.000    0.000    0.000 39057358848.000 -7530872347742437376.000    0.000
+16:28:32  nskel      [ 3] par     2 id 530EC1CB | 020056000300030009A686FB0100000000005BAECBC10E531106D1DE | f+4    0.000 -1398270744182671415785000187449049088.000    0.000   -0.000 613136662528.000 -7530872347742437376.000
+16:28:32  nskel      [ 4] par     3 id 8F39FA4E | 030055000400040009003422010000000080D2F64EFA398FCBC10E53 | f+4    0.000    0.000    0.000 -2134723610784338312120448197853184.000   -0.000 613136662528.000
+16:28:32  nskel      [ 5] par     4 id 1630ABF4 | 040054000500050009DC9DC6010000000000E40CF4AB30164EFA398F | f+4    0.000 -20206.018    0.000    0.000    0.000   -0.000
+16:28:32  nskel      [ 7] par     6 id 6BB3F727 | 06001B0007002900037FF71D0100000000005D6E27F7B36BE54706F6 | f+4    0.000    0.000    0.000 17099046792629315047044153344.000 435129731310612598625402880.000 -680884739623771423199702816915456.000
+16:28:32  nskel      [ 8] par     7 id 7257A1AA | 0700170008002A00037F1290010000000000B227AAA1577227F7B36B | f+4    0.000   -0.000    0.000    0.000 4271021886134350906409084780544.000 435129731310612598625402880.000
+16:28:32  nskel      [ 9] par     8 id 75F94D30 | 0800150009002B0005D9FF3E0100000000803601304DF975AAA15772 | f+4    0.000    0.500    0.000    0.000 632054426887916964265108405485568.000 4271021886134350906409084780544.000
+16:28:32  nskel     pose data refused: model-joint-nonfinite-or-range, buffer 0x20502F14F50 count 120 joint-index 2
+16:28:32  nskel     PAIR-F at .text+0x50364D: hi=68442DE5F56B61B4 lo=41B88B9C74BFB438 cipher=29FCA0446172DF5C -> 000002051F5A0AB0  [reads]
+16:28:32  nskel     PAIR-G at .text+0x50384C: hi=14E7745C4A0C86A1 lo=2DD495078473A9A9 cipher=3933E350053EC758 -> 00000204CABE9850  [reads]
+16:28:32  nskel     DEC32-F at .text+0x50386F: cipher 26334622 from COMPONENT+0x1D0 -> plain 21431 (0x53B7)  (not small)
+16:28:32  nskel     PAIR-H at .text+0x50393B: hi=E480FFFFB9DCAACA lo=67AA116CE3A8FC4A cipher=832AEC8E17BB3C30 -> 00000204CABE9AB0  [reads]
+16:28:32  nskel     DEC32-G at .text+0x503A69: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     DEC32-H at .text+0x503B0C: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     PAIR-I at .text+0x503BE6: hi=45BA783CE4B5174D lo=3DC8D376D275B73D cipher=7872AD453FDEEFD0 -> 0000020308F64160  [reads]
+16:28:32  nskel     DEC32-I at .text+0x503C7B: cipher 1E3C783D from 0x204CABE9BC0 -> plain 3874110721 (0xE6EA3D01)  (not small)
+16:28:32  nskel     DEC32-J at .text+0x503D23: cipher 1E3C783D from 0x204CABE9BC0 -> plain 3874110721 (0xE6EA3D01)  (not small)
+16:28:32  nskel     PAIR-J at .text+0x503E08: hi=EE583DBF70832214 lo=EE583DBF70832214 cipher=0D06DA2E9ECD6E21 -> 0000020308F64660  [reads]
+16:28:32  nskel     PAIR-K at .text+0x50364D: hi=68442DE5F56B61B4 lo=41B88B9C74BFB438 cipher=29FCA0446172DF5C -> 000002051F5A0AB0  [reads]
+16:28:32  nskel     PAIR-L at .text+0x50384C: hi=14E7745C4A0C86A1 lo=2DD495078473A9A9 cipher=3933E350053EC758 -> 00000204CABE9850  [reads]
+16:28:32  nskel     DEC32-K at .text+0x50386F: cipher 26334628 from COMPONENT+0x1D0 -> plain 21437 (0x53BD)  (not small)
+16:28:32  nskel     PAIR-M at .text+0x50393B: hi=E480FFFFB9DCAACA lo=67AA116CE3A8FC4A cipher=832AEC8E17BB3C30 -> 00000204CABE9AB0  [reads]
+16:28:32  nskel     DEC32-L at .text+0x503A69: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     DEC32-M at .text+0x503B0C: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     PAIR-N at .text+0x503BE6: hi=45BA783CE4B5174D lo=3DC8D376D275B73D cipher=7872AD46AD9A9850 -> 0000020376B9D7E0  [reads]
+16:28:32  nskel     DEC32-N at .text+0x503C7B: cipher 1E3C783D from 0x204CABE9BC0 -> plain 3874110721 (0xE6EA3D01)  (not small)
+16:28:32  nskel     DEC32-O at .text+0x503D23: cipher 1E3C783D from 0x204CABE9BC0 -> plain 3874110721 (0xE6EA3D01)  (not small)
+16:28:32  nskel     PAIR-O at .text+0x503E08: hi=EE583DBF70832214 lo=EE583DBF70832214 cipher=0D06DA2E9ECD6761 -> 0000020308F63F20  [reads]
+16:28:32  nskel     PAIR-P at .text+0x50364D: hi=68442DE5F56B61B4 lo=41B88B9C74BFB438 cipher=29FCA0446172DF5C -> 000002051F5A0AB0  [reads]
+16:28:32  nskel     PAIR-Q at .text+0x50384C: hi=14E7745C4A0C86A1 lo=2DD495078473A9A9 cipher=3933E350053EC758 -> 00000204CABE9850  [reads]
+16:28:32  nskel     DEC32-P at .text+0x50386F: cipher 26334637 from COMPONENT+0x1D0 -> plain 21444 (0x53C4)  (not small)
+16:28:32  nskel     PAIR-R at .text+0x50428D: hi=10BC21A1CB07CB1D lo=FADDB2FE422F4410 cipher=EA6194A2C7EA168D -> 00000204CABE9980  [reads]
+16:28:32  nskel     DEC32-Q at .text+0x503A69: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     DEC32-R at .text+0x503B0C: cipher 8F1E3C3D from 0x204CABE9960 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     PAIR-S at .text+0x503BE6: hi=45BA783CE4B5174D lo=3DC8D376D275B73D cipher=7872AD46AD9A8B70 -> 0000020376B9E500  [reads]
+16:28:32  nskel     DEC32-S at .text+0x503C7B: cipher 8F1E3C3D from 0x204CABE9A90 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     DEC32-T at .text+0x503D23: cipher 8F1E3C3D from 0x204CABE9A90 -> plain 2014083329 (0x780C7901)  (not small)
+16:28:32  nskel     PAIR-T at .text+0x503E08: hi=F86C4B0E7FE8FCC5 lo=F86C4B0E7FE8FCC5 cipher=28E8BBE3ED2EBEA6 -> 0000020376B9C6C0  [reads]
+16:28:32  nskel     posed OK #1 -- entity 0x2051FE002F0 component 0x2051F5A0AB0 object 0x204CABE7830 input(obj+0xB8) 0x204CABE78E8 descriptor 0x204FF483300 joints 120 model-out 0x204F82BDA30
+16:28:32  nskel     KEYDUMP pair A: comp 0x204F8189DD0 cipher 29FCA04499B333BC
+16:28:32  nskel     PAIR-U at .text+0x50364D: hi=68442DE5F56B61B4 lo=41B88B9C74BFB438 cipher=29FCA04499B333BC -> 00000204F8189DD0  [reads]
+16:28:32  nskel     PAIR-V at .text+0x50384C: hi=14E7745C4A0C86A1 lo=2DD495078473A9A9 cipher=3933E3503682DD88 -> 00000204F81AB180  [reads]
+16:28:32  nskel     DEC32-U at .text+0x50386F: cipher 26359D45 from COMPONENT+0x1D0 -> plain 133330 (0x208D2)  (not small)
+16:28:32  nskel     PAIR-W at .text+0x50428D: hi=10BC21A1CB07CB1D lo=FADDB2FE422F4410 cipher=EA6194A2F14DDB9D -> 00000204F81ACC70  [reads]
+16:28:33  nskel     DEC32-V at .text+0x503A69: cipher AB21193E from 0x204F81AB290 -> plain 1541905408 (0x5BE79C00)  (not small)
+16:28:33  nskel     PAIR-X at .text+0x503EE6: hi=CC943CAC26C0BAD1 lo=C6557BC2BC00225E cipher=0AC1416B92DA6FDF -> 00000204F81AB2B0  [reads]
+16:28:33  nskel     DEC32-W at .text+0x503C7B: cipher 2DA51A3E from 0x204F81ACD80 -> plain 3596851968 (0xD6639B00)  (not small)
+16:28:33  nskel     PAIR-Y at .text+0x503F8D: hi=CC943CAC26C0BAD1 lo=C6557BC2BC00225E cipher=0AC1416B92DA552F -> 00000204F81ACDA0  [reads]
+16:28:33  nskel     Reflex character IS the character: class rva 0x145C0370, abstraction +0xB8, component +0x20 (pool +0x2D0, descriptor +0x8), position +0x70, facing from the cfg offset -- derived from 8 character(s), no entity component array needed
+16:28:33  nskel     layout resolved on attempt 1
+16:28:33  nskel     0 of 16 character(s) posed | 371 step(s), 150 read(s) last run | not posed: 16 unbound
+16:28:33  nskel     character 0x204CABE7830 bound to itself (it IS the Reflex object): component 0x2051F5A0AB0, descriptor 0x204FF483300, 120 joints
+16:28:33  nskel     PAIR-Z at .text+0x50364D: hi=68442DE5F56B61B4 lo=41B88B9C74BFB438 cipher=29FCA0446172DF5C -> 000002051F5A0AB0  [reads]
+16:28:33  nskel     DEC32-X at .text+0x50386F: cipher 26334660 from COMPONENT+0x1D0 -> plain 21493 (0x53F5)  (not small)
+16:28:33  nskel     LABEL-A p1: ent 0x0 comp 0x2051F5A0AB0 rchar 0x204CABE7830 desc 0x204FF483300 joints 120 -> palette 0x204F8339960
+16:28:33  nskel     2 character(s) could not bind to themselves (no descriptor behind +0x20 yet -- dead, spawning or not animated)
+16:28:33  nskel     LABEL-B p1: ent 0x0 comp 0x2051F5A0AB0 rchar 0x204CABE7830 desc 0x204FF483300 joints 120 -> palette 0x20503363940
+16:28:33  nskel     LABEL-C p1: ent 0x0 comp 0x204F8189DD0 rchar 0x204F8190680 desc 0x204F816A040 joints 191 -> palette 0x204F81ACDA0
+16:28:33  nskel     LABEL-D p1: ent 0x0 comp 0x205050E8EA0 rchar 0x205050FC6B0 desc 0x204FF483300 joints 120 -> palette 0x204FFCD9CA0
+16:28:33  nskel     bodies: 15 with a human skeleton, 15 weapon(s) (not drawn), 3 with no skeleton (drones, labelled after 1500 ms) of 33 CHARACTER object(s)
+16:28:33  nskel     LABEL-E p1: ent 0x0 comp 0x2051A4DBBC0 rchar 0x205065B3DA0 desc 0x204FF483300 joints 120 -> palette 0x2050615B9E0
+16:28:33  nskel     LABEL-F p1: ent 0x0 comp 0x204F8189DD0 rchar 0x204F8190680 desc 0x204F816A040 joints 191 -> palette 0x204F81ACDA0
+16:28:33  nskel     LABEL-G p1: ent 0x0 comp 0x205050E8EA0 rchar 0x205050FC6B0 desc 0x204FF483300 joints 120 -> palette 0x204FFC6D040
+16:28:33  nskel     LABEL-H p1: ent 0x0 comp 0x2051A4DBBC0 rchar 0x205065B3DA0 desc 0x204FF483300 joints 120 -> palette 0x20487B04FF0
+16:28:33  nskel     LABEL-I p2: ent 0x0 comp 0x205207780A0 rchar 0x2050EB282D0 desc 0x204FF483300 joints 120 -> palette 0x204FFD170A0
+16:28:33  nskel     LABEL-J p2: ent 0x0 comp 0x2051FB0D0E0 rchar 0x2051A19C830 desc 0x204FF483300 joints 120 -> palette 0x204675DDDB0
+16:28:34  nskel     LABEL-K p2: ent 0x0 comp 0x2051FF4CE60 rchar 0x2051A1C5B10 desc 0x204FF483300 joints 120 -> palette 0x204FFD8AE50
+16:28:34  nskel     LABEL-L p2: ent 0x0 comp 0x2050EB1E590 rchar 0x2051A4A5EC0 desc 0x204FF483300 joints 120 -> palette 0x204CAB96B00
+16:28:34  nskel     LABEL-M p2: ent 0x0 comp 0x2051FC10960 rchar 0x2051A603290 desc 0x204FF483300 joints 120 -> palette 0x2046751DB50
+16:28:34  nskel     LABEL-N p2: ent 0x0 comp 0x205065BF9D0 rchar 0x2051FA2D710 desc 0x204FF483300 joints 120 -> palette 0x204F833BA90
+16:28:34  nskel     decrypt chain: site at .text+0x50384C  cipher from COMPONENT+0xE8  -> OBJECT+0x280  vtable rva 0x99B3E4FE809CB10, no section  |  NOT in the clear within 0x800 of a known object
+16:28:34  nskel     LABEL-O p2: ent 0x0 comp 0x2051F8BCE20 rchar 0x2051FA5D830 desc 0x204FF483300 joints 120 -> palette 0x204F82C1C90
+16:28:34  nskel     LABEL-P p2: ent 0x0 comp 0x205065F3DD0 rchar 0x2051FBFCFC0 desc 0x204FF483300 joints 120 -> palette 0x20507544740
+16:28:34  nskel     LABEL-Q p2: ent 0x0 comp 0x2051F9C60B0 rchar 0x2051FDA6670 desc 0x204FF483300 joints 120 -> palette 0x205051C0ED0
+16:28:34  nskel     LABEL-R p2: ent 0x0 comp 0x205018FE400 rchar 0x2051FE472A0 desc 0x204FF483300 joints 120 -> palette 0x20501589DB0
+16:28:34  nskel     LABEL-S p2: ent 0x0 comp 0x2051F5A0AB0 rchar 0x204CABE7830 desc 0x204FF483300 joints 120 -> palette 0x204FFBF5B60
+16:28:34  nskel     LABEL-T p2: ent 0x0 comp 0x204F8189DD0 rchar 0x204F8190680 desc 0x204F816A040 joints 191 -> palette 0x204F81ACDA0
+16:28:34  nskel     LABEL-U p2: ent 0x0 comp 0x205050E8EA0 rchar 0x205050FC6B0 desc 0x204FF483300 joints 120 -> palette 0x204FEF81FE0
+16:28:34  nskel     LABEL-V p2: ent 0x0 comp 0x2051A4DBBC0 rchar 0x205065B3DA0 desc 0x204FF483300 joints 120 -> palette 0x2050761C980
+16:28:34  nskel     LABEL-W p2: ent 0x0 comp 0x205207780A0 rchar 0x2050EB282D0 desc 0x204FF483300 joints 120 -> palette 0x204FFCAB400
+16:28:34  nskel     LABEL-X p2: ent 0x0 comp 0x2051FB0D0E0 rchar 0x2051A19C830 desc 0x204FF483300 joints 120 -> palette 0x2046751DB50
+16:28:34  view-scan camera poll: 213 read(s)/s, 34 of them a new view | failed reads 0, no-block ticks 517, current block 0x2043216CD70
+16:28:35  overlay   DRIVER reads: 43939/s total | ent-cache(25872) 17190/s avg 45B, nskel-pose(26580) 6158/s avg 395B, native-info(25856) 3991/s avg 23B, entlist-tick(26124) 3382/s avg 1024B, entlist-heap(26244) 3109/s avg 211158B, entlist-owner(26248) 2393/s avg 246718B, entlist-repoll(26120) 2283/s avg 32B, ent-sweep(26300) 1911/s avg 210959B, unnamed(26136) 985/s avg 276987B, nskel-root(26588) 914/s avg 32B, nskel-rebind(26576) 796/s avg 267B, cam-poll(25876) 426/s avg 256B, nskel-class(26128) 291/s avg 148B, havok-world(26132) 107/s avg 6143B
+16:28:35  framepace game unfocused: 80 attempts, 80 submitted, 0 GPU-busy; average wait 6.41 ms, CPU 0.16 ms, Present 0.14 ms (max 0.21); nonblocking enabled, latency wait active (9 timeouts, 0 recoveries total); compositor 6.12 ms/wait, buffer 0.03 ms/wait (max 0.48, including retries); frame limit 2
+16:28:35  framepace game focused: 478 attempts, 478 submitted, 0 GPU-busy; average wait 5.73 ms, CPU 0.14 ms, Present 0.18 ms (max 0.54); nonblocking enabled, latency wait active (9 timeouts, 0 recoveries total); compositor 5.72 ms/wait, buffer 0.04 ms/wait (max 0.74, including retries); frame limit 2
+16:28:35  entlist   dead at (-0.5 -16.4 4.6): its skeleton stopped being posed -- GUESS (hp -2/-1)
+16:28:36  entlist   revived at (-0.5 -16.4 4.6)
+16:28:36  native    module layout FROM DATA on component vtable rva 0x145330F0: checksum +0x1D8, primary +0x190, list +0xD0/+0xD8, signature +0x74 (holds on 5 bodies, names a known operator on 1) (886 ms)
+16:28:38  nskel     14 of 14 character(s) posed | 462 step(s), 190 read(s) last run
+16:28:38  nskel     fingers: 140 live chains on 14/14 posed character(s), 0 with measured tips
+16:28:38  nskel     feet: 28/28 live ankle-to-toe joint pairs
