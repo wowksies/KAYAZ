@@ -1,33 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Icon, Modal } from './UI';
+import { Icon } from './UI';
 import { discordProfile, discordUsername } from './discord';
 
 export function ProjectMedia({item, priority=false}) {
-  const [expanded, setExpanded] = useState(false);
   const {src, width, height, alt, caption, video} = item;
-  useEffect(()=>{
-    if (!expanded) return;
-    const close = ()=>setExpanded(false);
-    window.addEventListener('hashchange', close);
-    return ()=>window.removeEventListener('hashchange', close);
-  },[expanded]);
   return <figure className="capture">
     {video
       ? <video src={src} width={width} height={height} aria-label={alt} controls playsInline preload="metadata"/>
-      : <button className="enlarge" aria-label={'Enlarge ' + alt} aria-haspopup="dialog"
-          onClick={()=>setExpanded(true)}>
-          <img src={src} alt={alt} width={width} height={height}
-            loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/>
-          <span><Icon name="expand" size={17}/></span>
-        </button>}
+      : <img src={src} alt={alt} width={width} height={height}
+          loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'}/>}
     <figcaption>{caption}</figcaption>
-    {expanded && <Modal label={alt} className="lightbox" close={()=>setExpanded(false)}>
-      <div className="lightbox-caption">
-        <span>{caption}</span>
-        <a href={src} target="_blank" rel="noopener noreferrer">Full size <Icon name="up" size={14}/></a>
-      </div>
-      <img src={src} alt={alt}/>
-    </Modal>}
   </figure>;
 }
 

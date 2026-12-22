@@ -9,7 +9,7 @@ export function Icon({name,size=20}) {
   const lines = {
     down:'M12 3v18M5 14l7 7 7-7',
     up:'M5 19 19 5M6 5h13v13', next:'M3 12h17M13 5l7 7-7 7', back:'M21 12H4M11 5l-7 7 7 7',
-    close:'M5 5l14 14m0-14L5 19', expand:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',
+    close:'M5 5l14 14m0-14L5 19',
     copy:'M9 9h12v12H9zM15 5V3H3v12h2',
     check:'M4 13l5 5L20 6',
     aimbot:'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 1v6m0 10v6M1 12h6m10 0h6M12 12h.01',
