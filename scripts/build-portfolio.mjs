@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import {projects} from '../src/portfolio/projects.js';
+import {discordProfile} from '../src/portfolio/discord.js';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 
 await build({
@@ -28,13 +29,32 @@ const cssVersion=await assetVersion('app.css');
 
 // Each URL has a static entry point. Reloads and bookmarked pages need no redirect.
 const pages = [
-  ['', 'KAYAZ','Explore KAYAZ projects, profile and R6 External.'],
+  ['', 'KAYAZ','Explore KAYAZ’s projects and profile.'],
   ['profile/','Profile · KAYAZ','KAYAZ’s profile, current activity and social links.'],
   ['projects/','Projects · KAYAZ','Explore KAYAZ’s projects and screenshots.'],
-  ...projects.map(({path,name,description})=>[path.slice(1)+'/',name+' · KAYAZ',description]),
-  ['external/','R6 External · KAYAZ','KAYAZ R6 External private access and application information.']
+  ...projects.map(project=>[project.path.slice(1)+'/',project.name+' · KAYAZ',project.description,project])
 ];
-for (const [dir,title,description] of pages) {
+
+function fallback(dir, project) {
+  if (dir==='projects/') {
+    return projects.map(item=>`<p><a href="${item.path}">${item.name}</a> · ${item.kind}</p>`).join('\n    ');
+  }
+  if (!project) return '';
+  const lines = [`<p>${project.description}</p>`];
+  if (project.sellSource) lines.push(`<p><a href="${discordProfile}">Contact on Discord</a></p>`);
+  if (project.link) lines.push(`<p><a href="${project.link}">View on GitHub</a></p>`);
+  for (const {name,groups} of project.features || []) {
+    const sections = Object.entries(groups).map(([label,rows])=>{
+      const items = rows.map(row=>`<li>${row.join(' · ')}</li>`);
+      return `<h3>${label}</h3><ul>${items.join('')}</ul>`;
+    });
+    lines.push(`<details><summary>${name}</summary>${sections.join('')}</details>`);
+  }
+  for (const item of project.media) lines.push(`<p><a href="${item.src}">${item.alt}</a></p>`);
+  return lines.join('\n    ');
+}
+
+for (const [dir,title,description,project] of pages) {
   if(dir) await mkdir(dir,{recursive:true});
   await writeFile(dir+'index.html', `<!doctype html>
 <html lang="en">
@@ -51,9 +71,9 @@ for (const [dir,title,description] of pages) {
 </head>
 <body>
   <div id="root"></div>
-  <noscript><h1>KAYAZ</h1>
-    <a href="/external/access">R6 External</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/wowksies">GitHub</a>
-  </noscript>
+  <noscript><div class="fallback"><h1>${title}</h1>${fallback(dir,project)}
+    <nav><a href="/">Home</a> · <a href="/projects">Projects</a> · <a href="/profile">Profile</a> · <a href="/privacy">Privacy</a> · <a href="${discordProfile}">Discord</a> · <a href="https://github.com/wowksies">GitHub</a></nav>
+  </div></noscript>
 </body>
 </html>
 `);
