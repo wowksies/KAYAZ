@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
 import '../tech-text';
 import RefineFrame from './RefineFrame';
+import { discordId, discordProfile } from './discord';
 
-const discordId = '747411610389446747';
 const statusNames = { online: 'Online', idle: 'Idle', dnd: 'Do not disturb', offline: 'Offline' };
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Dublin', hour:'2-digit', minute:'2-digit' });
 
@@ -125,7 +125,7 @@ function Activity({info,status,Icon}) {
     const id=setInterval(()=>setNow(Date.now()),1000);
     return ()=>clearInterval(id);
   },[start,end]);
-  return <a className="activity" href={'https://discord.com/users/'+discordId} target="_blank" rel="noopener noreferrer">
+  return <a className="activity" href={discordProfile} target="_blank" rel="noopener noreferrer">
     <span className="activity-icon">{song || game ? <Glyph name={song?'song':'game'} size={26}/> : <Icon name="Discord" size={25}/>}</span>
     <span className="activity-text">
       <small>{song?'Listening on Spotify':game?'Playing':'Discord'}</small>

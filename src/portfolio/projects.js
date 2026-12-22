@@ -1,13 +1,24 @@
+import { r6Features } from './r6-features.js';
+
 // The site and the static page builder share these routes and titles.
 export const projects = [
   {
-    name: 'KAYAZ R6 Ext/Int',
+    name: 'KAYAZ R6 External',
     path: '/projects/r6',
     category: 'Rainbow Six Siege',
-    kind: 'Private access',
-    description: 'The external build uses a driver for read-only access. I can adapt it into an internal build for features like character dances and chams.',
-    access: '/external',
+    kind: 'Source code for sale',
+    description: 'Customize aim, ESP, radar and fully external model chams. Message me on Discord to buy the source code.',
+    features: r6Features,
+    sellSource: true,
     media: [
+      { src: '/projects/r6/chams/lobby.webp', ratio: 1919 / 1079, alt: 'Pink model chams in the first-floor lobby' },
+      { src: '/projects/r6/chams/kitchen.webp', alt: 'Blue model chams behind the kitchen corridor wall' },
+      { src: '/projects/r6/chams/farmlands.webp', alt: 'Green model chams at several distances in the Farmlands camera view' },
+      { src: '/projects/r6/chams/operator.webp', alt: 'Close-up of blue model chams on the operator screen' },
+      { src: '/projects/r6/chams/corridor.webp', alt: 'Pink model chams in the security corridor' },
+      { src: '/projects/r6/chams/exterior.webp', alt: 'Full-length view of light blue model chams outside' }
+    ],
+    earlierMedia: [
       { src: '/projects/r6int1.webp', ratio: 1600 / 1029, alt: 'Gold wireframe effect in the shooting range' },
       { src: '/projects/r6-gameplay.mp4', alt: 'R6 gameplay and character dances', video: true },
       { src: '/projects/r6-menu.png', alt: 'KAYAZ settings menu in the shooting range' },

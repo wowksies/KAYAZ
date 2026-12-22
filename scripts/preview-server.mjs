@@ -11,6 +11,7 @@ import path from 'node:path';
 
 const root = process.cwd();
 const port = Number(process.argv[2]) || 8103;
+const host = process.argv[3] || '127.0.0.1';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -29,8 +30,12 @@ const TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  let pathname;
-  try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
+  let pathname, search;
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    pathname = decodeURIComponent(url.pathname);
+    search = url.search;
+  }
   catch { res.writeHead(400); res.end('Bad request'); return; }
   // Development preview must not publish credentials, Git metadata or session logs.
   const parts = pathname.split('/');
@@ -38,6 +43,11 @@ const server = http.createServer((req, res) => {
       /^\/(logs|scripts|src|node_modules|local)(\/|$)/i.test(pathname) ||
       /(?:package(?:-lock)?\.json|firebase\.rules\.json|vercel\.json|serviceAccount[^/]*\.json)$/i.test(pathname)) {
     res.writeHead(404); res.end('Not found'); return;
+  }
+  if (/^\/external(\/|$)/.test(pathname)) {
+    res.writeHead(308, { location: '/projects/r6' + search });
+    res.end();
+    return;
   }
   if (pathname === '/api/redeem') {
     res.writeHead(503, { 'content-type': TYPES['.json'], 'cache-control': 'no-store' });
@@ -60,8 +70,7 @@ const server = http.createServer((req, res) => {
   try {
     if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   } catch {
-    if (pathname === '/external/access') file += '.html';
-    else if (!path.extname(file)) file = path.join(file, 'index.html');
+    if (!path.extname(file)) file = path.join(file, 'index.html');
   }
 
   fs.readFile(file, (error, data) => {
@@ -75,4 +84,4 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(port, '127.0.0.1', () => console.log(`preview: http://127.0.0.1:${port} (serving ${root})`));
+server.listen(port, host, () => console.log(`preview: http://${host}:${port} (serving ${root})`));

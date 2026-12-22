@@ -9,14 +9,16 @@ import Sound from './Sound';
 import Backdrop from './Backdrop';
 import Profile from './Profile';
 import {projects} from './projects';
-import brands from './brands.json';
+import {discordProfile} from './discord';
+import {Icon, Modal} from './UI';
+import {ProjectGallery, ProjectOptions} from './ProjectDetails';
 import './style.css';
 
-const pages = { '/': 'Home', '/projects':'Projects', '/profile':'Profile', '/external':'R6 External' };
+const pages = { '/': 'Home', '/projects':'Projects', '/profile':'Profile' };
 for (const project of projects) pages[project.path]=project.name;
 const socials = {
   Github: ['GitHub', 'https://github.com/wowksies'],
-  Discord: ['Discord', 'https://discord.com/users/747411610389446747'],
+  Discord: ['Discord', discordProfile],
   Tiktok: ['TikTok', 'https://www.tiktok.com/@k.a.yaz']
 };
 
@@ -40,20 +42,6 @@ function Link({to,children,...rest}) {
   return <a href={to} onClick={navigate} {...rest}>{children}</a>;
 }
 
-function Icon({name,size=20}) {
-  if (brands[name]) {
-    const [w,h,d] = brands[name];
-    return <svg width={size} height={size} viewBox={'0 0 '+w+' '+h} fill="currentColor" aria-hidden="true"><path d={d}/></svg>;
-  }
-  const lines = {
-    play:'M6 4v16l13-8Z',
-    up:'M5 19 19 5M6 5h13v13', next:'M3 12h17M13 5l7 7-7 7', back:'M21 12H4M11 5l-7 7 7 7',
-    close:'M5 5l14 14m0-14L5 19', lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3'
-  };
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={lines[name]}/></svg>;
-}
-
 function SocialLinks({expanded=false}) {
   return <div className={expanded?'connections':'socials'}>
     {Object.entries(socials).map(([name,[label,url]]) => <a key={name}
@@ -63,27 +51,11 @@ function SocialLinks({expanded=false}) {
   </div>;
 }
 
-function Modal({label,close,children,onKeyDown}) {
-  const ref = useRef(null);
-  useEffect(()=>{
-    const dialog=ref.current;
-    dialog.showModal();
-    return ()=>dialog.close();
-  },[]);
-  return <dialog onKeyDown={onKeyDown} ref={ref} aria-label={label} onCancel={close} onClick={e=>{if(e.target===ref.current) close()}}>
-    <div className="dialog-content">
-      <button className="circle dismiss" onClick={close} aria-label="Close"><Icon name="close"/></button>
-      {children}
-    </div>
-  </dialog>;
-}
-
 // Draw at the menu's native size. The cutouts remain transparent over the glass.
 const menuGlyphs = {
   home: 'M2 9.7a2 2 0 0 1 .75-1.56L10.4 2.2a2.6 2.6 0 0 1 3.2 0l7.65 5.94A2 2 0 0 1 22 9.7v9.55A2.75 2.75 0 0 1 19.25 22H15v-7.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1V22H4.75A2.75 2.75 0 0 1 2 19.25Z',
   folder: 'M1 7.5V6a3 3 0 0 1 3-3h4.1c1 0 1.5.22 2.18.92L12.36 6H20c1.25 0 2.17.56 2.67 1.5ZM1 9.3H23V18a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3Z',
-  person: 'M17.25 6.75a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 1 1 10.5 0ZM2.6 20.25c.5-4.1 4.32-6.55 9.4-6.55s8.9 2.45 9.4 6.55A1.57 1.57 0 0 1 19.8 22H4.2a1.57 1.57 0 0 1-1.6-1.75Z',
-  gamepad: 'M7 4.5h10c3 0 4.55 2.1 5.25 5.5l1.18 6.04c.7 3.69-3.1 5.42-5.52 2.86L15.2 16H8.8l-2.71 2.9c-2.42 2.56-6.22.83-5.52-2.86L1.75 10C2.45 6.6 4 4.5 7 4.5Zm-.6 3.1v2.05H4.35v1.9H6.4v2.05h1.9v-2.05h2.05v-1.9H8.3V7.6Zm10.55 1.45a1.33 1.33 0 1 0 2.66 0 1.33 1.33 0 1 0-2.66 0Zm-3.1 3.1a1.33 1.33 0 1 0 2.66 0 1.33 1.33 0 1 0-2.66 0Z'
+  person: 'M17.25 6.75a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 1 1 10.5 0ZM2.6 20.25c.5-4.1 4.32-6.55 9.4-6.55s8.9 2.45 9.4 6.55A1.57 1.57 0 0 1 19.8 22H4.2a1.57 1.57 0 0 1-1.6-1.75Z'
 };
 
 function MenuGlyph({name}) {
@@ -97,8 +69,7 @@ const destinations = [{
   children:[
     {label:'Home', value:'/', icon:<MenuGlyph name="home"/>},
     {label:'Projects', value:'/projects', icon:<MenuGlyph name="folder"/>},
-    {label:'Profile', value:'/profile', icon:<MenuGlyph name="person"/>},
-    {label:'R6 External', value:'/external', icon:<MenuGlyph name="gamepad"/>}
+    {label:'Profile', value:'/profile', icon:<MenuGlyph name="person"/>}
   ]
 }];
 
@@ -169,7 +140,7 @@ function Home({reduced}) {
     <Wordmark reduced={reduced}/>
     <div className="actions">
       <Link to="/projects" className="action primary">View projects <Icon name="next" size={18}/></Link>
-      <Link to="/external" className="action glass">R6 External <Icon name="up" size={17}/></Link>
+      <Link to="/profile" className="action glass">View profile <Icon name="up" size={17}/></Link>
     </div>
   </section>;
 }
@@ -196,47 +167,17 @@ function Projects({reduced}) {
 }
 
 function ProjectPage({project,reduced}) {
-  const {media,name,category,kind,description,access,link}=project;
-  const [index,show]=useState(0);
-  const item=media[index];
+  const {media,name,category,kind,description,link}=project;
   const multiple=media.length>1;
-  function step(n) { show(i=>(i+media.length+n)%media.length); }
-  useEffect(()=>{
-    if(media.length<2) return;
-    function onKey(event) {
-      if(event.altKey || event.ctrlKey || event.metaKey || !event.target.closest('main') || event.target.closest('video')) return;
-      if(event.key==='ArrowRight') step(1);
-      if(event.key==='ArrowLeft') step(-1);
-    }
-    document.addEventListener('keydown',onKey);
-    return ()=>document.removeEventListener('keydown',onKey);
-  },[media]);
-  const viewer = <div className="viewer">
-    {item.video
-      ? <video key={item.src} src={item.src} aria-label={item.alt} controls playsInline preload="metadata"/>
-      : <img key={item.src} src={item.src} alt={item.alt}/>}
-  </div>;
-  const controls = multiple && <div className="slides" role="group" aria-label="Gallery controls">
-    <button className="circle" aria-label="Previous media" onClick={()=>step(-1)}><Icon name="back" size={17}/></button>
-    {media.map((entry,i)=><button key={entry.src} className="preview" aria-label={entry.alt} title={entry.alt}
-        aria-pressed={i===index} onClick={()=>show(i)}>
-      {entry.video ? <span className="clip-mark"><Icon name="play" size={14}/>0:29</span> : <img src={entry.src} alt=""/>}
-    </button>)}
-    <button className="circle" aria-label="Next media" onClick={()=>step(1)}><Icon name="next" size={17}/></button>
-  </div>;
   return <section className={multiple?"project-page showcase":"project-page"} aria-label={name}>
     <Link className="back-projects" to="/projects"><Icon name="back" size={17}/>All projects</Link>
     <div className="project-body">
-      <div className="gallery" aria-label="Project media" role="group">
-        {viewer}
-        {controls}
-        <span className="media-status" role="status">{index+1} of {media.length}. {item.alt}</span>
-      </div>
+      <ProjectGallery project={project}/>
       <div className="meta">
         <p className="category">{category} <span>·</span> {kind}</p>
         <h1>{reduced ? name : <BlurText trigger="load" text={name} animateBy="words" delay={70} stepDuration={.24} distance={14}/>}</h1>
         <p className="description">{description}</p>
-        {access && <Link className="action primary" to={access}>Private access <Icon name="next" size={18}/></Link>}
+        <ProjectOptions project={project}/>
         {link && <a className="action glass" href={link} target="_blank" rel="noopener noreferrer">View on GitHub <Icon name="up" size={17}/></a>}
       </div>
     </div>
@@ -311,22 +252,17 @@ function App(){
   return <>
     {covered && <Intro onReveal={reveal}/>}
     <div inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':project?'projects':page.slice(1))}>
-    {page!=='/external' && <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>}
+    <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>
     <Header page={project?'/projects':page} reduced={reduced} contact={()=>setContact(true)}/>
     <main key={page} ref={content} tabIndex={-1}>
       {page==='/' && !covered && <Home reduced={reduced}/>}
       {page==='/projects' && <Projects reduced={reduced}/>}
       {project && <ProjectPage project={project} reduced={reduced}/>}
       {page==='/profile' && <Profile {...{reduced,Link,SocialLinks,Icon}}/>}
-      {page==='/external' && <iframe title="KAYAZ R6 External" key={String(reduced)} src={reduced?'/external/access?motion=off':'/external/access?motion=on'}/>}
     </main>
     <footer>
-      {page!=='/profile' && page!=='/external' && <SocialLinks/>}
+      {page!=='/profile' && <SocialLinks/>}
       <a className="privacy" href="/privacy">Privacy</a>
-      {page==='/external' && <>
-        <a className="privacy" href="/privacy#cookies">Cookies</a>
-        <a className="privacy" href="https://discord.gg/PTTXK2x3VQ" target="_blank" rel="noopener noreferrer">Support</a>
-      </>}
       <Sound reduced={reduced}/>
     </footer>
     {contact && <Modal label="Get in touch" close={()=>setContact(false)}>
