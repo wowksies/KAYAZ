@@ -35,6 +35,13 @@ const pages = [
   ...projects.map(project=>[project.path.slice(1)+'/',project.name+' · KAYAZ',project.description,project])
 ];
 
+function fallbackMedia({src, width, height, alt, caption, video}) {
+  const media = video
+    ? `<video src="${src}" width="${width}" height="${height}" aria-label="${alt}" controls playsinline preload="metadata"></video>`
+    : `<a href="${src}"><img src="${src}" width="${width}" height="${height}" alt="${alt}" loading="lazy"></a>`;
+  return `<figure>${media}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+}
+
 function fallback(dir, project) {
   if (dir==='projects/') {
     return projects.map(item=>`<p><a href="${item.path}">${item.name}</a> · ${item.kind}</p>`).join('\n    ');
@@ -43,14 +50,18 @@ function fallback(dir, project) {
   const lines = [`<p>${project.description}</p>`];
   if (project.sellSource) lines.push(`<p><a href="${discordProfile}">Contact on Discord</a></p>`);
   if (project.link) lines.push(`<p><a href="${project.link}">View on GitHub</a></p>`);
-  for (const {name,groups} of project.features || []) {
+  lines.push(fallbackMedia(project.cover));
+  if (project.features) {
+    const links = project.features.map(({id,name})=>`<a href="#${id}">${name}</a>`);
+    lines.push(`<nav aria-label="Project features">${links.join(' · ')}</nav>`);
+  }
+  for (const {id,name,summary,groups,media} of project.features || []) {
     const sections = Object.entries(groups).map(([label,rows])=>{
       const items = rows.map(row=>`<li>${row.join(' · ')}</li>`);
       return `<h3>${label}</h3><ul>${items.join('')}</ul>`;
     });
-    lines.push(`<details><summary>${name}</summary>${sections.join('')}</details>`);
+    lines.push(`<section id="${id}"><h2>${name}</h2>${summary ? `<p>${summary}</p>` : ''}${sections.join('')}${media.map(fallbackMedia).join('')}</section>`);
   }
-  for (const item of project.media) lines.push(`<p><a href="${item.src}">${item.alt}</a></p>`);
   return lines.join('\n    ');
 }
 
