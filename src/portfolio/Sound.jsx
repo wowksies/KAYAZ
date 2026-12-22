@@ -74,10 +74,18 @@ export default function Sound({reduced}) {
       if(event.type==='keydown' && (event.repeat || event.ctrlKey || event.altKey || event.metaKey)) return;
       start(selected.current);
     };
+    const pauseForVideo=event=>{
+      if(!(event.target instanceof HTMLVideoElement) || event.target.muted) return;
+      pending.current=false;
+      ++requestId.current;
+      audio.pause();
+    };
     start(index);
+    document.addEventListener('play',pauseForVideo,true);
     window.addEventListener('click',retry,true);
     window.addEventListener('keydown',retry,true);
     return ()=>{
+      document.removeEventListener('play',pauseForVideo,true);
       window.removeEventListener('click',retry,true);
       window.removeEventListener('keydown',retry,true);
       ++requestId.current;

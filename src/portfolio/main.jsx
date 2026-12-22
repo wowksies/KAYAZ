@@ -11,8 +11,9 @@ import Profile from './Profile';
 import {projects} from './projects';
 import {discordProfile} from './discord';
 import {Icon, Modal} from './UI';
-import {ProjectGallery, ProjectOptions} from './ProjectDetails';
+import {ProjectMedia, ProjectOptions, ProjectFeatures} from './ProjectDetails';
 import './style.css';
+import './ProjectDetails.css';
 
 const pages = { '/': 'Home', '/projects':'Projects', '/profile':'Profile' };
 for (const project of projects) pages[project.path]=project.name;
@@ -150,8 +151,8 @@ function Projects({reduced}) {
     <h1>{reduced ? "Projects" : <BlurText text="Projects" trigger="load" animateBy="letters" delay={30} stepDuration={0.19} distance={14}/>}</h1>
     <div className="project-list">
       {projects.map(item=>{
-        const {src:art,ratio}=item.media[0];
-        return <Link key={item.path} className="project" to={item.path} style={{'--cover-ratio':ratio}}>
+        const {src:art,width,height}=item.cover;
+        return <Link key={item.path} className="project" to={item.path} style={{'--cover-ratio':width/height}}>
           <div className="thumbnail">
             {reduced ? <img src={art} alt=""/> :
               <TiltedCard imageSrc={art} altText="" containerHeight="100%" containerWidth="100%" imageHeight="100%"
@@ -167,12 +168,12 @@ function Projects({reduced}) {
 }
 
 function ProjectPage({project,reduced}) {
-  const {media,name,category,kind,description,link}=project;
-  const multiple=media.length>1;
-  return <section className={multiple?"project-page showcase":"project-page"} aria-label={name}>
+  const {cover,features,name,category,kind,description,link}=project;
+  return <section className={features?"project-page showcase":"project-page"} aria-label={name}>
     <Link className="back-projects" to="/projects"><Icon name="back" size={17}/>All projects</Link>
     <div className="project-body">
-      <ProjectGallery project={project}/>
+      {features ? <ProjectMedia item={cover} priority/> :
+        <div className="viewer"><img src={cover.src} alt={cover.alt}/></div>}
       <div className="meta">
         <p className="category">{category} <span>·</span> {kind}</p>
         <h1>{reduced ? name : <BlurText trigger="load" text={name} animateBy="words" delay={70} stepDuration={.24} distance={14}/>}</h1>
@@ -181,6 +182,7 @@ function ProjectPage({project,reduced}) {
         {link && <a className="action glass" href={link} target="_blank" rel="noopener noreferrer">View on GitHub <Icon name="up" size={17}/></a>}
       </div>
     </div>
+    {features && <ProjectFeatures features={features}/>}
   </section>;
 }
 
@@ -251,7 +253,7 @@ function App(){
 
   return <>
     {covered && <Intro onReveal={reveal}/>}
-    <div inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':project?'projects':page.slice(1))}>
+    <div id="top" inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':project?'projects':page.slice(1))}>
     <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>
     <Header page={project?'/projects':page} reduced={reduced} contact={()=>setContact(true)}/>
     <main key={page} ref={content} tabIndex={-1}>
