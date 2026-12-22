@@ -35,11 +35,12 @@ const pages = [
   ...projects.map(project=>[project.path.slice(1)+'/',project.name+' · KAYAZ',project.description,project])
 ];
 
-function fallbackMedia({src, width, height, alt, caption, video}) {
+function fallbackMedia({src, width, height, alt, caption, video, linkToFile}) {
   const media = video
     ? `<video src="${src}" width="${width}" height="${height}" aria-label="${alt}" controls playsinline preload="metadata"></video>`
-    : `<a href="${src}"><img src="${src}" width="${width}" height="${height}" alt="${alt}" loading="lazy"></a>`;
-  return `<figure>${media}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+    : `<img src="${src}" width="${width}" height="${height}" alt="${alt}" loading="lazy">`;
+  const content = linkToFile ? `<a href="${src}">${media}</a>` : media;
+  return `<figure>${content}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
 function fallback(dir, project) {
@@ -50,7 +51,7 @@ function fallback(dir, project) {
   const lines = [`<p>${project.description}</p>`];
   if (project.sellSource) lines.push(`<p><a href="${discordProfile}">Contact on Discord</a></p>`);
   if (project.link) lines.push(`<p><a href="${project.link}">View on GitHub</a></p>`);
-  lines.push(fallbackMedia(project.cover));
+  lines.push(fallbackMedia({...project.cover, linkToFile: !project.features}));
   if (project.features) {
     const links = project.features.map(({id,name})=>`<a href="#${id}">${name}</a>`);
     lines.push(`<nav aria-label="Project features">${links.join(' · ')}</nav>`);
