@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import '../tech-text';
 import RefineFrame from './RefineFrame';
 import { discordId, discordProfile } from './discord';
+import { activityArt, applicationIcons } from './activity-art';
 
 const statusNames = { online: 'Online', idle: 'Idle', dnd: 'Do not disturb', offline: 'Offline' };
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Dublin', hour:'2-digit', minute:'2-digit' });
@@ -27,7 +28,7 @@ function usePresence() {
       const limit = setTimeout(() => request.abort(), 6500);
       try {
         const response = await fetch('https://api.lanyard.rest/v1/users/' + discordId, {
-          signal: request.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
+          signal: request.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
         });
         if (!response.ok) throw Error();
         const {data} = await response.json();
@@ -77,7 +78,9 @@ function ViewCount() {
     load();
     return () => {active = false};
   }, []);
-  return views === null ? null : <span><Glyph name="eye" size={14}/>{views.toLocaleString()} views</span>;
+  if (views === null) return null;
+  const count = views < 10000 ? views.toLocaleString() : views.toLocaleString('en-GB', {notation:'compact', maximumFractionDigits:1});
+  return <span title={views.toLocaleString()}><Glyph name="eye" size={14}/>{count} {views===1 ? 'view' : 'views'}</span>;
 }
 
 function Glyph({name,size=17}) {
@@ -98,7 +101,7 @@ function Name({reduced}) {
     if (reduced) return;
     const effect=window.TechText(host.current,{
       text:'KAYAZ',fontFamily:'Inter, system-ui, sans-serif',fontWeight:800,
-      fontSize:58,letterSpacing:-.035,color:'#fff9f6',accentColor:'#ff947a',
+      fontSize:54,letterSpacing:-.035,color:'#fff9f6',accentColor:'#ff947a',
       lineStyle:'solid',labels:false,selection:false,draggable:false,reach:92,specks:14
     });
     return ()=>effect?.destroy();
@@ -110,13 +113,36 @@ function Name({reduced}) {
 
 const text = value => typeof value === 'string' ? value.slice(0,120) : '';
 
+function ActivityIcon({src, appId, children}) {
+  const [icons, setIcons] = useState([]);
+  const [failed, setFailed] = useState([]);
+  const image = [src, ...icons].find(url => url && !failed.includes(url));
+
+  useEffect(()=>{
+    if (image || !appId || icons.length) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(), 5000);
+    applicationIcons(appId, controller.signal)
+      .then(urls=>{ if (!controller.signal.aborted) setIcons(urls); })
+      .catch(()=>{ /* Keep the fallback icon. */ })
+      .finally(()=>clearTimeout(timeout));
+    return ()=>{ clearTimeout(timeout); controller.abort(); };
+  },[appId, image, icons.length]);
+
+  return <span className="activity-icon" aria-hidden="true">
+    {image ? <img key={image} src={image} alt="" referrerPolicy="no-referrer"
+      onError={()=>setFailed(previous=>[...previous,image])}/> : children}
+  </span>;
+}
+
 function Activity({info,status,Icon}) {
   const entries = Array.isArray(info?.activities) ? info.activities : [];
-  const song = info?.listening_to_spotify && info?.spotify;
-  const game = entries.find(a=>a?.type===0);
+  const game = entries.find(a=>a?.type===0 && text(a.name));
+  const song = !game && info?.listening_to_spotify && info?.spotify;
   const note = entries.find(a=>a?.type===4);
+  const {src,appId} = activityArt(game,song);
   const title = text(song?.song) || text(game?.name) || text(note?.state) || statusNames[status] || 'KAYAZ';
-  const subtitle = song ? text(song.artist).replaceAll(';', ',') :
+  const subtitle = song ? text(song.artist).replace(/;\s*/g, ', ') :
     text(game?.details) || (status && title!==statusNames[status] ? statusNames[status] : '');
   const {start,end} = song?.timestamps || {};
   const [now,setNow]=useState(Date.now);
@@ -126,11 +152,13 @@ function Activity({info,status,Icon}) {
     return ()=>clearInterval(id);
   },[start,end]);
   return <a className="activity" href={discordProfile} target="_blank" rel="noopener noreferrer">
-    <span className="activity-icon">{song || game ? <Glyph name={song?'song':'game'} size={26}/> : <Icon name="Discord" size={25}/>}</span>
+    <ActivityIcon key={appId + '/' + src} src={src} appId={appId}>
+      {song || game ? <Glyph name={song?'song':'game'} size={26}/> : <Icon name="Discord" size={26}/>}
+    </ActivityIcon>
     <span className="activity-text">
       <small>{song?'Listening on Spotify':game?'Playing':'Discord'}</small>
       <strong title={title}>{title}</strong>
-      {subtitle && <span>{subtitle}</span>}
+      {subtitle && <span title={subtitle}>{subtitle}</span>}
       {Number.isFinite(end) && Number.isFinite(start) && end>start &&
         <progress aria-label="Track progress" max={end-start} value={Math.max(0,now-start)} />}
     </span>
@@ -161,27 +189,31 @@ export default function Profile({reduced, SocialLinks, Link, Icon}) {
     card.style.setProperty('--y',event.clientY-bounds.top+'px');
   }
   return <section className="profile-sheet" onPointerMove={shine}>
-    <RefineFrame interactive className="card-reveal" status={phase} width={418}
+    <RefineFrame interactive className="card-reveal" status={phase} width={432}
       aspectRatio="auto" radius={31} background="transparent" color="#fff9f6"
       stageDuration={380} showStatus={false} sweep={!reduced}>
-    <div className="avatar">
-      <RefineFrame key={showAvatar ? avatar : 'logo'} status={phase} width={110}
-        aspectRatio="1 / 1" radius={60} background="#170f11" showStatus={false}
-        stageDuration={95} sweep={!reduced} labels={{complete:'KAYAZ'}}>
-      <img src={showAvatar ? avatar : '/assets/kayaz-logo.png'} className={showAvatar ? '' : 'mark'}
-        onError={()=>setBroken(avatar)} alt=""/>
-      </RefineFrame>
-      {status && <i className={status} title={statusNames[status]} aria-hidden="true"/>}
-    </div>
-    <Name reduced={reduced}/>
-    <div className="facts">
-      <span><Glyph name="pin" size={14}/>Europe</span>
-      <span><Glyph name="clock" size={14}/><LocalTime/></span>
-      <ViewCount/>
-    </div>
-    <Activity {...{info,status,Icon}}/>
-    <SocialLinks/>
-    <Link to="/projects" className="profile-projects"><Glyph name="folder"/> View projects <Icon name="next" size={16}/></Link>
+      <div className="profile-identity">
+        <div className="avatar">
+          <RefineFrame key={showAvatar ? avatar : 'logo'} status={phase} width={110}
+            aspectRatio="1 / 1" radius={60} background="#170f11" showStatus={false}
+            stageDuration={95} sweep={!reduced} labels={{complete:'KAYAZ'}}>
+            <img src={showAvatar ? avatar : '/assets/kayaz-logo.png'} className={showAvatar ? '' : 'mark'}
+              referrerPolicy="no-referrer" onError={()=>setBroken(avatar)} alt=""/>
+          </RefineFrame>
+          {status && <i className={status} title={statusNames[status]} role="img" aria-label={statusNames[status]}/>}
+        </div>
+        <Name reduced={reduced}/>
+        <div className="facts">
+          <span><Glyph name="pin" size={14}/>Europe</span>
+          <span title="Local time in Dublin"><Glyph name="clock" size={14}/><LocalTime/></span>
+          <ViewCount/>
+        </div>
+      </div>
+      <div className="profile-links">
+        <Activity {...{info,status,Icon}}/>
+        <SocialLinks showLabels/>
+        <Link to="/projects" className="profile-projects"><Glyph name="folder" size={18}/> View projects <Icon name="next" size={17}/></Link>
+      </div>
     </RefineFrame>
   </section>;
 }
