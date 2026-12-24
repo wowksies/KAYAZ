@@ -106,7 +106,10 @@ export const TECH_TEXT_PROPS = {
     var ctx = canvas.getContext('2d');
     var scratch = document.createElement('canvas');
     var scratchCtx = scratch.getContext('2d');
-    if (!ctx || !scratchCtx) return { destroy: function () {} };
+    if (!ctx || !scratchCtx) {
+      canvas.remove();
+      return { destroy: function () {} };
+    }
 
     var reducedMotion = document.documentElement.dataset.motion
       ? document.documentElement.dataset.motion === 'off'

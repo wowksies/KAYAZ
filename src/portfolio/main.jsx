@@ -13,6 +13,7 @@ import {discordProfile} from './discord';
 import {Icon, Modal} from './UI';
 import {ProjectMedia, ProjectOptions, ProjectFeatures} from './ProjectDetails';
 import './style.css';
+import './Profile.css';
 import './ProjectDetails.css';
 
 const pages = { '/': 'Home', '/projects':'Projects', '/profile':'Profile' };
@@ -43,11 +44,12 @@ function Link({to,children,...rest}) {
   return <a href={to} onClick={navigate} {...rest}>{children}</a>;
 }
 
-function SocialLinks({expanded=false}) {
+function SocialLinks({expanded=false, showLabels=false}) {
   return <div className={expanded?'connections':'socials'}>
     {Object.entries(socials).map(([name,[label,url]]) => <a key={name}
       href={url} aria-label={label} target="_blank" rel="noopener noreferrer">
-      <Icon name={name} size={21}/>{expanded && <>{label}<Icon name="up" size={16}/></>}
+      <Icon name={name} size={21}/>{showLabels && <span>{label}</span>}
+      {expanded && <>{label}<Icon name="up" size={16}/></>}
     </a>)}
   </div>;
 }
