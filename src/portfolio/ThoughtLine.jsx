@@ -48,6 +48,8 @@ export default function ThoughtLine({
   const isWorking = working && !autoSettled;
   const doneText = doneLabel || (showTimer ? 'Thought for' : 'Done thinking');
   const hasTrace = steps.length > 0;
+  // A custom glyph can change every frame without restarting the opacity effect.
+  const hasGlyph = Boolean(glyph);
   const depth = reduce ? 0 : breathDepth;
   const period = reduce ? breathPeriod * 1.5 : breathPeriod;
   const trough = 1 - depth;
@@ -109,7 +111,7 @@ export default function ThoughtLine({
       cancelled = true;
       running.forEach(a => a.stop());
     };
-  }, [isWorking, period, depth, trough, settleDuration, glyph, sheen]);
+  }, [isWorking, period, depth, trough, settleDuration, hasGlyph, sheen]);
 
   const paint = ds => {
     dsRef.current = ds;

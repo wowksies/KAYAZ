@@ -2,7 +2,7 @@ dialog.hv-replay {
   --column:min(768px,100vw - 44px);
   --nav:68px;
   --dock:155px;
-  --orange:#df805d;
+  --orange:#d97757;
   position:fixed; inset:0; margin:0; width:100%; height:100dvh;
   max-width:none; max-height:none; overflow:hidden; border:0; border-radius:0;
   background:#191919; color:#f0efed; font-size:15px; font-weight:420;
@@ -22,7 +22,6 @@ dialog.hv-replay {
 .hv-controls > a { min-height:40px; }
 .hv-controls > a:hover { color:white; }
 .hv-replay[data-paused=true] * { animation-play-state:paused!important; }
-.hv-mark { color:var(--orange); width:1em; height:1em; }
 .hv-dock {
   width:var(--column); position:absolute; bottom:calc(50% - 87px); left:50%;
   transform:translateX(-50%); transition:bottom .72s cubic-bezier(.7,0,.2,1);
@@ -32,7 +31,7 @@ dialog.hv-replay {
   gap:.28em; font:500 clamp(38px,5vw,57px)/1.07 Georgia,'Times New Roman',serif; letter-spacing:-.055em;
   animation:hv-arrive .6s var(--ease) backwards; transition:opacity .2s, filter .3s;
 }
-.hv-welcome .hv-mark { width:.86em; }
+.hv-welcome svg { color:var(--orange); }
 .hv-dock .prompt-bar { animation:hv-arrive .6s .07s var(--ease) backwards; }
 .hv-replay[data-sent=true] .hv-welcome { opacity:0; filter:blur(6px); pointer-events:none; }
 .hv-replay[data-sent=true] .hv-dock { bottom:max(6px,env(safe-area-inset-bottom)); }
@@ -60,12 +59,8 @@ dialog.hv-replay {
   animation:hv-arrive .5s .22s var(--ease) both;
 }
 .hv-thread .thought-line { display:flex; animation:hv-arrive .38s var(--ease) both; }
-.hv-thread .thought-line__glyph { width:1.55em; height:1.55em; margin-right:.35em; }
-.hv-thread .thought-line[data-working] .hv-mark { animation:hv-roll 3.2s ease-in-out infinite; }
-.hv-thread .thought-line[data-working] .hv-mark path { animation:hv-spoke 1.08s ease-in-out infinite; }
+.hv-thread .thought-line__glyph { width:32px; height:32px; margin-right:6px; }
 .hv-thread .thought-line__step { font-size:14px; }
-@keyframes hv-spoke { 50% { transform:scale(.72,.49); } }
-@keyframes hv-roll { 0% { transform:rotate(0); } 50% { transform:rotate(145deg); } 100% { transform:rotate(360deg); } }
 @keyframes hv-arrive { from { opacity:0; transform:translateY(12px); filter:blur(4px); } }
 .hv-answer { margin:20px 0 16px; line-height:1.55; }
 .hv-report {
@@ -77,9 +72,7 @@ dialog.hv-replay {
 .hv-report div { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
 .hv-report time { color:#aaa7a5; }
 .hv-report dl { display:grid; grid-template-columns:30% auto; gap:6px 12px; margin:0; }
-.hv-report dd { margin:0; color:#c6c4c0; }
-.hv-report b { display:inline-block; min-width:6.5em; color:#99e5b7; font-weight:500; text-transform:uppercase; }
-.hv-report em { font-style:normal; color:#ffcb84; margin-left:16px; }
+.hv-report dd { margin:0; color:#99e5b7; }
 .hv-build {
   gap:20px; margin-top:14px; padding:9px 16px; min-height:57px; background:#202020;
   border:1px solid #ffffff16; border-radius:12px; animation:hv-arrive .44s .06s var(--ease) both;
@@ -89,16 +82,24 @@ dialog.hv-replay {
 .hv-build > span:last-child { min-width:38px; text-align:right; font-size:13px; font-variant-numeric:tabular-nums; }
 .hv-build[data-ready=true] .hv-meter i { background:#97d7b3; box-shadow:0 0 12px #70f8a030; }
 .hv-open { gap:10px; height:36px; font-size:13px; font-weight:540; color:#f6eeff; }
-.hv-open:hover { color:#cfb7ff; }
+.hv-open:hover,.hv-replay:has([data-cursor=hand]) .hv-open { color:#cfb7ff; }
+.hv-open[data-pressed=true] { transform:scale(.96); }
+.hv-replay:has([data-cursor=hand]) .prompt-bar__send[data-armed=true] { background:#e98a63; }
 .hv-pointer {
-  position:absolute; pointer-events:none; z-index:2; margin:-2px; filter:drop-shadow(0 2px 3px #0007);
-  transition:left var(--travel) cubic-bezier(.32,.08,.28,1), top var(--travel) cubic-bezier(.48,0,.24,1);
+  position:absolute; top:0; left:0; width:0; height:0;
+  z-index:2; pointer-events:none; will-change:transform;
 }
-.hv-pointer i { border:2px solid #fff9; position:absolute; inset:-17px auto auto -17px; width:36px; height:36px; border-radius:50%; animation:hv-click .29s ease-out both; }
-.hv-pointer i + svg { animation:hv-press .24s both; transform-origin:top left; }
-@keyframes hv-click { from {transform:scale(.12);} to {transform:scale(1.35); opacity:0;} }
-@keyframes hv-press { 40% { transform:scale(.73); } }
-
+.hv-pointer svg {
+  width:22px; height:22px; margin:-1px 0 0 -3px;
+  filter:drop-shadow(0 1px 1.5px #0006); transform-origin:3px 1px; transition:transform 90ms;
+}
+.hv-pointer[data-cursor=text] svg { margin:-11px; transform-origin:center; }
+.hv-pointer[data-cursor=hand] svg { margin:-2px 0 0 -9px; transform-origin:9px 2px; }
+.hv-pointer[data-pressed=true] svg { transform:scale(.9); }
+.hv-pointer path { display:none; }
+.hv-pointer[data-cursor=arrow] .arrow,
+.hv-pointer[data-cursor=text] .text,
+.hv-pointer[data-cursor=hand] .hand { display:block; }
 @media (max-width:640px) {
   dialog.hv-replay { --column:calc(100vw - 28px); --nav:60px; --dock:169px; font-size:14px; }
   .hv-model { margin:0 4px; gap:12px; font-size:11px; }
@@ -107,12 +108,9 @@ dialog.hv-replay {
   .hv-thread { padding-inline:4px; }
   .hv-report { font-size:12px; }
   .hv-build { padding-inline:12px; gap:12px; }
-  .hv-pointer svg { width:19px; height:23px; }
 }
 @media (max-width:520px) {
   .hv-report dl { grid-template-columns:36% auto; row-gap:10px; }
-  .hv-report b { display:block; }
-  .hv-report em { display:block; margin:0; }
 }
 @media (max-width:470px) {
   .hv-controls > span,.hv-model span:nth-child(3) { display:none; }
@@ -140,26 +138,19 @@ dialog.hv-replay {
   .hv-chat:has(.hv-report) { mask-image:linear-gradient(transparent,black 10px); }
 }
 
-/* The opening follows the simulated click. The project mounts under the dialog. */
-@property --hv-radius {
-  syntax:'<length>';
-  inherits:true;
-  initial-value:0px;
+@media (max-height:490px) and (max-width:470px) {
+  dialog.hv-replay { --dock:135px; }
 }
+
+/* Reveal the shared project page from the point of the last click. */
 .hv-replay[data-reveal=true]::backdrop { background:transparent; }
 dialog.hv-replay[data-reveal=true] {
-  pointer-events:none;
-  mask-image:radial-gradient(circle at var(--cx) var(--cy),transparent var(--hv-radius),black calc(var(--hv-radius) + 32px));
-  animation:hv-reveal .93s cubic-bezier(.58,.01,.23,1) both;
+  pointer-events:none; transform-origin:var(--cx) var(--cy);
+  animation:hv-reveal .82s cubic-bezier(.69,0,.24,1) both;
 }
-.hv-replay[data-reveal=true]::after {
-  content:""; position:absolute; inset:0; z-index:4;
-  background:radial-gradient(circle at var(--cx) var(--cy),transparent var(--hv-radius),
-    #f7f1ff calc(var(--hv-radius) + 31px),#aa70feaa calc(var(--hv-radius) + 43px),
-    #7031ff33 calc(var(--hv-radius) + 100px),transparent calc(var(--hv-radius) + 245px));
-}
+.hv-replay[data-reveal=true] .hv-pointer { display:none; }
 @keyframes hv-reveal {
-  from { --hv-radius:0px; }
-  75% { opacity:1; }
-  to { --hv-radius:145vmax; opacity:0; }
+  from { opacity:1; transform:scale(1); }
+  75% { opacity:0; }
+  to { opacity:0; transform:scale(1.25); filter:blur(12px); }
 }

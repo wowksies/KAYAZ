@@ -171,7 +171,6 @@ function Projects({reduced}) {
 }
 
 function ProjectPage({project,reduced}) {
-  if (project.path==='/projects/hypervisor') return <HyperVisor {...{project,reduced,Link}}/>;
   const {cover,features,name,category,kind,description,link}=project;
   return <section className={features?"project-page showcase":"project-page"} aria-label={name}>
     <Link className="back-projects" to="/projects"><Icon name="back" size={17}/>All projects</Link>
@@ -182,7 +181,7 @@ function ProjectPage({project,reduced}) {
         <p className="category">{category} <span>·</span> {kind}</p>
         <h1>{reduced ? name : <BlurText trigger="load" text={name} animateBy="words" delay={70} stepDuration={.24} distance={14}/>}</h1>
         <p className="description">{description}</p>
-        <ProjectOptions project={project}/>
+        {project.test ? <HyperVisor test={project.test} reduced={reduced} Link={Link}/> : <ProjectOptions project={project}/>}
         {link && <a className="action glass" href={link} target="_blank" rel="noopener noreferrer">View on GitHub <Icon name="up" size={17}/></a>}
       </div>
     </div>
@@ -258,7 +257,7 @@ function App(){
   return <>
     {covered && <Intro onReveal={reveal}/>}
     <div id="top" inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':project?'projects':page.slice(1))}>
-    {page!=='/projects/hypervisor' && <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>}
+    <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>
     <Header page={project?'/projects':page} reduced={reduced} contact={()=>setContact(true)}/>
     <main key={page} ref={content} tabIndex={-1}>
       {page==='/' && !covered && <Home reduced={reduced}/>}

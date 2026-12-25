@@ -52,6 +52,7 @@ function fallback(dir, project) {
   if (project.sellSource) lines.push(`<p><a href="${discordProfile}">Contact on Discord</a></p>`);
   if (project.link) lines.push(`<p><a href="${project.link}">View on GitHub</a></p>`);
   lines.push(fallbackMedia({...project.cover, linkToFile: !project.features}));
+  if (project.test) lines.push(fallbackMedia({...project.test, linkToFile:true}));
   if (project.features) {
     const links = project.features.map(({id,name})=>`<a href="#${id}">${name}</a>`);
     lines.push(`<nav aria-label="Project features">${links.join(' · ')}</nav>`);
