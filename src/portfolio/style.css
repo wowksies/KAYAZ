@@ -77,6 +77,34 @@ body { background:#080609; }
   from { transform:translate(-50%,-50%) scale(.001); opacity:1; }
   to { transform:translate(-50%,-50%) scale(1); opacity:0; }
 }
+/* The expanding edge and the new page share a radius, even for off-center taps. */
+@property --project-radius {
+  syntax:'<length>';
+  inherits:true;
+  initial-value:0px;
+}
+:root[data-project-reveal]::view-transition-group(root) { animation:none; }
+:root[data-project-reveal]::view-transition-image-pair(root) {
+  animation:project-wave .86s cubic-bezier(.44,.03,.18,1) both;
+  background:radial-gradient(circle at var(--project-origin),
+    #fff4ea var(--project-radius),#ff694b calc(var(--project-radius) + 2px),
+    #ff2516 calc(var(--project-radius) + 5px),#600b09 calc(var(--project-radius) + 24px),
+    #320503 calc(var(--project-radius) + 32px),#ff5036 calc(var(--project-radius) + 33px),
+    #420704 calc(var(--project-radius) + 34px),#0b0709 calc(var(--project-radius) + 96px));
+}
+:root[data-project-reveal]::view-transition-old(root) {
+  mix-blend-mode:normal; animation:project-retreat .86s ease-out both;
+}
+:root[data-project-reveal]::view-transition-new(root) {
+  mix-blend-mode:normal; animation:none;
+  clip-path:circle(var(--project-radius) at var(--project-origin));
+}
+@keyframes project-wave { to { --project-radius:var(--project-reach); } }
+@keyframes project-retreat {
+  from { opacity:1; }
+  32% { opacity:.36; }
+  to { opacity:.16; }
+}
 .aurora,.profile-film { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; background:#090708; }
 .aurora {
   background:radial-gradient(ellipse at 90% 60%,#6003117d,transparent 46%),

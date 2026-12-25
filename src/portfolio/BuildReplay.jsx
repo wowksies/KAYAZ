@@ -1,5 +1,6 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {Icon} from './UI';
+import {revealProject} from './projectTransition';
 import PromptBar from './PromptBar';
 import ThoughtLine from './ThoughtLine';
 import LatticeLoader from './LatticeLoader';
@@ -86,7 +87,7 @@ function Transcript({time,finish}) {
             pattern="sweep" grid={3} cellSize={4} gap={2} step={65} fontSize={14} color="#b99bff"
             doneColor="#86e4b7" showTimer={false}/>
           <div className="hv-meter"><i style={{transform:'scaleX('+progress/100+')'}}/></div>
-          {ready ? <button className="hv-open" data-pressed={time>=open-100} onClick={finish}>Open project <Icon name="next" size={16}/></button>
+          {ready ? <button className="hv-open" data-pressed={time>=open-100} onClick={finish}>View project <Icon name="next" size={16}/></button>
             : <span>{progress}%</span>}
         </div>
       </>}
@@ -146,7 +147,7 @@ function Pointer({pointer,time}) {
   </div>;
 }
 
-export default function BuildReplay({Link,onFinish,origin}) {
+export default function BuildReplay({Link,onFinish}) {
   const dialog=useRef(null);
   const pointer=useRef(null);
   const motion=useRef({});
@@ -162,15 +163,13 @@ export default function BuildReplay({Link,onFinish,origin}) {
     return ()=>el.close();
   },[]);
 
-  function finish() {
-    if (origin) return;
+  function finish(event) {
     const button=dialog.current.querySelector('.hv-open');
-    const rect=button?.getBoundingClientRect();
-    onFinish(rect ? [rect.x+rect.width/2,rect.y+rect.height/2] : [innerWidth/2,innerHeight/2]);
+    revealProject(button,event,onFinish);
   }
 
   useLayoutEffect(()=>{
-    if (paused || origin) return;
+    if (paused) return;
     let id,last;
     function frame(now) {
       // Hidden tabs and throttled frames should never skip a whole scene.
@@ -183,7 +182,7 @@ export default function BuildReplay({Link,onFinish,origin}) {
     }
     id=requestAnimationFrame(frame);
     return ()=>cancelAnimationFrame(id);
-  },[paused,origin]);
+  },[paused]);
 
   useEffect(()=>{ if(time>=open) finish(); },[time]);
   function keys(event) {
@@ -193,16 +192,15 @@ export default function BuildReplay({Link,onFinish,origin}) {
     }
   }
   return <dialog className="hv-replay" ref={dialog} aria-label="HyperVisor build replay"
-    onKeyDown={keys} onCancel={e=>{ e.preventDefault(); finish(); }}
-    data-sent={time>=send} data-paused={paused && !origin}
-    data-reveal={!!origin} style={origin ? {'--cx':origin[0]+'px','--cy':origin[1]+'px'} : undefined}>
+    onKeyDown={keys} onCancel={onFinish}
+    data-sent={time>=send} data-paused={paused}>
     <nav className="hv-controls">
       <Link to="/projects"><Icon name="back" size={16}/>Projects</Link>
       <span>Build replay</span>
       <button onClick={()=>setPaused(p=>!p)} aria-label={paused?'Resume replay':'Pause replay'}>
         <Tools name={paused?'play':'pause'}/>
       </button>
-      <button onClick={finish}>Skip intro <Icon name="next" size={15}/></button>
+      <button onClick={onFinish}>Skip intro <Icon name="next" size={15}/></button>
     </nav>
     {time>=send && <Transcript time={time} finish={finish}/>}
     <Composer time={time} paused={paused}/>

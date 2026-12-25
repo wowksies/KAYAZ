@@ -1,5 +1,6 @@
 import { useCallback, useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
+import { revealProject } from './projectTransition';
 import { reduceMotion, setAnimations, useReducedMotion } from './motion';
 import BlurText from './BlurText';
 import TiltedCard from './TiltedCard';
@@ -40,7 +41,9 @@ function Link({to,children,...rest}) {
   function navigate(event) {
     if (event.button !== 0 || event.metaKey || event.shiftKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
     event.preventDefault();
-    goTo(to);
+    if (to==='/projects' && (route()==='/' || route()==='/profile')) {
+      revealProject(event.currentTarget,event,()=>goTo(to));
+    } else goTo(to);
   }
   return <a href={to} onClick={navigate} {...rest}>{children}</a>;
 }
