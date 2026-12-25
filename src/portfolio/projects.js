@@ -3,6 +3,17 @@ import { r6Features } from './r6-features.js';
 // The site and the static page builder share these routes and titles.
 export const projects = [
   {
+    name: 'Type 1 HyperVisor',
+    path: '/projects/hypervisor',
+    category: 'Virtualization',
+    kind: 'Bare metal',
+    description: 'A Type 1 hypervisor with memory read access. Explore the recorded Secure Boot, TPM 2.0 and HVCI status.',
+    cover: {
+      src: '/projects/hypervisor/processor.svg', width: 1200, height: 720,
+      alt: 'A layered processor with the KAYAZ mark and violet circuitry'
+    }
+  },
+  {
     name: 'KAYAZ R6 External',
     path: '/projects/r6',
     category: 'Rainbow Six Siege',
