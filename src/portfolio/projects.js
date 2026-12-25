@@ -7,10 +7,14 @@ export const projects = [
     path: '/projects/hypervisor',
     category: 'Virtualization',
     kind: 'Bare metal',
-    description: 'A Type 1 hypervisor with memory read access. Explore the recorded Secure Boot, TPM 2.0 and HVCI status.',
+    description: 'My hypervisor reads memory with Secure Boot, TPM 2.0 and HVCI enabled. Version 0.6.0 passed all 16 checks on Windows.',
     cover: {
-      src: '/projects/hypervisor/processor.svg', width: 1200, height: 720,
-      alt: 'A layered processor with the KAYAZ mark and violet circuitry'
+      src: '/projects/hypervisor/boot.png', width: 1024, height: 768,
+      alt: 'KAYAZ.XYZ v0.5.0 boot screen showing Secure Boot on and the hypervisor active'
+    },
+    test: {
+      src: '/projects/hypervisor/windows-test.png', width: 1366, height: 768,
+      alt: 'PowerShell reports 16 checks passed, 0 failed. Secure Boot is on, TPM 2.0 is ready, and HVCI and virtualization-based security are running.'
     }
   },
   {
