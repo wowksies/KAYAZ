@@ -4,6 +4,7 @@ import { reduceMotion } from './motion';
 
 import { useEffect, useRef } from 'react';
 import './FloatingLines.css';
+import { hardwareContext } from './graphics';
 
 const MAX_LINES = 24;
 const MAX_STOPS = 8;
@@ -320,7 +321,7 @@ const FloatingLines = ({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl2', {
+    const gl = hardwareContext(canvas, {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,

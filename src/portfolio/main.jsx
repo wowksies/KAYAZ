@@ -8,6 +8,7 @@ import LatticeLoader from './LatticeLoader';
 import Sound from './Sound';
 import Backdrop from './Backdrop';
 import Profile from './Profile';
+import HyperVisor from './HyperVisor';
 import {projects} from './projects';
 import {discordProfile} from './discord';
 import {Icon, Modal} from './UI';
@@ -170,6 +171,7 @@ function Projects({reduced}) {
 }
 
 function ProjectPage({project,reduced}) {
+  if (project.path==='/projects/hypervisor') return <HyperVisor {...{project,reduced,Link}}/>;
   const {cover,features,name,category,kind,description,link}=project;
   return <section className={features?"project-page showcase":"project-page"} aria-label={name}>
     <Link className="back-projects" to="/projects"><Icon name="back" size={17}/>All projects</Link>
@@ -256,7 +258,7 @@ function App(){
   return <>
     {covered && <Intro onReveal={reveal}/>}
     <div id="top" inert={covered} className={'site '+(intro==='ripple'?'reveal ':'')+(page==='/'?'home':project?'projects':page.slice(1))}>
-    <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>
+    {page!=='/projects/hypervisor' && <Backdrop page={page} reduced={reduced} pulse={intro==='ripple'}/>}
     <Header page={project?'/projects':page} reduced={reduced} contact={()=>setContact(true)}/>
     <main key={page} ref={content} tabIndex={-1}>
       {page==='/' && !covered && <Home reduced={reduced}/>}
