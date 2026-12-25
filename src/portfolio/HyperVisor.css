@@ -1,10 +1,6 @@
 /* The shared project layout stays mounted behind the replay. Pause the background shader. */
-.site:has(.hv-replay[data-reveal=false]) .aurora { display:none; }
+.site:has(.hv-replay) .aurora { display:none; }
 .project-body:has(.hv-actions) .viewer { background:#000; }
-.project-body:has(.hv-actions) .meta { container-type:inline-size; }
-.project-body .hv-actions .action { margin:0; }
-.project-body .hv-actions .primary:hover svg { transform:translateX(2px); }
-.project-body .hv-actions .glass:hover svg { transform:rotate(-40deg); }
 .hv-status .dialog-content { width:min(1130px,91vw,128dvh); padding:clamp(18px,2.4vw,36px); }
 .hv-status h2 {
   margin-right:40px; font-size:clamp(1.4rem,2.3vw,2rem); font-weight:580; letter-spacing:-.05em;
@@ -15,14 +11,7 @@
 @media (max-height:560px) {
   .hv-status .dialog-content { width:90vw; }
 }
-@media (max-height:690px), (max-width:760px) {
-  .project-body .hv-actions { margin-top:14px; }
-}
 @media (max-height:550px) and (orientation:portrait) {
   .project-body:has(.hv-actions) .viewer { max-height:26dvh; }
   .project-body:has(.hv-actions) .viewer img { position:absolute; inset:0; }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .project-body:has(.hv-replay[data-reveal=true]) { animation:hv-land .8s var(--ease) both; }
-  @keyframes hv-land { from { transform:translateY(16px) scale(.965); } }
 }

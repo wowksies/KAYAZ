@@ -141,16 +141,3 @@ dialog.hv-replay {
 @media (max-height:490px) and (max-width:470px) {
   dialog.hv-replay { --dock:135px; }
 }
-
-/* Reveal the shared project page from the point of the last click. */
-.hv-replay[data-reveal=true]::backdrop { background:transparent; }
-dialog.hv-replay[data-reveal=true] {
-  pointer-events:none; transform-origin:var(--cx) var(--cy);
-  animation:hv-reveal .82s cubic-bezier(.69,0,.24,1) both;
-}
-.hv-replay[data-reveal=true] .hv-pointer { display:none; }
-@keyframes hv-reveal {
-  from { opacity:1; transform:scale(1); }
-  75% { opacity:0; }
-  to { opacity:0; transform:scale(1.25); filter:blur(12px); }
-}
