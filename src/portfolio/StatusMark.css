@@ -1,0 +1,23 @@
+.status-mark {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:14px; font-weight:500; line-height:1.25; letter-spacing:-.012em;
+}
+.status-mark__glyph { flex:none; overflow:visible; color:var(--orange); transition:color 200ms ease; }
+.status-mark__track { fill:currentColor; fill-opacity:0; stroke-opacity:.2; transition:fill-opacity 180ms ease; }
+.status-mark__check { stroke-dasharray:1 2; stroke-dashoffset:1.05; opacity:0; }
+.status-mark[data-status=done] .status-mark__glyph { color:#97d7b3; }
+.status-mark[data-status=done] .status-mark__track { fill-opacity:.1; }
+.status-mark[data-status=done] .status-mark__check { stroke-dashoffset:0; opacity:1; }
+
+@keyframes sm-settle {
+  0%,100% { transform:scale(1); }
+  25% { transform:scale(.88); }
+  60% { transform:scale(1.075); }
+}
+@keyframes sm-draw { from { stroke-dashoffset:1.05; } }
+@media (prefers-reduced-motion:no-preference) {
+  .status-mark[data-status=done] .status-mark__glyph { animation:sm-settle 350ms ease-out; }
+  .status-mark[data-status=done] .status-mark__check {
+    animation:sm-draw 240ms cubic-bezier(.23,1,.32,1) 120ms both;
+  }
+}

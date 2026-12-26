@@ -3,7 +3,7 @@ import {Icon} from './UI';
 import {revealProject} from './projectTransition';
 import PromptBar from './PromptBar';
 import ThoughtLine from './ThoughtLine';
-import LatticeLoader from './LatticeLoader';
+import StatusMark from './StatusMark';
 import ClaudeSpark from './ClaudeSpark';
 import './BuildReplay.css';
 
@@ -37,7 +37,7 @@ function Composer({time,paused}) {
   const draft=sent || count<1 ? '' : prompt.slice(0,count);
   return <div className="hv-dock">
     <div className="hv-welcome"><Icon name="Claude" size="0.86em"/>Claude Code</div>
-    <PromptBar draft={draft} busy={sent && time<done} pressed={time>=send-100 && !sent}
+    <PromptBar draft={draft} illuminated={!sent} busy={sent && time<done} pressed={time>=send-100 && !sent}
       focused={time>=650 && !sent} paused={paused}/>
     <div className="hv-model">
       <span><Tools name="folder"/>HyperVisor</span>
@@ -83,9 +83,7 @@ function Transcript({time,finish}) {
       {time>=build && <>
         <BootReport/>
         <div className="hv-build" data-ready={ready}>
-          <LatticeLoader status={ready?'done':'working'} label="Finishing" doneLabel="Done"
-            pattern="sweep" grid={3} cellSize={4} gap={2} step={65} fontSize={14} color="#b99bff"
-            doneColor="#86e4b7" showTimer={false}/>
+          <StatusMark status={ready?'done':'running'} progress={progress/100} label={ready?'Done':'Finishing'}/>
           <div className="hv-meter"><i style={{transform:'scaleX('+progress/100+')'}}/></div>
           {ready ? <button className="hv-open" data-pressed={time>=open-100} onClick={finish}>View project <Icon name="next" size={16}/></button>
             : <span>{progress}%</span>}
@@ -95,54 +93,83 @@ function Transcript({time,finish}) {
   </div>;
 }
 
-// The pointer uses the same clock as the replay but paints at the display refresh
-// rate. Endpoints are relative to rendered elements so they follow responsive layouts.
+// Minimum-jerk travel and a small endpoint correction, adapted from Matinee.
+// Measure the targets in the dialog so the same motion fits touch and desktop layouts.
 const moves = [
-  // Start, duration, target, x, y, bend in CSS pixels
-  [0, 0, '.hv-dock', .86, -.4, 0],
-  [90, 490, '.prompt-bar__input', .10, .45, -33],
-  [1050, 610, '.hv-dock', .67, 1.27, 24],
-  [2830, 540, '.prompt-bar__send', .55, .50, -19],
-  [send+160, 650, '.hv-chat', .91, .36, 27],
-  [done+220, 735, '.hv-open', .53, .58, 32]
+  // Start, duration, target, x, y, bow in CSS pixels
+  [0, 0, '.hv-dock', .82, 1.24, 0],
+  [65, 555, '.prompt-bar__input', .10, .45, 37],
+  [1100, 670, '.hv-dock', .64, 1.25, 30],
+  [2750, 665, '.prompt-bar__send', .52, .48, -22],
+  [send+160, 810, '.hv-chat', .86, .65, 31],
+  [build+520, 760, '.hv-report', .91, .70, -12],
+  [done+285, 865, '.hv-open', .52, .53, 18]
 ].reverse();
+
+function minimumJerk(t) {
+  const c=Math.min(1,Math.max(0,t));
+  return c*c*c*(10-15*c+6*c*c);
+}
 
 function positionPointer(node, clock, motion) {
   const move=moves.find(([start])=>clock>=start);
-  const [start,duration,selector,x,y,bend]=move;
+  const [start,duration,selector,x,y,bow]=move;
   const target=node.closest('dialog').querySelector(selector);
   if (!target) return;
   if (motion.move!==move) {
     motion.move=move;
     motion.from=motion.point;
   }
-  // Release the send button before the composer slides to the bottom.
-  if (selector==='.prompt-bar__send' && clock>=send) return;
+  // Release the pointer as the composer slides away.
+  if (selector==='.prompt-bar__send' && clock>=send) {
+    node.dataset.cursor='arrow';
+    return;
+  }
   const rect=target.getBoundingClientRect();
-  const endX=Math.min(innerWidth-16,rect.left+x*rect.width);
-  const endY=Math.max(2,Math.min(innerHeight-22,rect.top+y*rect.height));
+  const endX=Math.min(innerWidth-20,rect.left+x*rect.width);
+  const endY=Math.max(2,Math.min(innerHeight-25,rect.top+y*rect.height));
   const [fromX,fromY]=motion.from ?? [endX,endY];
+  const dx=endX-fromX, dy=endY-fromY, distance=Math.hypot(dx,dy) || 1;
   const t=duration ? Math.min(1,(clock-start)/duration) : 1;
-  // A fast sweep, then a short, slower correction onto the control.
-  const u=1-(1-t)**3*(1+3*t);
-  const dx=endX-fromX, dy=endY-fromY;
-  const curve=4*u*(1-u)*bend/Math.max(100,Math.hypot(dx,dy));
-  const px=fromX+dx*u-dy*curve, py=fromY+dy*u+dx*curve;
+  const u=minimumJerk(t/.78);
+  const settle=minimumJerk((t-.54)/.24)-minimumJerk((t-.78)/.22);
+  const along=u+Math.min(.025,5/distance)*settle;
+  const bend=4*u*(1-u)*bow/Math.max(130,distance);
+  const px=fromX+dx*along-dy*bend, py=fromY+dy*along+dx*bend;
   if (motion.point?.[0]===px && motion.point[1]===py) return;
   motion.point=[px,py];
   node.style.transform='translate3d('+px+'px,'+py+'px,0)';
+  node.style.setProperty('--tilt',12*dx/distance*4*u*(1-u)+'deg');
   const inside=px>=rect.left && px<=rect.right && py>=rect.top && py<=rect.bottom;
   node.dataset.cursor=inside && selector==='.prompt-bar__input' ? 'text'
     : inside && (selector==='.prompt-bar__send' || selector==='.hv-open') ? 'hand' : 'arrow';
 }
 
+// React Bits ClickSpark's line burst, drawn on the same timeline as the click.
+function ClickSpark({elapsed}) {
+  const p=elapsed/250;
+  const radius=4+18*(1-(1-p)**3);
+  const length=8*(1-p)**1.6;
+  const fade=Math.max(0,(p-.55)/.45);
+  return <svg className="hv-click-spark" viewBox="-25 -25 50 50" opacity={1-fade*fade*(3-2*fade)}
+    stroke="#fff1df" strokeWidth="1.6" strokeLinecap="round">
+    {Array.from({length:7},(_,i)=>
+      <line key={i} x1={radius} x2={radius+length} transform={'rotate('+(i*360/7-90)+')'}/>)}
+  </svg>;
+}
+
 function Pointer({pointer,time}) {
-  const pressed=[650,send-100,open-100].some(t=>time>=t && time<t+100);
-  return <div ref={pointer} className="hv-pointer" aria-hidden="true" data-pressed={pressed}>
-    <svg viewBox="0 0 24 24" fill="white" stroke="#151515" strokeWidth="1.25" strokeLinejoin="round">
-      <path className="arrow" d="M3 1v18l4.8-4.5 3.7 8.3 3.4-1.6-3.8-8.1H18Z"/>
+  const click=[650,send-100,open-100].find(t=>time>=t && time<t+250);
+  return <div ref={pointer} className="hv-pointer" aria-hidden="true" data-pressed={!!click && time<click+100}>
+    {click && <ClickSpark elapsed={time-click}/>}
+    <svg className="hv-cursor" viewBox="0 0 24 24" fill="white" stroke="#111114" strokeWidth="1.35"
+      strokeLinecap="round" strokeLinejoin="round">
+      <path className="arrow" d="M5 2.5 5 19.4 9.2 15.3 11.9 21.2 14.6 20 11.9 14.2 17.6 14.2Z"/>
       <path className="text" d="M8 3h2l2 1.2L14 3h2v2h-2l-1 1v12l1 1h2v2h-2l-2-1.2-2 1.2H8v-2h2l1-1V6l-1-1H8Z"/>
-      <path className="hand" d="M8.4 13V3.5a1.65 1.65 0 0 1 3.3 0v7-3a1.6 1.6 0 0 1 3.2 0V11 9a1.6 1.6 0 0 1 3.2 0v3-1.4a1.5 1.5 0 0 1 3 0v4.6c0 3-1.6 4.1-1.6 6.8H9.8c0-2-1.8-3.3-3.4-5.8l-3.1-4.6c-1-1.7 1-3.2 2.4-1.8Z"/>
+      <g className="hand">
+        <path d="M8.2 12.8V3a1.7 1.7 0 0 1 3.4 0v6.2-1.6a1.65 1.65 0 0 1 3.3 0v2-1a1.6 1.6 0 0 1 3.2 0v2.2-.6a1.55 1.55 0 0 1 3.1 0v4.4c0 3.6-1.7 4.7-1.7 7.3H9.9C9.4 19.2 7.7 18 6 15.8l-3.1-4.1c-1.1-1.6 1-3.4 2.6-2Z"/>
+        <path d="M11.5 13.2v4.1m3.2-4.1v4.1m3.1-4.1v4.1" strokeWidth=".95"/>
+      </g>
     </svg>
   </div>;
 }

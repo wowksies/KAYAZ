@@ -10,6 +10,8 @@ components (https://reactbits.dev):
 - **BounceCards** in `src/portfolio/` uses the supplied React Bits source for the music picker.
 - **BlurText** and **TiltedCard** in `src/portfolio/` animate the title and project thumbnails.
 - **PromptBar** and **ThoughtLine** in `src/portfolio/` use the supplied React Bits source for the HyperVisor replay. PromptBar is adapted for scripted input and ThoughtLine uses a custom animated glyph.
+- **[StatusMark](https://reactbits.dev/micro/status-mark)** in `src/portfolio/StatusMark.jsx` uses the running and done states, with the arc driven by the replay clock.
+- **[ClickSpark](https://reactbits.dev/animations/click-spark)** in `src/portfolio/BuildReplay.jsx` adapts the line burst to SVG for the scripted cursor clicks.
 - **CRTWarp** - `src/crt-warp.js` (upstream React component ported to a plain DOM
   mount; shaders, uniforms and defaults unchanged), bundled to
   `assets/crt-warp.js`. The port draws through `ogl` rather than `three`, which
@@ -106,3 +108,30 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Replay cursor
+
+The pointer shape and motion in `src/portfolio/BuildReplay.jsx` are adapted from
+[Matinee](https://github.com/benhowdle89/matinee).
+
+MIT License
+
+Copyright (c) 2026 Ben Howdle
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ARISING OUT OF OR IN CONNECTION
+WITH THE SOFTWARE.
