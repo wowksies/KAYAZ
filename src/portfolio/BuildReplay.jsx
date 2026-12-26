@@ -199,8 +199,9 @@ export default function BuildReplay({Link,onFinish}) {
     if (paused) return;
     let id,last;
     function frame(now) {
-      // Hidden tabs and throttled frames should never skip a whole scene.
-      if (last && !document.hidden) elapsed.current+=Math.min(200,now-last);
+      // Each press spans at least two 40 ms ticks. Keep slow frames from
+      // jumping over the entire press, including when a hidden tab resumes.
+      if (last && !document.hidden) elapsed.current+=Math.min(64,now-last);
       last=now;
       positionPointer(pointer.current,elapsed.current,motion.current);
       const next=Math.floor(elapsed.current/40)*40;
