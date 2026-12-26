@@ -106,7 +106,7 @@ function SendGlyph({ busy, morphDuration, squash, tilt }) {
   );
 }
 
-function PromptBar({draft, focused, busy, pressed, paused}) {
+function PromptBar({draft, focused, busy, pressed, paused, illuminated}) {
   const lightRef = useRef(null);
   const charge = useRef(0);
   const reduce = useReducedMotion();
@@ -116,7 +116,7 @@ function PromptBar({draft, focused, busy, pressed, paused}) {
 
   useEffect(() => {
     const canvas = lightRef.current;
-    if (!canvas || paused) return;
+    if (!canvas || !illuminated || paused) return;
     const gl = hardwareContext(canvas, { premultipliedAlpha: false, antialias: false, depth: false });
     if (!gl) return;
     const still = reduce;
@@ -197,11 +197,11 @@ function PromptBar({draft, focused, busy, pressed, paused}) {
       delete canvas.dataset.drawn;
       if (program) gl.deleteProgram(program);
     };
-  }, [paused, reduce]);
+  }, [illuminated, paused, reduce]);
 
   return <div className="prompt-bar" aria-hidden="true">
     <div className="prompt-bar__field">
-      <canvas ref={lightRef} width={800} height={112} className="prompt-bar__light"/>
+      {illuminated && <canvas ref={lightRef} width={800} height={112} className="prompt-bar__light"/>}
       <div className="prompt-bar__input">
         {draft || <span>Reply to Claude…</span>}
         {focused && <i/>}
